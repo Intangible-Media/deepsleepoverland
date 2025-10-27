@@ -1,0 +1,162 @@
+{%- comment -%}
+  Snippet: ds-mm-nav.liquid
+  Usage (inside your header section):
+    {% render 'ds-mm-nav', menu: section.settings.menu %}
+  Notes:
+  - Expects a Menu object via the `menu` param (e.g., section.settings.menu).
+  - Falls back to section.settings.menu if not passed.
+{%- endcomment -%}
+
+{%- assign nav_menu = menu | default: section.settings.menu -%}
+{%- assign nav_id = section.id | default: 'global' -%}
+{%- assign menu_dom_id = 'ds-mm-menu-' | append: nav_id -%}
+
+<nav class="header__inline-menu ds-mm-nav" aria-label="Primary">
+  <!-- Toggle (mobile only) -->
+  <button class="ds-mm-toggle" aria-expanded="false" aria-controls="{{ menu_dom_id }}">
+    <span class="ds-mm-toggle__icon ds-mm-toggle__icon--open" aria-hidden="true" onclick="openMenu()">
+      {% render 'icon-hamburger' %}
+    </span>
+    <span class="ds-mm-toggle__icon ds-mm-toggle__icon--close" aria-hidden="true" onclick="closeMenu()" hidden>
+      {% render 'icon-close-small' %}
+    </span>
+  </button>
+
+  <!-- Unified menu -->
+  <ul id="{{ menu_dom_id }}" class="list-menu list-menu--inline ds-mm-menu" role="list">
+    <!-- Your mega menu trigger -->
+    <li>
+      <a
+        id="mega-menu-shop-trigger"
+        href="#"
+        class="header__menu-item list-menu__item link link--text focus-inset ds-mm-item"
+        onclick="openMenu();"
+      >
+        <span>SHOP</span>
+      </a>
+    </li>
+
+    {%- if nav_menu and nav_menu.links != blank -%}
+      {%- for link in nav_menu.links -%}
+        <li>
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset ds-mm-item"
+            {% if link.current %} aria-current="page" {% endif %}
+          >
+            <span {% if link.current %}class="header__active-menu-item"{% endif %}>
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</nav>
+
+<style>
+/* ===== ds-mm-nav snippet styles ===== */
+.ds-mm-nav { position: relative; }
+
+/* Toggle hidden on desktop */
+.ds-mm-toggle {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  background: none;
+  border: 0;
+  padding: .5rem .75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.ds-mm-toggle__icon { line-height: 1; }
+.ds-mm-toggle__icon svg { color: #fff !important; }
+.ds-mm-toggle__icon--open svg{ width: 20px; height: 20px; }
+.ds-mm-toggle__icon--close svg { width: 20px; height: 20px; }
+.ds-mm-toggle__label { font-size: .95rem; }
+
+/* Keep Dawn inline menu on desktop via existing classes */
+
+/* Mobile behavior */
+@media (max-width: 768px) {
+  .ds-mm-toggle { display: inline-flex; }
+
+  .ds-mm-menu {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    background: var(--color-background, #fff);
+    border-top: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    padding: .75rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .25s ease;
+    z-index: 50;
+  }
+  .ds-mm-menu.ds-mm--open { max-height: 60vh; }
+
+  /* Tappable area */
+  .ds-mm-item {
+    display: block;
+    padding: .5rem .25rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-mm-menu { transition: none; }
+}
+</style>
+
+<script>
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.ds-mm-nav');
+    if (!nav) return;
+
+    var toggle = nav.querySelector('.ds-mm-toggle');
+    var menu   = nav.querySelector('.ds-mm-menu');
+    if (!toggle || !menu) return;
+
+    var openIcon  = toggle.querySelector('.ds-mm-toggle__icon--open');
+    var closeIcon = toggle.querySelector('.ds-mm-toggle__icon--close');
+
+    function setOpen(open) {
+      menu.classList.toggle('ds-mm--open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (openIcon && closeIcon) {
+        openIcon.hidden = open;
+        closeIcon.hidden = !open;
+      }
+      // Lock body scroll on mobile when open
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+    }
+
+    toggle.addEventListener('click', function() {
+      var isOpen = menu.classList.contains('ds-mm--open');
+      setOpen(!isOpen);
+    });
+
+    // Click outside to close (mobile)
+    document.addEventListener('click', function(e) {
+      if (!menu.classList.contains('ds-mm--open')) return;
+      if (!nav.contains(e.target)) setOpen(false);
+    });
+
+    // Reset when returning to desktop
+    var mq = window.matchMedia('(min-width: 769px)');
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', function(ev) {
+        if (ev.matches) setOpen(false);
+      });
+    }
+  });
+})();
+</script>

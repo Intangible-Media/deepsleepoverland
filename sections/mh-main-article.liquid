@@ -1,0 +1,145 @@
+<section class="blogdetail-section">
+    <div class="page-width">
+        <div class="blogdetail-o-block d-flex d-column">
+            <div class="blogdetail-ftimg-block">
+                {% if article.image %}
+                    <img src="{{ article.image | img_url: 'master' }}" alt="{{ article.title }}" class="width-100">
+                {% endif %}
+            </div>
+            <div class="blogdetail-bodyblock d-flex">
+                <div class="blogdetail-lft-block d-flex d-column">
+                    <div class="blogdt-backpage-button">
+                        <a href="https://deepsleepoverlanddev.myshopify.com/blogs/news/" class="d-flex a-i-center">
+                            <div class="blogdt-backpage-icon-button">
+                                <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/caret-right-icon.svg?v=1718747175" alt="caret-right-icon">
+                            </div>
+                            <p class="ff-din-pro fw-7 t-uppercase c-dblack">back</p>
+                        </a>
+                    </div>
+                    <div class="blogdt-cntnav-block d-flex d-column">
+                        <div class="jd-toc" class=""></div>
+                    </div>
+                    <div class="blogdt-share-block d-flex d-column">
+                        <p class="ff-ibm-plex-mono t-uppercase fw-4 c-rich-black">share</p>
+                        <div class="blogdt-share-inr-block d-flex">
+                            <div class="blogdt-share-item-block">
+                                <a href="https://www.facebook.com/sharer/sharer.php?u={{ article.url }}" class="d-flex" target="_blank">
+                                    <div class="blogdt-share-btn-lft-border"></div>
+                                    <div class="blogdt-share-btn-cnt-border d-flex j-c-center a-i-center">
+                                        <i class="fa-brands fa-facebook-f c-dblack"></i>
+                                    </div>
+                                    <div class="blogdt-share-btn-rt-border"></div>
+                                </a>
+                            </div>
+                            <div class="blogdt-share-item-block">
+                                <a href="https://twitter.com/intent/tweet?url={{ article.url }}" class="d-flex" target="_blank">
+                                    <div class="blogdt-share-btn-lft-border"></div>
+                                    <div class="blogdt-share-btn-cnt-border d-flex j-c-center a-i-center">
+                                        <i class="fa-brands fa-twitter c-dblack"></i>
+                                    </div>
+                                    <div class="blogdt-share-btn-rt-border"></div>
+                                </a>
+                            </div>
+                            <div class="blogdt-share-item-block">
+                                <a href="https://www.pinterest.com/pin/create/button/?url={{ article.url }}" class="d-flex" target="_blank">
+                                    <div class="blogdt-share-btn-lft-border"></div>
+                                    <div class="blogdt-share-btn-cnt-border d-flex j-c-center a-i-center">
+                                        <i class="fa-brands fa-pinterest c-dblack"></i>
+                                    </div>
+                                    <div class="blogdt-share-btn-rt-border"></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="blogdetail-content-block">
+                    <div class="blogdetail-content-maininfo-block d-flex d-column">
+                        <div class="sc-initials-block d-flex a-i-center">
+                            <div class="sc-i-lft-block"></div>
+                            <div class="sc-i-ltr-block">
+                                <p class="ff-ibm-plex-mono t-quinary t-uppercase fw-4 no-lh">{{ blog.tags | join: ', ' }}</p>
+                            </div>
+                            <div class="sc-i-rt-block"></div>
+                        </div>
+                        <div class="blogdetail-content-title-block">
+                            <h2 class="h-quaternary c-dblack fw-9 ff-din-pro t-uppercase">
+                                {{ article.title }}
+                            </h2>
+                        </div>
+                        <div class="blogdetail-content-date-mread-block d-flex">
+                            <div class="blogdetail-content-date-mread-info-block d-flex a-i-center">
+                                <div class="blogdetail-content-date-mread-ic-block">
+                                    <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/moon-icon.svg?v=1718728923" alt="moon-icon">
+                                </div>
+                                <div class="blogdetail-content-date-mread-text-block">
+                                    <p class="ff-ibm-plex-mono fw-4 t-quinary no-lh t-uppercase">{{ article.published_at | date: "%d %b %Y" }}</p>
+                                </div>
+                            </div>
+                          <div class="blogdetail-content-date-mread-info-block d-flex a-i-center">
+                                <div class="blogdetail-content-date-mread-ic-block">
+                                    <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/horoscope-icon.svg?v=1718755200" alt="hourglass-icon">
+                                </div>
+                                <div class="blogdetail-content-date-mread-text-block">
+                                    <p class="ff-ibm-plex-mono fw-4 t-quinary no-lh t-uppercase">{% assign reading_time = article.content | strip_html | split: ' ' | size | times: 1.0 | divided_by: 250 | ceil %}
+{% if reading_time <= 0 %}{{ ' < 1 MIN' }} {% else %} {{ reading_time }} MIN {% endif %}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blogdetail-content-maintext-block d-flex d-column">
+                        <div class="mainblog-excerpt">
+                          {{ article.excerpt }}
+                        </div>
+                        <div class="mainblog-content">
+                          {{ article.content }}
+                        </div>
+                    </div>
+                </div>
+                <div class="blogdetail-rht-block d-flex d-column">
+                    <div class="blogdetail-rht-inr-block bg-alabaster  d-flex d-column">
+                        <p class="ff-din-pro c-black-chocolate fw-5 t-secondary t-uppercase">Top products for camping</p>
+                        <div class="blogdt-product-suggestion-block d-flex d-column">
+                            {% for product in section.settings.bgdt-collectionprd.products %}
+                                <div class="blogdt-product-suggestion-item-block d-flex">
+                                    <div class="blogdt-product-img-block">
+                                        <img src="{{ product.featured_image | img_url: 'small' }}" alt="{{ product.title }}" class="width-100">
+                                    </div>
+                                    <div class="blogdt-product-info-block d-flex d-column">
+                                        <a class="t-secondary c-black-chocolate fw-4 t-uppercase ff-din-pro" href="{{ product.url }}">{{ product.title }}</a>
+                                        <p class="t-secondary c-black-chocolate fw-6 t-uppercase ff-din-pro">{{ product.price | money }}</p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Blog Detail Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "back_button_text",
+      "label": "Back Button Text",
+      "default": "Back"
+    },
+    {
+      "type": "collection",
+      "id": "bgdt-collectionprd",
+      "label": "Insert Product Collection:"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Default",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

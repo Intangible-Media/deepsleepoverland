@@ -1,0 +1,119 @@
+{% schema %}
+{
+  "name": "Jeep Compatibility",
+  "tag": "section",
+  "class": "ds-compatibility-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fits These Jeep Models Perfectly"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subheading",
+      "default": "Designed for an exact fit with top Jeep vehicles"
+    },
+    {
+      "type": "image_picker",
+      "id": "cherokee_image",
+      "label": "Jeep Cherokee Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "wrangler_image",
+      "label": "Jeep Wrangler Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "gladiator_image",
+      "label": "Jeep Gladiator Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Jeep Compatibility",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .ds-compatibility-section {
+    text-align: center;
+    padding: 100px 1rem;
+    background-color: #f9f9f9;
+  }
+
+  .ds-compatibility-text-wrapper {
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  .ds-compatibility-heading {
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .ds-compatibility-subtext {
+    color: #555;
+    margin-bottom: 2rem;
+  }
+
+  .ds-jeep-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .ds-jeep-model {
+    max-width: 400px;
+    padding: 25px;
+    text-align: center;
+  }
+
+  .ds-jeep-model img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .ds-jeep-label {
+    margin-top: 0.75rem;
+    font-weight: 500;
+    font-size: 2rem;
+    color: #333;
+  }
+</style>
+
+<section class="ds-compatibility-section">
+  <div class="ds-compatibility-text-wrapper">
+    <h2 class="ds-compatibility-heading medium-heading">{{ section.settings.heading }}</h2>
+    <p class="ds-compatibility-subtext">{{ section.settings.subtext }}</p>
+  </div>
+
+  <div class="ds-jeep-grid">
+    <div class="ds-jeep-model">
+      {% if section.settings.cherokee_image %}
+        <img src="{{ section.settings.cherokee_image | image_url: width: 400 }}" alt="Jeep Cherokee">
+      {% endif %}
+      <div class="ds-jeep-label">Jeep Cherokee</div>
+    </div>
+    <div class="ds-jeep-model">
+      {% if section.settings.wrangler_image %}
+        <img src="{{ section.settings.wrangler_image | image_url: width: 400 }}" alt="Jeep Wrangler">
+      {% endif %}
+      <div class="ds-jeep-label">Jeep Wrangler</div>
+    </div>
+    <div class="ds-jeep-model">
+      {% if section.settings.gladiator_image %}
+        <img src="{{ section.settings.gladiator_image | image_url: width: 400 }}" alt="Jeep Gladiator">
+      {% endif %}
+      <div class="ds-jeep-label">Jeep Gladiator</div>
+    </div>
+  </div>
+</section>

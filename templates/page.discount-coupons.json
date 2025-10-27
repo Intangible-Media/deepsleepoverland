@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_discount_coupons_Jwmbpt": {
+      "type": "main-discount-coupons",
+      "settings": {
+        "sc-hd-initital": "Promos",
+        "cpv-hdtext": "Coupons & Promos",
+        "cpv-cnttext": "<p>Thank you for your interest in deepsleep products! We can’t wait to be a part of your next camping adventure. You’ve likely landed on this page looking for a deepsleep promo code or sale. We love a good deal just as much as the next guy… but thanks for understanding that we do our absolute BEST to keepour prices as low as possible for all customers year round, while still providing industry leading quality. For that reason, deepsleep does not offer promo or coupon codes outside of our few annual sales. If you’d like to be notified of the next one, please sign up for our email list for news and announcements!</p><p>Other ways to get deepsleep gear discounts or promo news:</p><p>We’re an official partner of TreadLightly team. Members of TreadLightly receive a 10% discount after providing their active membership number as a thank you from us for supporting public lands preservation.</p>",
+        "cpv-btntext": "Visit TreadLightly",
+        "cpv-btnurl": "https://treadlightly.org/",
+        "padding_top": 64,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main_discount_coupons_Jwmbpt"
+  ]
+}

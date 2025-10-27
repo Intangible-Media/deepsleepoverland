@@ -1,0 +1,215 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "comingsoon_collection_sc_jc37PX": {
+      "type": "comingsoon-collection-sc",
+      "settings": {}
+    },
+    "hotspots_rFp6Pa": {
+      "type": "hotspots",
+      "blocks": {
+        "hotspot_Wz3xW7": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Shop Now",
+            "link": "shopify://products/deepsleep-jeep-window-screens",
+            "x_position": 53,
+            "y_position": 29
+          }
+        },
+        "hotspot_cWdY7q": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Shop Now",
+            "link": "shopify://products/deepsleep-solo-mat-for-4-door-jeep-wrangler",
+            "x_position": 68,
+            "y_position": 50
+          }
+        },
+        "hotspot_WXfg9d": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Shop Now",
+            "link": "shopify://products/jeep-wrangler-suv-deepsleep-air-mattress-w-out-pump",
+            "x_position": 90,
+            "y_position": 50
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_Wz3xW7",
+        "hotspot_cWdY7q",
+        "hotspot_WXfg9d"
+      ],
+      "settings": {
+        "banner_image": "shopify://shop_images/hhDSC00268.png",
+        "section_height": "650px",
+        "headline": "Deepsleep For Jeeps",
+        "subtext": "Designed for off-road comfort.",
+        "input_placeholder": "Search or enter your email"
+      }
+    },
+    "ds_related_products_aym4gm": {
+      "type": "ds-related-products",
+      "name": "DS Related Products",
+      "settings": {
+        "collection": "jeep-collection",
+        "heading": "Top Jeep Products",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 100,
+        "padding_bottom": 52
+      }
+    },
+    "ds_related_products_gFKAiX": {
+      "type": "ds-related-products",
+      "name": "DS Related Products",
+      "settings": {
+        "collection": "jeep",
+        "heading": "Jeep Accessories",
+        "heading_size": "h1",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 52,
+        "padding_bottom": 100
+      }
+    },
+    "car_compatibility_jmHrQA": {
+      "type": "car-compatibility",
+      "disabled": true,
+      "settings": {
+        "heading": "Fits Jeep Models Perfectly",
+        "subtext": "Designed for an exact fit with top Jeep vehicles",
+        "cherokee_image": "shopify://shop_images/NEWWWW531-5313761_new-2019-jeep-cherokee-latitude_2.png",
+        "wrangler_image": "shopify://shop_images/jeep_PNG96.png",
+        "gladiator_image": "shopify://shop_images/Jeep-Gladiator-Background-PNG-Image.png"
+      }
+    },
+    "compare_table_ApKaiA": {
+      "type": "compare-table",
+      "disabled": true,
+      "settings": {}
+    },
+    "collection_header_sc_qXDrJ9": {
+      "type": "collection-header-sc",
+      "settings": {
+        "clc-hd-bgimg": "shopify://shop_images/rteDSC08548-2.png",
+        "clc-hd-lft-txt": "SHOP",
+        "clc-hd-icon": "shopify://shop_images/tag.svg",
+        "clc-hd-right-txt": "GEAR"
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "disabled": true,
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "ma_products_slider_section_azJxX9": {
+      "type": "ma-products-slider-section",
+      "disabled": true,
+      "settings": {
+        "heading": "<h2>RECENTLY <img src=\"https://cdn.shopify.com/s/files/1/0602/6684/0154/files/recently.svg?v=1718309308\"> VIEWED</h2>",
+        "color_title": "#181714",
+        "button_text": "Shop by Vehicle",
+        "button_link": "",
+        "collection": "jeep-collection",
+        "products_to_show": 4
+      }
+    },
+    "17452606182ee7827e": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_all_reviews_page_jQztY4": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_all_reviews_page_jQztY4"
+      ],
+      "settings": {
+        "padding": "none",
+        "include_margins": true
+      }
+    },
+    "mh_products_slider_sc_LJEwpP": {
+      "type": "mh-products-slider-sc",
+      "disabled": true,
+      "settings": {
+        "sc-hd-initital": "p",
+        "prdcrs-hdleft": "RECENTLY",
+        "prdrs-hdsize-custom": false,
+        "prdcrs-hdsize": 32,
+        "prdcrs-hdright": "VIEWED",
+        "prdcrs-imgicon": "shopify://shop_images/img-icon.svg",
+        "icon_position": "right",
+        "show-more-btn": "see all products",
+        "show-more-btn-link": "shopify://collections/all",
+        "collection": "best-selling-products",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "comingsoon_collection_sc_jc37PX",
+    "hotspots_rFp6Pa",
+    "ds_related_products_aym4gm",
+    "ds_related_products_gFKAiX",
+    "car_compatibility_jmHrQA",
+    "compare_table_ApKaiA",
+    "collection_header_sc_qXDrJ9",
+    "banner",
+    "product-grid",
+    "ma_products_slider_section_azJxX9",
+    "17452606182ee7827e",
+    "mh_products_slider_sc_LJEwpP"
+  ]
+}

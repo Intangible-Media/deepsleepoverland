@@ -1,0 +1,102 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "image_mXUiqg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/deepsleep_only_White-01.png",
+            "image_width": 250,
+            "alignment": "center"
+          }
+        },
+        "link_list_pWpmjM": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Mattresses",
+            "menu": "mattresses-footer"
+          }
+        },
+        "link_list_6iPJqX": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Camp Accessories",
+            "menu": "camp-accessories-footer"
+          }
+        },
+        "link_list_TMgqUF": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Explore",
+            "menu": "explore-footer-menu"
+          }
+        },
+        "text_yPjBEf": {
+          "type": "text",
+          "settings": {
+            "heading": "Join the deepsleep Trail Crew",
+            "btn_text": "Sign me Up",
+            "btn_link": "https://deepsleepoverland.com/#sections--17149619339430__footer",
+            "klaviyo_form_id": "XF7qkH"
+          }
+        },
+        "runningbar_item_block_7eUDBi": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/warning-icon.svg",
+            "runningbar-text": "TAKE $10 OFF"
+          }
+        }
+      },
+      "block_order": [
+        "image_mXUiqg",
+        "link_list_pWpmjM",
+        "link_list_6iPJqX",
+        "link_list_TMgqUF",
+        "text_yPjBEf",
+        "runningbar_item_block_7eUDBi"
+      ],
+      "settings": {
+        "banner_img": "shopify://shop_images/footer-bgimg.jpg",
+        "running_bar": "shopify://shop_images/running_bar.svg",
+        "subscribe_heading": "<h1>Subscribe</h1>",
+        "mid_icon": "shopify://shop_images/l.svg",
+        "color_title": "#f5f1e6",
+        "color_fbg": "#000000",
+        "big_heading": "Let's Explore",
+        "youtube_image": "shopify://shop_images/youtube.svg",
+        "youtube_link": "https://www.youtube.com/@deepsleepoverland",
+        "fb_image": "shopify://shop_images/facebook.svg",
+        "fb_link": "https://www.facebook.com/deepsleepoverland/",
+        "insta_image": "shopify://shop_images/instagram.svg",
+        "insta_link": "https://www.instagram.com/deepsleepoverland/?hl=en",
+        "privacy_menu": "privacy-menu",
+        "newsletter_enable": true,
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": false,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 80,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,505 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "173823643815046d2b": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "hotspots_RcatYL": {
+      "type": "hotspots",
+      "blocks": {
+        "hotspot_W6cG8z": {
+          "type": "hotspot",
+          "settings": {
+            "label": "Shop Now",
+            "link": "shopify://products/deepsleep-solo-mat-for-ford-bronco-more",
+            "x_position": 69,
+            "y_position": 50
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_W6cG8z"
+      ],
+      "settings": {
+        "banner_image": "shopify://shop_images/hhDSC00268.png",
+        "section_height": "750px",
+        "headline": "Deepsleep For Jeeps",
+        "subtext": "Designed for off-road comfort.",
+        "input_placeholder": "Search or enter your emai;kl;l"
+      }
+    },
+    "car_compatibility_4VCBm4": {
+      "type": "car-compatibility",
+      "disabled": true,
+      "settings": {
+        "heading": "Fits These Jeep Models Perfectly",
+        "subtext": "Designed for an exact fit with top Jeep vehicles",
+        "cherokee_image": "shopify://shop_images/NEWWWW531-5313761_new-2019-jeep-cherokee-latitude_2.png",
+        "wrangler_image": "shopify://shop_images/jeep_PNG96.png",
+        "gladiator_image": "shopify://shop_images/Jeep-Gladiator-Background-PNG-Image.png"
+      }
+    },
+    "model_collection_content_eHmBRB": {
+      "type": "model-collection-content",
+      "blocks": {
+        "card_NG9TXB": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/FraFDSme_7.png",
+            "rating": 5,
+            "subtitle": "JEEP",
+            "title": "Car Mattress"
+          }
+        },
+        "card_rrWKpe": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/dsaFrame_4.png",
+            "rating": 5,
+            "subtitle": "JEEP",
+            "title": "Car Mattress"
+          }
+        },
+        "card_in9aL4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/fdafdsFrame_5.png",
+            "rating": 5,
+            "subtitle": "JEEP",
+            "title": "Car Mattress"
+          }
+        },
+        "card_i4bkfz": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Wrangler_Front.jpg",
+            "rating": 5,
+            "subtitle": "JEEP",
+            "title": "Car Mattress"
+          }
+        },
+        "card_Un3mnJ": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Wrangler_Front.jpg",
+            "rating": 5,
+            "subtitle": "JEEP",
+            "title": "Car Mattress"
+          }
+        },
+        "card_3LrTTQ": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Wrangler_Front.jpg",
+            "rating": 5,
+            "subtitle": "JEEP",
+            "title": "Car Mattress"
+          }
+        }
+      },
+      "block_order": [
+        "card_NG9TXB",
+        "card_rrWKpe",
+        "card_in9aL4",
+        "card_i4bkfz",
+        "card_Un3mnJ",
+        "card_3LrTTQ"
+      ],
+      "settings": {
+        "heading": "Jeep Gear",
+        "subtext": "Car Camping Mattresses & Accessories that are bound to make your next road trip even more epic.",
+        "button_text": "Build Your Jeep Sleep Setup",
+        "button_link": ""
+      }
+    },
+    "ds_countdown_timer_Fq3jL3": {
+      "type": "ds-countdown-timer",
+      "disabled": true,
+      "settings": {
+        "label": "Offer ends in",
+        "deadline": "2025-06-30T23:59:59",
+        "background_color": "#1a1a1a",
+        "text_color": "#ffffff",
+        "accent_color": "#ff6600"
+      }
+    },
+    "car_fitment_CVNnHi": {
+      "type": "car-fitment",
+      "disabled": true,
+      "settings": {}
+    },
+    "image_and_text_feature_hero_zbjWUh": {
+      "type": "image-and-text-feature-hero",
+      "blocks": {
+        "feature_pzzdYh": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/gridicons_customize.png",
+            "label": "Puncture-proof"
+          }
+        },
+        "feature_rnXzPK": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/gridicons_customize.png",
+            "label": "Puncture-proof"
+          }
+        },
+        "feature_GfEejy": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/gridicons_customize.png",
+            "label": "Puncture-proof"
+          }
+        },
+        "feature_gxAQF4": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/gridicons_customize.png",
+            "label": "Puncture-proof"
+          }
+        }
+      },
+      "block_order": [
+        "feature_pzzdYh",
+        "feature_rnXzPK",
+        "feature_GfEejy",
+        "feature_gxAQF4"
+      ],
+      "settings": {
+        "preheading": "JEEP CAR MATTRESS",
+        "heading": "Made for Jeeps. Built for the backcountry.",
+        "body_text": "Your Jeep was built for adventure—now your sleep can be too. Hit the trail knowing comfort is coming with you. Our custom-fit Jeep camping mattress is designed to match your rig and your rugged lifestyle, so you can wake up ready for whatever the wild throws your way.",
+        "main_image": "shopify://shop_images/fdsDeepsleep_-_PG_1_731_1.png",
+        "overlay_image": "shopify://shop_images/FJdeepsleepEDIT-2_1.png",
+        "primary_button_text": "Build Your Jeep Sleep Setup",
+        "secondary_link_text": "View Other Jeep Products"
+      }
+    },
+    "ds_featured_product_LDMjjC": {
+      "type": "ds-featured-product",
+      "blocks": {
+        "text_bAaGVg": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_WyTjhg": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_TJYbQK": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_NdCrYP": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_r8qpYV": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_tjYc7X": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_bRc8NX": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_bAaGVg",
+        "title_WyTjhg",
+        "price_TJYbQK",
+        "variant_picker_NdCrYP",
+        "quantity_selector_r8qpYV",
+        "buy_buttons_tjYc7X",
+        "share_bRc8NX"
+      ],
+      "settings": {
+        "product": "jeep-adventure-bundle",
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "secondary_background": false,
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "174846429449ed6075": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_featured_carousel_jwcmyi": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "maxwidth": 1500
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_featured_carousel_jwcmyi"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".deepsleep-app h2 {font-size: 55px;}"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "apps_judge_VdDt4k": {
+      "type": "apps-judge",
+      "blocks": {
+        "judge_me_reviews_featured_carousel_DnNjQk": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "maxwidth": 1500
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_featured_carousel_DnNjQk"
+      ],
+      "name": "Judge.me Dark",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "mh_products_slider_sc_Cj97VB": {
+      "type": "mh-products-slider-sc",
+      "settings": {
+        "sc-hd-initital": "fdafdas",
+        "prdcrs-hdleft": "fadsfdsa",
+        "prdrs-hdsize-custom": false,
+        "prdcrs-hdsize": 17,
+        "prdcrs-hdright": "fdafdafd",
+        "icon_position": "right",
+        "show-more-btn": "",
+        "show-more-btn-link": "",
+        "collection": "camp-accessories",
+        "products_to_show": 16
+      }
+    },
+    "featured_collection_C9pWpC": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "jeep-collection",
+        "products_to_show": 3,
+        "columns_desktop": 3,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "ds_featured_product_T7wDfT": {
+      "type": "ds-featured-product",
+      "blocks": {
+        "text_hy4673": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_i4JjyV": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_ciAf9w": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_wWfJjb": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_DtTf4K": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_nRnkfK": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_JGMRha": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_hy4673",
+        "title_i4JjyV",
+        "price_ciAf9w",
+        "variant_picker_wWfJjb",
+        "quantity_selector_DtTf4K",
+        "buy_buttons_nRnkfK",
+        "share_JGMRha"
+      ],
+      "settings": {
+        "product": "jeep-wrangler-suv-deepsleep-air-mattress-w-out-pump",
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "secondary_background": false,
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_product_idPxEU": {
+      "type": "featured-product",
+      "blocks": {
+        "text_rtxGJm": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title_rfNwV9": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_hmQeEV": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_UXbLaK": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_p7E9yE": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_NdjtXk": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "share_Nb3CfM": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "text_rtxGJm",
+        "title_rfNwV9",
+        "price_hmQeEV",
+        "variant_picker_UXbLaK",
+        "quantity_selector_p7E9yE",
+        "buy_buttons_NdjtXk",
+        "share_Nb3CfM"
+      ],
+      "settings": {
+        "product": "deepsleep-solo-mat-for-toyota-4runner-more",
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "173823643815046d2b",
+    "hotspots_RcatYL",
+    "car_compatibility_4VCBm4",
+    "model_collection_content_eHmBRB",
+    "ds_countdown_timer_Fq3jL3",
+    "car_fitment_CVNnHi",
+    "image_and_text_feature_hero_zbjWUh",
+    "ds_featured_product_LDMjjC",
+    "174846429449ed6075",
+    "apps_judge_VdDt4k",
+    "mh_products_slider_sc_Cj97VB",
+    "featured_collection_C9pWpC",
+    "ds_featured_product_T7wDfT",
+    "featured_product_idPxEU"
+  ]
+}

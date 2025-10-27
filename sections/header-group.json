@@ -1,0 +1,187 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "custom_liquid_dj7bQn": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"delay-alert-bar\">\n  <span class=\"delay-alert-emoji\"></span>\n  <span class=\"delay-alert-text\">Labor Day <span class=\"\" style=\"font-weight: 700\">15% off Site Wide | Free Shipping</span> On Orders $399+. Discount Applied Automatically</span>\n</div>\n \n<style>\n.delay-alert-bar{\n  color: #ffffff;\n  font-size:17px;\n  font-weight:500;\n  font-family: IBM Plex Mono;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:.5rem;\n  text-align:center;\n\n}\n.delay-alert-emoji{\n  font-size:16px;\n  line-height:1;\n}\n\n@media (max-width: 500px) {\n.delay-alert-bar{\n  color: #ffffff;\n  font-size:11px;\n  font-weight:500;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:.5rem;\n  text-align:center;\n\n}\n}\n</style>",
+        "color_scheme": "scheme-d3cdd5dc-c940-4458-b33d-18e9f8b1fdf8",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_EUww9n": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Welcome to our store",
+            "link": ""
+          }
+        },
+        "announcement-bar-0": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/return_white.svg",
+            "text": "Easy returns",
+            "link": ""
+          }
+        },
+        "announcement_GkaPpn": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/gear_white.svg",
+            "text": "Perfectly fits your exact car",
+            "link": ""
+          }
+        },
+        "announcement_47UJRB": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/shipping_white.svg",
+            "text": "FREE SHIPPING ON ALL SOLO MAT SETS",
+            "link": "shopify://collections/mattresses"
+          }
+        },
+        "announcement_4cAwyd": {
+          "type": "announcement",
+          "settings": {
+            "text": "First Day of Fall Sale | 20% off Tent Mattress Series Bundles. Discount Applied Automatically",
+            "link": "https://deepsleepoverland.com/products/fall-solo-adventure-kit"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_EUww9n",
+        "announcement-bar-0",
+        "announcement_GkaPpn",
+        "announcement_47UJRB",
+        "announcement_4cAwyd"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-4561662e-0b12-4ba9-a92f-97d0292f8926",
+        "show_line_separator": true,
+        "disable_slide": true,
+        "show_social": false,
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "product_WbtN6x": {
+          "type": "product",
+          "settings": {
+            "ma_product": "deepsleep-solo-mat-for-ford-bronco-more"
+          }
+        },
+        "product_VkXnn7": {
+          "type": "product",
+          "settings": {
+            "ma_product": "deepsleep-solo-mat-for-toyota-4runner-more"
+          }
+        },
+        "product_Qr68xb": {
+          "type": "product",
+          "settings": {
+            "ma_product": "suv-window-screens"
+          }
+        },
+        "product_UdGcCQ": {
+          "type": "product",
+          "settings": {
+            "ma_product": "arc-rechargeable-light"
+          }
+        },
+        "product_pPQfRd": {
+          "type": "product",
+          "settings": {
+            "ma_product": "overland-camping-fan"
+          }
+        },
+        "collection_9kC6Rq": {
+          "type": "collection",
+          "settings": {
+            "ma_collection": "jeep"
+          }
+        },
+        "collection_36r8X7": {
+          "type": "collection",
+          "settings": {
+            "ma_collection": "ford"
+          }
+        },
+        "collection_ihJbJc": {
+          "type": "collection",
+          "settings": {
+            "ma_collection": "toyota"
+          }
+        },
+        "collection_bJRPh7": {
+          "type": "collection",
+          "settings": {
+            "ma_collection": "subaru"
+          }
+        }
+      },
+      "block_order": [
+        "product_WbtN6x",
+        "product_VkXnn7",
+        "product_Qr68xb",
+        "product_UdGcCQ",
+        "product_pPQfRd",
+        "collection_9kC6Rq",
+        "collection_36r8X7",
+        "collection_ihJbJc",
+        "collection_bJRPh7"
+      ],
+      "settings": {
+        "logo_position": "middle-left",
+        "menu": "ultra-header",
+        "menu_type_desktop": "dropdown",
+        "jd_mega_menu": "shop",
+        "sticky_header_type": "always",
+        "show_predictive_search": true,
+        "placeholder_1": "Search for Jeep Mattresses",
+        "placeholder_2": "Search for Ford Mattresses",
+        "placeholder_3": "Search for Toyota Mattresses",
+        "color_scheme": "scheme-3",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "lft_heading": "Best Sellers",
+        "rt_heading": "Top Categories",
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_dj7bQn",
+    "announcement-bar",
+    "header"
+  ]
+}

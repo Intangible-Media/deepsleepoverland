@@ -1,0 +1,532 @@
+{% stylesheet %}
+  /* JD- Freedom Section Styling */
+  .jd-gsap-animation-container{
+    height: 100vh;
+    width:100vw;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .jd-gsap-animation-container > div{
+    height: 100vh;
+    width:100vw;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .jd-overlay-section{
+    z-index: 1;
+  }
+
+  .jd-compass{
+    width: 40vw;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 1;
+  }
+
+  .jd-overlay-bg{
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    mask-image: radial-gradient(circle farthest-side at center, transparent 10%, white 0);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 230%;
+  }
+
+  .jd-video-section video{
+    height: 100vh;
+    width: 100vw;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+
+  .jd-overlay-content{
+    position: absolute;
+    z-index: 5;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .jd-video-content{
+    position: absolute;
+    z-index: 5;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 100px;
+  }
+
+  .whydeepsleep-mobile-block {
+    display: none;
+  }
+
+  @media screen and (max-width: 989px){
+    .jd-compass{
+      width: 80vw;
+    }
+
+    .jd-overlay-bg{
+      mask-size: 220%;
+    }
+  }
+{% endstylesheet %}
+
+<div class="whydeepsleep-o-block whydeepsleep-mobile-block">
+  <div class="primary-container">
+    <div class="whydeepsleep-i-block d-flex p-rel">
+      <div class="whydeepsleep-right-block d-flex d-column">
+        <!-- Section Name Initial Block -->
+        <div class="sc-initials-block d-flex a-i-center">
+          <div class="sc-i-lft-block"></div>
+
+          <div class="sc-i-ltr-block">
+            <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">
+              {{ section.settings['hp-g-blockone-int'] }}
+            </p>
+          </div>
+
+          <div class="sc-i-rt-block"></div>
+        </div>
+
+        <div class="whydeepsleep-heading-block d-flex d-column">
+          <div class="whydeepsleep-heading-upr-block d-flex a-i-center">
+            <h2 class="c-dblack h-tertiary t-uppercase fw-6 ff-din-pro">
+              {{ section.settings['hp-g-blockone-hdlft'] }}
+            </h2>
+
+            <img src="{{ section.settings.hp-g-blockone-hdicon | img_url: 'master' }}" alt="mountain-icon">
+          </div>
+
+          <div class="whydeepsleep-heading-lwr-block">
+            <h2 class="c-black-chocolate h-tertiary t-uppercase fw-6 ff-din-pro">
+              {{ section.settings['hp-g-blockone-hdrht'] }}
+            </h2>
+          </div>
+        </div>
+
+        <div class="whydeepsleep-content-block">
+          <p class="ff-din-pro c-black-chocolate t-uppercase fw-5 t-tertiary">
+            {{ section.settings['hp-g-blockone-cntext'] }}
+          </p>
+        </div>
+      </div>
+
+      <div class="whydeepsleep-left-block d-flex">
+        <div class="whydeepsleep-icon-block d-flex d-column">
+          {% for iconboxblock in section.blocks %}
+            <div class="whydeepsleep-iconbox d-flex d-column">
+              <img src="{{ iconboxblock.settings.why-deepsleep-block-icon | img_url: 'master' }}">
+
+              <h3 class="ff-din-pro t-uppercase c-dblack fw-6">
+                {{ iconboxblock.settings['why-deepsleep-block-heading'] }}
+              </h3>
+
+              <p class="ff-din-pro t-uppercase t-tertiary c-dblack fw-4">
+                {{ iconboxblock.settings['why-deepsleep-block-text'] }}
+              </p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="jd-gsap-animation-container jd-benefits">
+  <div class="jd-overlay-section">
+    <div class="jd-overlay-content">
+      <!-- Why Deepsleep Block -->
+      <div class="whydeepsleep-o-block whydeepsleep-desktop-block d-flex">
+        <div class="primary-container">
+          <div class="whydeepsleep-i-block d-flex p-rel">
+            <div class="whydeepsleep-right-block d-flex d-column">
+              <!-- Section Name Initial Block -->
+              <div class="sc-initials-block d-flex a-i-center">
+                <div class="sc-i-lft-block"></div>
+
+                <div class="sc-i-ltr-block">
+                  <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">
+                    {{ section.settings['hp-g-blockone-int'] }}
+                  </p>
+                </div>
+
+                <div class="sc-i-rt-block"></div>
+              </div>
+
+              <div class="whydeepsleep-heading-block d-flex d-column">
+                <div class="whydeepsleep-heading-upr-block d-flex a-i-center">
+                  <h2 class="c-dblack h-tertiary t-uppercase fw-6 ff-din-pro">
+                    {{ section.settings['hp-g-blockone-hdlft'] }}
+                  </h2>
+
+                  <img src="{{ section.settings.hp-g-blockone-hdicon | img_url: 'master' }}" alt="mountain-icon">
+                </div>
+
+                <div class="whydeepsleep-heading-lwr-block">
+                  <h2 class="c-black-chocolate h-tertiary t-uppercase fw-6 ff-din-pro">
+                    {{ section.settings['hp-g-blockone-hdrht'] }}
+                  </h2>
+                </div>
+              </div>
+
+              <div class="whydeepsleep-content-block">
+                <p class="ff-din-pro c-black-chocolate t-uppercase fw-5 t-tertiary">
+                  {{ section.settings['hp-g-blockone-cntext'] }}
+                </p>
+              </div>
+            </div>
+
+            <div class="whydeepsleep-left-block d-flex">
+              <div class="whydeepsleep-icon-block d-flex d-column">
+                {% for iconboxblock in section.blocks %}
+                  {% if iconboxblock.type == 'why-deepsleep-block' %}
+                    <div class="whydeepsleep-iconbox d-flex d-column">
+                      <img src="{{ iconboxblock.settings.why-deepsleep-block-icon | img_url: 'master' }}">
+
+                      <h3 class="ff-din-pro t-uppercase c-dblack fw-6">
+                        {{ iconboxblock.settings['why-deepsleep-block-heading'] }}
+                      </h3>
+
+                      <p class="ff-din-pro t-uppercase t-tertiary c-dblack fw-4">
+                        {{ iconboxblock.settings['why-deepsleep-block-text'] }}
+                      </p>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img
+      src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/compass.png?v=1719153069"
+      alt=""
+      class="jd-compass"
+    >
+    <img
+      src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/overlay-bg.jpg?v=1719153091"
+      alt=""
+      class="jd-overlay-bg"
+    >
+  </div>
+  <div class="jd-video-section">
+    <div class="jd-video-content">
+      <div class="truefreedom-content-block p-rel">
+        <div class="primary-container">
+          <div class="turefreedom-content-inner-block d-flex d-column">
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block sc-initials-gray d-flex a-i-center">
+              <div class="sc-i-lft-block"></div>
+
+              <div class="sc-i-ltr-block">
+                <p class="ff-ibm-plex-mono t-secondary t-uppercase c-gray fw-4 no-lh">
+                  {{ section.settings['hp-g-blocktwo-int'] }}
+                </p>
+              </div>
+
+              <div class="sc-i-rt-block"></div>
+            </div>
+
+            <div class="turefreedom-content-desktophd-block d-flex d-column">
+              <div class="turefreedom-content-hdupr-block d-flex d-column">
+                <h2 class="ff-din-pro fw-6 t-uppercase h-secondary c-sand-light">
+                  {{ section.settings['hp-g-blocktwo-dhdtop'] }}
+                </h2>
+
+                <div class="turefreedom-content-hduprbtm-block d-flex">
+                  <h2 class="ff-din-pro fw-6 t-uppercase h-secondary c-sand-light">
+                    {{ section.settings['hp-g-blocktwo-dhdmdl'] }}
+                  </h2>
+
+                  <img
+                    src="{{ section.settings.hp-g-blocktwo-dhdmdicon | img_url: 'master' }}"
+                    alt="round-arrow-icon"
+                  >
+
+                  <h2 class="ff-din-pro fw-6 t-uppercase h-secondary c-sand-light">
+                    {{ section.settings['hp-g-blocktwo-dhdmdr'] }}
+                  </h2>
+                </div>
+              </div>
+
+              <div class="turefreedom-content-hdlwr-block j-c-sp-between d-flex a-i-center">
+                <p class="ff-din-pro c-sand-light t-tertiary t-uppercase fw-5">
+                  {{ section.settings['hp-g-blocktwo-cnt'] }}
+                </p>
+
+                <h2 class="ff-din-pro fw-6 t-uppercase h-secondary c-sand-light">
+                  {{ section.settings['hp-g-blocktwo-dhdbtm'] }}
+                </h2>
+              </div>
+            </div>
+
+            <div class="turefreedom-content-xshd-block">
+              <div class="turefreedom-content-xshd-cnt-block">
+                <h2 class="ff-din-pro fw-6 t-uppercase h-secondary c-sand-light">
+                  {{ section.settings['hp-g-blocktwo-dhdmdl'] }}
+                </h2>
+
+                <img
+                  src="{{ section.settings.hp-g-blocktwo-dhdmdicon | img_url: 'master' }}"
+                  alt="round-arrow-icon"
+                >
+
+                <h2 class="ff-din-pro fw-6 t-uppercase h-secondary c-sand-light">
+                  {{ section.settings['hp-g-blocktwo-dhdmdr'] }}
+                </h2>
+
+                <p class="ff-din-pro c-sand-light t-tertiary t-uppercase fw-5">
+                  {{ section.settings['hp-g-blocktwo-cnt'] }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <video id="jd-circle-video" autoplay muted loop playsinline>
+      <source src="https://cdn.shopify.com/videos/c/o/v/d12c7d3702e44b4d97b265b3ab60b46e.mp4" type="video/mp4">
+    </video>
+    <div class="jd-gsap-bg-mh">
+      <img src="https://cdn.shopify.com/s/files/1/0601/9226/0262/files/pic_for_scrolling_feature.jpg?v=1729892900">
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Homepage GSAP Animation",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hp-g-blockone-int",
+      "label": "Enter First Section Initial:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blockone-hdlft",
+      "label": "Enter First Section Upper Heading:"
+    },
+    {
+      "type": "image_picker",
+      "id": "hp-g-blockone-hdicon",
+      "label": "Insert First Section Heading Icon:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blockone-hdrht",
+      "label": "Enter First Section Bottom Heading:"
+    },
+    {
+      "type": "textarea",
+      "id": "hp-g-blockone-cntext",
+      "label": "Enter First Section Content:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-int",
+      "label": "Enter Second Section Initial:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-dhdtop",
+      "label": "Enter Second Section Upper Heading:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-dhdmdl",
+      "label": "Enter Second Section Mid Heading:"
+    },
+    {
+      "type": "image_picker",
+      "id": "hp-g-blocktwo-dhdmdicon",
+      "label": "Insert Second Section Heading Icon:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-dhdmdr",
+      "label": "Enter Second Section Mid Heading:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-dhdbtm",
+      "label": "Enter Second Section Bottom Heading:"
+    },
+    {
+      "type": "textarea",
+      "id": "hp-g-blocktwo-cnt",
+      "label": "Enter Second Section Content:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-xshdleft",
+      "label": "Enter Second Mobile HD Left:"
+    },
+    {
+      "type": "text",
+      "id": "hp-g-blocktwo-xshdright",
+      "label": "Enter Second Mobile HD Right:"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "why-deepsleep-block",
+      "name": "Why Deepsleep Icon Box",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "why-deepsleep-block-icon",
+          "label": "Insert Icon:"
+        },
+        {
+          "type": "text",
+          "id": "why-deepsleep-block-heading",
+          "label": "Enter Iconbox Heading:"
+        },
+        {
+          "type": "textarea",
+          "id": "why-deepsleep-block-text",
+          "label": "Enter Iconbox Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Homepage GSAP Animation"
+    }
+  ]
+}
+{% endschema %}
+
+{% javascript %}
+  jQuery(document).ready(function() {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set(".jd-video-content", {opacity: 0});
+
+    function jdSetContentElements(progress) {
+
+// Make content transitions faster by using a lower duration
+      if (progress >= 20) {
+        gsap.to(".jd-overlay-content", {
+          opacity: 0,
+          duration: 0.3
+        });
+      } else {
+        gsap.to(".jd-overlay-content", {
+          opacity: 1,
+          duration: 0.3
+        });
+      }
+
+      if (progress >= 80) {
+        gsap.to(".jd-video-content", {
+          opacity: 1,
+          duration: 0.3
+        });
+      } else {
+        gsap.to(".jd-video-content", {
+          opacity: 0,
+          duration: 0.3
+        });
+      }
+    }
+
+    let triggerElement = $(".jd-benefits");
+
+    if (window.innerWidth < 501) {
+      let tl = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".jd-benefits",
+            start: "top top",
+            end: "200%", // Reduced from 300%
+            scrub: 0.5, // Added specific scrub value for faster response
+            pin: true,
+            onUpdate: (self) => jdSetContentElements(self.progress.toFixed(2) * 100)
+          }
+        })
+        .fromTo(".jd-overlay-bg", {maskSize: '250%'}, {maskSize: "3500%"}, "+=0.1" // Reduced from 0.2
+        )
+        .fromTo(".jd-compass", {
+          scale: 1,
+          width: "95vw"
+        }, {
+          scale: 15,
+          rotation: 720,
+          duration: 0.8
+        }, // Added duration
+            "<")
+        .fromTo("#jd-circle-video", {scale: 0.4}, {scale: 1}, "-=0.5" // Changed from -=1
+        );
+    } else if (window.innerWidth < 990) {
+      let tl = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".jd-benefits",
+            start: "top top",
+            end: "200%", // Reduced from 300%
+            scrub: 0.5,
+            pin: true,
+            onUpdate: (self) => jdSetContentElements(self.progress.toFixed(2) * 100)
+          }
+        })
+        .fromTo(".jd-overlay-bg", {maskSize: '220%'}, {maskSize: "2700%"}, "+=0.1")
+        .fromTo(".jd-compass", {scale: 1}, {
+          scale: 15,
+          rotation: 720,
+          duration: 0.8
+        }, "<")
+        .fromTo("#jd-circle-video", {scale: 0.4}, {scale: 1}, "-=0.5");
+    } else {
+      let tl = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".jd-benefits",
+            start: "top top",
+            end: "300%", // Reduced from 500%
+            scrub: 0.5,
+            pin: true,
+            onUpdate: (self) => jdSetContentElements(self.progress.toFixed(2) * 100)
+          }
+        })
+        .fromTo(".jd-overlay-bg", {maskSize: '100%'}, {maskSize: "1500%"}, "+=0.1")
+        .fromTo(".jd-compass", {scale: 1}, {
+          scale: 15,
+          rotation: 720,
+          duration: 0.8
+        }, "<")
+        .fromTo("#jd-circle-video", {scale: 0.4}, {scale: 1}, "-=0.5");
+    }
+
+// Optimized background scroll
+    gsap.to("body", {
+        backgroundPosition: `50% ${ - innerHeight / 10
+      }px`,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "body",
+        start: "top top",
+        scrub: 0.5 // Added specific scrub value
+      }
+    });
+  });
+{% endjavascript %}

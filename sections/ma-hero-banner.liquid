@@ -1,0 +1,122 @@
+<style type="text/css">
+  {%- if section.settings.heading != blank -%}
+    h1, h2, .cta_text {
+      color: {{section.settings.color_title}}
+    }
+  {%- endif -%}
+  @media screen and (min-width: 769px){
+    {% if section.settings.banner_img != blank %}
+        .ma-hero-banner{
+          background-image:URL({{ section.settings.banner_img | image_url }});
+        }
+    {% endif %}
+  }
+  @media screen and (max-width: 768px){
+    {% if section.settings.banner_img_mob != blank %}
+        .ma-hero-banner{
+          background-image:URL({{ section.settings.banner_img_mob | image_url }});
+        }
+    {% endif %}
+  }
+</style>
+<div class="ma-hero-banner" id="{{ section.id }}">
+  <div class="ma_container">
+    <div class="ma-hero-content">
+      {%- if section.settings['sc-hd-initital'] != blank -%}
+        <!-- Section Name Initial Block -->
+        <div class="sc-initials-block sc-initials-gray d-flex a-i-center">
+          <div class="sc-i-lft-block"></div>
+
+          <div class="sc-i-ltr-block">
+            <p class="ff-ibm-plex-mono t-secondary c-sand t-uppercase fw-4 no-lh">
+              {{ section.settings['sc-hd-initital'] }}
+            </p>
+          </div>
+
+          <div class="sc-i-rt-block"></div>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        {{ section.settings.heading }}
+      {%- endif -%}
+      {% if section.settings.text != blank %}
+        <div class="ma_hero_cta_text">
+          HELLO WORLD
+          <div class="cta_text">
+            {{ section.settings.text }}
+          </div>
+          {% if section.settings.button_link != blank %}
+            <!-- Primary Button -->
+            <a
+              href="{{ section.settings.button_link }}"
+              class="btn-primary-default t-primary ff-din-pro fw-9 c-black-chocolate t-uppercase d-flex j-c-center ma-hero-cta"
+            >
+              <span class="btn-primary-inner-block p-rel d-flex a-i-center" style="width: 116.156px;">
+                <span class="btn-primary-icon p-abs">
+                  <img src="{{ 'hover-title-arrow.svg' | asset_url }}" alt="button-marker-icon">
+                </span>
+
+                <span class="btn-primary-text">{{ section.settings.button_text }}</span>
+              </span>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_img",
+      "label": "Banner Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_img_mob",
+      "label": "Banner Image Mobile"
+    },
+    {
+        "type": "html",
+        "id": "heading",
+        "default": "Heading",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "sc-hd-initital",
+        "label": "Enter Section Initial Letter:"
+      },
+      {
+        "type": "color",
+        "id": "color_title",
+        "label": "Heading color",
+        "default": "#F5F1E6"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "text",
+        "label": "Description"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "default": "Shop by Vehicle",
+        "label": "Button Text"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button link"
+      }
+  ],
+  "presets": [
+  {
+    "name": "Hero Banner"
+  }
+]
+}
+{% endschema %}

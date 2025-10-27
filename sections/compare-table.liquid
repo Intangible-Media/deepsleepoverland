@@ -1,0 +1,176 @@
+<div class="comparison-wrapper">
+  <div class="comparison-content">
+    <!--
+      <h2>Changing the Way People Camp</h2>
+      <p>See how we compare to other sleeping options on the market.</p>
+    -->
+    <div class="comparison-table">
+      <div class="row header">
+        <div></div>
+        <div>
+          <img
+            src="https://cdn.shopify.com/s/files/1/0601/9226/0262/files/deepsleepdarklogo.png?v=1727472437"
+            alt="Luno Logo"
+          >
+        </div>
+        <div>Other Vehicle Pads</div>
+      </div>
+
+      <div class="row">
+        <h5>Award-Winning Comfort</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+      <div class="row">
+        <h5>Durable Lifeproof Materials</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+      <div class="row">
+        <h5>Packable</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+      <div class="row">
+        <h5>Guaranteed To Fit™</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+      <div class="row">
+        <h5>Adjustable Firmness</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+      <div class="row">
+        <h5>Lifetime Warranty Available</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+      <div class="row">
+        <h5>Free Shipping</h5>
+        <div class="check">&#10003;</div>
+        <div class="cross">&#10007;</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .comparison-wrapper {
+    background-color: rgba(252, 250, 237, 0);
+    padding: 150px 1rem;
+    padding-bottom: 50px;
+    font-family: 'Helvetica Neue', sans-serif;
+    color: #1E1E1E;
+  }
+
+  .comparison-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* .comparison-content h2 {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .comparison-content p {
+    font-size: 1.2rem;
+    color: #6C6C6C;
+    margin-bottom: 3rem;
+  } */
+
+  .comparison-table {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background-color: rgba(252, 250, 237, 1);
+  }
+
+  .comparison-table .header {
+     padding: 0px;
+  }
+
+  .comparison-table .row div,
+  .comparison-table .row h5 {
+    padding: 2rem 2.55rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background-color: #f4f0e2;
+    align-items: center;
+    font-size: 1rem;
+  }
+
+  .row h5 {
+    font-size: 17px;
+    font-weight: bold;
+    text-align: left;
+  }
+
+
+  .row.header {
+    background-color: rgba(252, 250, 237, 1);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .row.header div:nth-of-type(2) {
+    background-color: #ffffff;
+    padding: 2rem;
+  }
+
+  .row.header div:nth-of-type(3) {
+    background-color: #f4f0e2;
+    padding: 2rem;
+  }
+
+  .row.header img {
+    width: 150px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .check {
+    color: #7E8B1E;
+    font-size: 1.4rem;
+    font-weight: bold;
+    background-color: #ffffff;
+  }
+
+  .cross {
+    color: #8D2B01;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+    .comparison-content h2 {
+      font-size: 2rem;
+    }
+
+    .row {
+      font-size: 0.9rem;
+    }
+
+    .row.header img {
+      max-width: 60px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Compare Table",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Compare Table"
+    }
+  ]
+}
+{% endschema %}

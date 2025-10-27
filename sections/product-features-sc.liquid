@@ -1,0 +1,278 @@
+{% if product.type != 'Gift Cards' %}
+  <div class=" {{ product.type }} ds-xl-padding">
+    <div class="page-width">
+      <div class="product-accordion-outerwrapper d-flex d-column">
+        <div class="most-popular-collection-heading-block d-flex d-column">
+          <div class="most-popular-collection-initial-viewall-block d-flex a-i-center j-c-sp-between">
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block d-flex a-i-center">
+              <div class="sc-i-lft-block"></div>
+
+              <div class="sc-i-ltr-block">
+                <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">
+                  {{ section.settings['sc-hd-initital'] }}
+                </p>
+              </div>
+
+              <div class="sc-i-rt-block"></div>
+            </div>
+          </div>
+
+          <div class="most-popular-collection-heading-inner-block d-flex a-i-center">
+            <div class="most-pop-c-hd-i-i-left-block most-pop-c-hd-i-i-block d-flex a-i-center">
+              <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">
+                {{ section.settings['prd-ftr-hd-left'] }}
+              </h2>
+
+              <img src="{{ section.settings.prd-ftr-hd-icon | img_url: "master" }}">
+            </div>
+
+            <div class="most-pop-c-hd-i-i-right-block most-pop-c-hd-i-i-block">
+              <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">
+                {{ section.settings['prd-ftr-hd-rightt'] }}
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-accordion-block d-flex {% if product.title contains 'Solo' or product.title contains 'MAT' or product.title contains 'mat' or product.title contains 'Mat' %} matt-product {% else %}non-matt-prod {% endif %}">
+          <div class="product-accordion-outer">
+            <div class="product-accordion">
+
+              {%- comment -%} Detect if any variant title contains "leveling mat" (case-insensitive) {%- endcomment -%}
+              {%- assign has_leveling_variant = false -%}
+              {%- for variant in product.variants -%}
+                {%- assign v_title = variant.title | downcase -%}
+                {%- if v_title contains 'yes' -%}
+                  {%- assign has_leveling_variant = true -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- assign first_two_blocks = section.blocks | slice: 0, 2 -%}
+              {%- assign lc_title = product.title | downcase -%}
+
+              
+
+
+              <div class="accordion-item static-leveling">
+                <div class="accordion-header d-flex a-i-center">
+                  <div class="accordion-hd-icon-block">
+                    <img src="https://deepsleepoverland.com/cdn/shop/files/mat.svg?v=1719608451" alt="fdsfds" />
+                  </div>
+                  <div class="accordion-hd-title-block">
+                    <h3 class="ff-din-pro t-uppercase fw-6 c-dblack">Self Inflating</h3>
+                  </div>
+                </div>
+                <div class="accordion-content">
+                  <video 
+                    class="levelingmat-video product-features-accordian-content"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                  >
+                    <source src="{{ 'inflating-mat.mp4' | asset_url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                  <p>
+                    Place the leveling mat on uneven ground before inflating to ensure a flat, stable sleeping surface.
+                    Its designed to correct for small slopes and ground dips, improving comfort and stability inside your vehicle.
+                  </p>
+                </div>
+              </div> 
+
+
+              {% if has_leveling_variant %}
+                <!-- STATIC ACCORDION for Leveling Mat -->
+                <div class="accordion-item static-leveling">
+                  <div class="accordion-header d-flex a-i-center">
+                    <div class="accordion-hd-icon-block">
+                      <img src="https://deepsleepoverland.com/cdn/shop/files/mat.svg?v=1719608451" alt="fdsfds" />
+                    </div>
+                    <div class="accordion-hd-title-block">
+                      <h3 class="ff-din-pro t-uppercase fw-6 c-dblack">Leveling Mat</h3>
+                    </div>
+                  </div>
+                  <div class="accordion-content">
+                    <video 
+                      class="levelingmat-video product-features-accordian-content"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                    >
+                      <source src="{{ 'levelingmatgif.mp4' | asset_url }}" type="video/mp4">
+                      Your browser does not support the video tag.
+                    </video>
+                    <p>Place the leveling mat on uneven ground before inflating to ensure a flat, stable sleeping surface. It’s designed to correct for small slopes and ground dips, improving comfort and stability inside your vehicle.</p>
+                  </div>
+                </div>
+              {% endif %}
+
+              <div class="accordion-item static-leveling">
+                <div class="accordion-header d-flex a-i-center">
+                  <div class="accordion-hd-icon-block">
+                    <img src="https://deepsleepoverland.com/cdn/shop/files/mat.svg?v=1719608451" alt="fdsfds" />
+                  </div>
+                  <div class="accordion-hd-title-block">
+                    <h3 class="ff-din-pro t-uppercase fw-6 c-dblack">Durability</h3>
+                  </div>
+                </div>
+                <div class="accordion-content">
+                  <video 
+                    class="levelingmat-video product-features-accordian-content"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                  >
+                    <source src="{{ 'beatinghorizonal.mp4' | asset_url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                  <p>
+                    Place the leveling mat on uneven ground before inflating to ensure a flat, stable sleeping surface.
+                    Its designed to correct for small slopes and ground dips, improving comfort and stability inside your vehicle.
+                  </p>
+                </div>
+              </div> 
+
+              <!-- LIMITED ACCORDION for Other Products (first two only) -->
+              {% for block in first_two_blocks %}
+                {% if block.type == 'product-faq-info' %}
+                  <div class="accordion-item other-product">
+                    <div class="accordion-header d-flex a-i-center">
+                      <div class="accordion-hd-icon-block">
+                        <img src="{{ block.settings.prd-faq-icon | img_url: 'master' }}" alt="">
+                      </div>
+                      <div class="accordion-hd-title-block">
+                        <h3 class="ff-din-pro t-uppercase fw-6 c-dblack">{{ block.settings['prd-faq-title'] }}</h3>
+                      </div>
+                    </div>
+                    <div class="accordion-content">
+                      <img src="{{ block.settings.prd-faq-prw-img | img_url: 'master' }}" alt="">
+                      <p>{{ block.settings['prd-faq-desccription'] }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+
+            </div>
+          </div>
+
+          {% comment %} This is where the images show for desktop {% endcomment %}
+          <div class="product-accordion-image-block">
+            <div class="image-section p-rel">
+
+            {% comment %} Only this is for the solomat inflating feature {% endcomment %}
+              <video 
+                class="levelingmat-video product-features-accordian-content"
+                autoplay
+                muted
+                loop
+                playsinline
+              >
+                <source src="{{ 'inflating-mat.mp4' | asset_url }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+
+             {% comment %} Only this is for leveling mats only {% endcomment %}
+              {% if has_leveling_variant %}
+                <video 
+                  class="levelingmat-video product-features-accordian-content"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                >
+                  <source src="{{ 'levelingmatgif.mp4' | asset_url }}" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              {% endif %}
+
+            {% comment %} Only this is for the solomat inflating feature {% endcomment %}
+              <video 
+                class="levelingmat-video product-features-accordian-content"
+                autoplay
+                muted
+                loop
+                playsinline
+              >
+                <source src="{{ 'beatinghorizonal.mp4' | asset_url }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+
+              {% comment %} this is for the dynamic block content the user creates {% endcomment %}
+              {% for block in first_two_blocks %}
+                {% if block.type == 'product-faq-info' %}
+                  <img src="{{ block.settings.prd-faq-prw-img | img_url: 'master' }}" class="product-features-accordian-content">
+                {% endif %}
+              {% endfor %}
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Features Section",
+  "settings": [
+      {
+        "type": "text",
+        "id": "sc-hd-initital",
+        "label": "Enter Section Initial Letter:"
+      },
+    {
+      "type": "text",
+      "id": "prd-ftr-hd-left",
+      "label": "Enter Section Left Heading Here:"
+    },
+    {
+      "type": "image_picker",
+      "id": "prd-ftr-hd-icon",
+      "label": "Insert Heading Icon Here:"
+    },
+    {
+      "type": "text",
+      "id": "prd-ftr-hd-rightt",
+      "label": "Enter Section Right Heading Here:"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product-faq-info",
+      "name": "prd-faq-info",
+      "settings": [
+        {
+          "type": "text",
+          "id": "prd-faq-title",
+          "label": "Enter Product Faq Title:"
+        },
+        {
+          "type": "image_picker",
+          "id": "prd-faq-icon",
+          "label": "Enter Product Faq Icon:"
+        },
+        {
+          "type": "richtext",
+          "id": "prd-faq-desccription",
+          "label": "Enter Product Faq Description:"
+        },
+        { 
+          "type": "image_picker",
+          "id": "prd-faq-prw-img",
+          "label": "Insert Product FAQ Preview Image:"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Features Section"
+    }
+  ]
+}
+{% endschema %}

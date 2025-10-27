@@ -1,0 +1,218 @@
+<!-- About Hero Section -->
+<div class="about-hero-section d-flex" style="background-image: url({{ section.settings.abt-hero-bgimg | img_url: "master" }})">
+
+    <!-- Primary Container -->
+    <div class="primary-container">
+
+        <div class="about-hero-block d-flex d-column">
+
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block sc-initials-lsand d-flex a-i-center">
+
+                <div class="sc-i-lft-block"></div>
+
+                <div class="sc-i-ltr-block">
+
+                    <p class="ff-ibm-plex-mono t-secondary t-uppercase c-sand-light fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+
+                </div>
+
+                <div class="sc-i-rt-block"></div>
+
+            </div>
+
+            <div class="about-hero-heading-block d-flex d-column">
+
+                <div class="about-hero-upr-hd-block d-flex a-i-center">
+
+                    <h2 class="c-sand-light fw-6 h-primary t-uppercase ff-din-pro">{{ section.settings.abt-hd-tp-lft }}</h2>
+
+                    <img src="{{ section.settings.abt-hd-tp-ic | img_url: "master" }}" alt="signpost-light-icon" class="signpost-icon">
+
+                    <h2 class="c-sand-light fw-6 h-primary t-uppercase ff-din-pro">{{ section.settings.abt-hd-tp-rt }}</h2>
+
+                </div>
+
+                <div class="about-hero-lwr-hd-block d-flex">
+
+                    <div class="about-hero-lwr-hd-shop-block d-flex d-column">
+
+                        <div class="about-hero-lwr-hd-shop-content-block">
+
+                            <p class="c-sand-light fw-5 t-uppercase ff-din-pro t-secondary">{{ section.settings.abt-hero-cnt }}</p>
+
+                        </div>
+
+                        <div class="about-hero-lwr-hd-shop-button-block">
+                            
+                            <!-- Primary Button -->
+                            <a href="{{ section.settings.abt-hero-btnurl }}" class="btn-primary-default t-primary ff-din-pro fw-7 c-black-chocolate t-uppercase d-flex">
+
+                                <span class="btn-primary-inner-block p-rel d-flex a-i-center">
+
+                                    <span class="btn-primary-icon p-abs">
+
+                                        <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/button-marker-icon.svg?v=1718538513" alt="button-marker-icon">
+
+                                    </span>
+
+                                    <span class="btn-primary-text">{{ section.settings.abt-hero-btntxt }}</span>
+
+                                </span>
+
+                            </a>
+
+                        </div>                        
+
+                    </div>
+
+                    <div class="about-hero-lwr-hd-inr-block">
+
+                        <h2 class="c-sand-light fw-6 h-primary t-uppercase ff-din-pro">{{ section.settings.abt-hd-btm }}</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="about-hero-heading-mobile-block d-flex d-column">
+
+                <div class="about-hero-heading-mobile-cnt-block d-flex d-column">
+
+                    <div class="about-hero-heading-mobile-cnt-upr-block d-flex a-i-center">
+
+                        <h2 class="fw-6 ff-din-pro c-sand-light t-uppercase h-primary">{{ section.settings.abt-hd-xstp }}</h2>
+
+                        <img src="{{ section.settings.abt-hd-tp-ic | img_url: "master" }}" alt="signpost-light-icon" class="signpost-icon">
+
+                    </div>
+
+                    <div class="about-hero-heading-mobile-cnt-mdl-block width-100 t-align-r">
+
+                        <h2 class="fw-6 ff-din-pro c-sand-light t-uppercase h-primary">{{ section.settings.abt-hd-xsmdl }}</h2>
+
+                    </div>
+
+                    <div class="about-hero-heading-mobile-cnt-lwr-block">
+
+                        <h2 class="fw-6 ff-din-pro c-sand-light t-uppercase h-primary">{{ section.settings.abt-hd-xsbtm }}</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="about-hero-heading-mobile-shopvehicle-block d-flex d-column">
+
+                    <div class="about-hero-heading-mobile-shopvehicle-p-block  d-flex d-column">
+
+                        <p class="c-sand-light fw-5 t-uppercase ff-din-pro t-secondary">
+                            {{ section.settings.abt-hero-cnt }}
+                        </p>
+
+                        <div class="about-hero-lwr-hd-shop-button-block">
+
+                            <!-- Primary Button -->
+                            <a href="{{ section.settings.abt-hero-btnurl }}" class="btn-primary-default t-primary ff-din-pro fw-9 c-black-chocolate t-uppercase d-flex j-c-center">
+    
+                                <span class="btn-primary-inner-block p-rel d-flex a-i-center">
+
+                                    <span class="btn-primary-icon p-abs">
+
+                                        <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/button-marker-icon.svg?v=1718538513" alt="button-marker-icon">
+
+                                    </span>
+
+                                    <span class="btn-primary-text">{{ section.settings.abt-hero-btntxt }}</span>
+
+                                </span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% schema %}
+  {
+    "name": "About Hero Section",
+    "settings": [
+      {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+      {
+        "type": "image_picker",
+        "id": "abt-hero-bgimg",
+        "label": "Insert Background Image Here:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hd-tp-lft",
+        "label": "Enter Desktop Top Left Heading:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hd-tp-rt",
+        "label": "Enter Desktop Top Right Heading:"
+      },
+      {
+        "type": "image_picker",
+        "id": "abt-hd-tp-ic",
+        "label": "Insert Heading Icon Image:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hd-btm",
+        "label": "Enter Desktop Bottom Heading:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hd-xstp",
+        "label": "Enter Mobile Top Heading:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hd-xsmdl",
+        "label": "Enter Mobile Middle Heading:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hd-xsbtm",
+        "label": "Enter Mobile Bottom Heading:"
+      },
+      {
+        "type": "textarea",
+        "id": "abt-hero-cnt",
+        "label": "Enter About Hero Section Content:"
+      },
+      {
+        "type": "text",
+        "id": "abt-hero-btntxt",
+        "label": "Enter About Hero Section Button Text:"
+      },
+      {
+        "type": "url",
+        "id": "abt-hero-btnurl",
+        "label": "Enter About Hero Section Button URL:"
+      }
+    ],
+    "presets": [
+      {
+        "name": "About Hero Section"
+      }
+    ]
+  }
+{% endschema %}

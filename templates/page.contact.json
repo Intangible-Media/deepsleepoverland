@@ -1,0 +1,115 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "blocks": {
+        "iconbox_rwMRUF": {
+          "type": "iconbox",
+          "settings": {
+            "icon": "shopify://shop_images/phone.svg",
+            "icon_title": "PHONE",
+            "icon_content": "623.800.9442"
+          }
+        },
+        "iconbox_7UHWqP": {
+          "type": "iconbox",
+          "settings": {
+            "icon": "shopify://shop_images/envelope.svg",
+            "icon_title": "Email",
+            "icon_content": "info@deepsleepoverland.com"
+          }
+        },
+        "iconbox_AkCqJk": {
+          "type": "iconbox",
+          "settings": {
+            "icon": "shopify://shop_images/address.svg",
+            "icon_title": "ADDRESS",
+            "icon_content": "7150 W Roosevelt St. Suite A165 Phoenix, Arizona 85043"
+          }
+        },
+        "iconbox_yQaV6e": {
+          "type": "iconbox",
+          "settings": {
+            "icon": "shopify://shop_images/mountains.svg",
+            "icon_title": "PUBLIC STORE HOURS",
+            "icon_content": "Monday - Friday 8am -  3pm MST"
+          }
+        },
+        "link_box_ctzmbE": {
+          "type": "link_box",
+          "settings": {
+            "linkbox_title": "Faqs",
+            "popup_text": "",
+            "linkbox_link": "shopify://pages/faqs-staging"
+          }
+        },
+        "link_box_ThmWwj": {
+          "type": "link_box",
+          "settings": {
+            "linkbox_title": "Terms of Service",
+            "popup_text": "<h4>1. General</h4><p>Purpose of this Privacy Policy</p><p>Deepsleep recognizes that the protection of privacy policy is a major concern to many of our customers and wants you to know how we acquire personal information through the site and how we use, share and protect the information</p><h4>2. Types of information gathered</h4><p>We may gather personal information (i) that you give to us voluntarily while using the App (ii) when you purchase, order, exchange or request information about our products and services while using the site. During such activities, we may collect personal information about you that is not publicly available and can identify you, such as your name, mailing address, email address and phone number, birth date, and dietary restrictions</p><h4>3. Registration</h4><p>Upon registering for our service, you will be asked for your name, email address, zip code, and other information specified in the enrollment process. You may be asked to tell us a little about your dietary restrictions, and other questions of this nature. This information is used to deliver personalized information that we believe will be of interest to you.</p><h4>4. Social media notification</h4><p>To enable our push notification and other mobile communication services, we may collect and store device IDs to identify each unique mobile device that registers for our service, including for example, device tokens from iOS devices, Live IDs from Windows devices, and other similar identifications from devices running on other platforms. These IDs cannot be tracked back to you, but are tied to a specific device which may only be used by one person.</p><h4>5. Surveys and polls</h4><p>From time to time, users of the App may be asked to participate in voluntary surveys and polls. As a part of this process you may be asked to supply personal information such as demographic information and lifestyle preferences. These surveys will be strictly voluntary and you can choose to disclose this information or not.</p><h4>6. Use of information</h4><p>We may use information gathered through the App to:</p><ul><li>Fulfill and manage purchases, orders, payments, exchanges and requests for information;</li><li>Send marketing communications and other information regarding products, services and promotions;</li><li>Improve the effectiveness of our website, stores, mobile experience and marketing efforts;</li><li>Conduct research and analysis, including focus groups and surveys;</li><li>Administer sweepstakes and contests;</li><li>Deliver coupons, mobile coupons, newsletters, in-store messages, emails and mobile messages including, for example, by push notification or other mobile communications;</li><li>Prevent fraudulent transactions and monitor against theft; and (viii) assist law enforcement</li></ul><h4>7. Sharing information</h4><p>We will not sell or otherwise share personally identifying information with other people or non affiliated companies except for those purposes described herein, or as required by law. Also, we may disclose specific information upon governmental request, in response to a court order, when required by law, or to protect our or others’ rights, property, or safety. We do not provide information to these agencies or companies for marketing or commercial purposes.</p><h4>8. Security</h4><p>We have attempted to take all reasonable steps to have physical, electronic and procedural safeguards in place to protect personal information gathered through this Site. This includes compliance with related federal regulations and may include use of industry-standard Secure Socket Layer (SSL) encryption to prevent any loss, misuse, unauthorized access, disclosure, or modification of personal information</p>",
+            "linkbox_link": "shopify://pages/terms-of-service-1"
+          }
+        },
+        "link_box_rFFgRx": {
+          "type": "link_box",
+          "settings": {
+            "linkbox_title": "Warranty",
+            "popup_text": "<h4>Your deepsleep investment includes an industry leading 2 year warranty and 1 free repair service if you ever need it.</h4><p>- 2 year warranty starts date of purchase. All items are packaged in a controlled environment, so this warranty covers manufacturing defects only and is good for up to 1 replacement. Normal wear and tear from use are not covered.<br/></p><p><em>If you have a small damage/cut or pinhole that occurs, it can usually be repaired with the free specialized patch included in your kit.</em></p><p><em>We also offer 1 free repair service. Return shipping is paid by the customer, we provide free shipping back.</em></p><p>- Deepsleep reserves the right to determine what is covered by this warranty. We may choose to repair or replace it. We may opt to offer assistance remotely or require a return. If you’re experiencing air loss and are unable to identify a leak area, we offer a free inspection service. <em>Return shipping is paid by the customer, we provide free shipping back after repair or replacementprocess.</em>- Verification of purchase is required. </p>",
+            "linkbox_link": ""
+          }
+        },
+        "link_box_EXPD88": {
+          "type": "link_box",
+          "settings": {
+            "linkbox_title": "Refund policy",
+            "popup_text": "<p>WE ACCEPT THE RETURN OF UNOPENED ITEMS FOR UP TO 60 DAYS AFTER PURCHASE FOR A FULL REFUND MINUS SHIPPING COST. THE ORIGINAL PACKAGING MUST BE UNOPENED.MATTRESS PRODUCT RETURNS WITH OPENED PACKAGING AUTOMATICALLY INCUR A 25% RESTOCKING FEE PRO-RATED FROM A REFUND FOR INSPECTION, SANITIZATION, AND RE-BOXING THAT IS REQUIRED DUE TO THE NATURE OF THE PRODUCT. ALL ORIGINAL ITEMS/ACCESSORIES MUSTBE INCLUDED IN THE RETURN.ITEMS THAT SHOW ANY SIGNS OF WEAR AND TEAR OR DAMAGE WILL NOT BE ACCEPTED FOR RETURN.DEEPSLEEP WILL PROVIDE THE REASON FOR THE DECLINE OF THE RETURN AND SHIP THE ITEM BACK TO THE PURCHASER.DEEPSLEEP DOES NOT PROVIDE FREE RETURN SHIPPING, BUT WE CAN PROVIDE A RETURN LABEL RATE THAT IS USUALLY SIGNIFICANTLY CHEAPER THAN STANDARD SHIPPING RATES. SHIPPING CHARGES ARE NON-REFUNDABLE.RETURNS MUST BE AUTHORIZED BEFORE DELIVERY. UNAUTHORIZED RETURNS WILL NOT BE ACCEPTED.</p>",
+            "linkbox_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "iconbox_rwMRUF",
+        "iconbox_7UHWqP",
+        "iconbox_AkCqJk",
+        "iconbox_yQaV6e",
+        "link_box_ctzmbE",
+        "link_box_ThmWwj",
+        "link_box_rFFgRx",
+        "link_box_EXPD88"
+      ],
+      "settings": {
+        "sc-hd-initital": "Contact us",
+        "top_heading_text": "Reach",
+        "top_heading_icon": "shopify://shop_images/contact-route-icon.svg",
+        "bottom_heading_text": "out",
+        "sub_heading": "We would love to hear from you.",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form"
+  ]
+}

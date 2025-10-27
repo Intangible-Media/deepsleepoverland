@@ -1,0 +1,151 @@
+html,
+body,
+a,
+button,
+input,
+.article-carousel-next{
+  /* cursor: none !important;*/
+}
+
+.cursor-outline,
+.cursor-dot {
+  opacity: 0;
+  z-index: 1100;
+}
+
+.cursor-outline {
+  border-radius: 50px;
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  border: solid 1px #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+/* Visible when running fancy.js */
+.cursor-dot {
+  border-radius: 50px;
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  background-color: #fff;
+  border: solid 1px #000000;
+  pointer-events: none;
+}
+
+.cursor-dot.cursor-blend {
+  mix-blend-mode: difference;
+}
+
+.cursor-dot .jd-t-cursor {
+  opacity: 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  scale: 1.1;
+}
+
+.cursor-outline,
+.cursor-dot {
+  top: 50%;
+  left: 10%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-transform: translate(-50%, -50%) rotate(0deg);
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.jd-search-wrapper {
+  position: relative;
+}
+
+.jd-search-active {
+  background: #746b5a;
+  background-image: url("https://cdn.shopify.com/s/files/1/0601/9226/0262/files/HEADER_BG.webp?v=1719815021");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+#jd-search {
+  position: absolute;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 50px 20px;
+  background: #746b5a;
+  background-image: url("https://cdn.shopify.com/s/files/1/0601/9226/0262/files/HEADER_BG.webp?v=1719815021");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+#jd-search.jd-active {
+  border-top: 1px solid #b5b2aa;
+}
+
+#jd-search.jd-active {
+  display: block !important;
+}
+
+#jd-search.jd-active + #jd-search-overlay {
+  position: absolute;
+  content: "";
+  background: rgba(0, 0, 0, 0.3);
+  height: 100vh;
+  width: 100vw;
+  top: 0;
+  left: 0;
+}
+
+#jd-search svg {
+  width: 20px;
+  height: 20px;
+}
+
+#jd-search form {
+  display: flex;
+  margin: 0 auto;
+  vertical-align: middle;
+}
+
+#jd-search form input[type="text"] {
+  margin: 0;
+}
+
+#jd-search form input[type="submit"] {
+  width: 100px;
+  margin: 0 !important;
+  font-weight: 500;
+}
+
+#jd-search form input[type="submit"]:hover {
+  background: radial-gradient(
+    circle,
+    rgba(255, 150, 197, 1) 0%,
+    rgba(233, 150, 255, 1) 50%,
+    rgba(255, 150, 197, 1) 100%
+  );
+  color: #000000;
+  outline: 1px solid black;
+}
+
+#jd-search > button {
+  display: inline-block;
+  position: absolute;
+  width: unset;
+  background: unset;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 20px;
+}
+
+.ma-hidden {
+  display: none;
+}
+
+.close-search-btn{
+  background: transparent;
+  border: none;
+  color: white;
+}

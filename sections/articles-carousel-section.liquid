@@ -1,0 +1,187 @@
+<div class="articles-carousel-section">
+
+  <div class="page-width">
+
+    <div class="blog-carousel-outerblock  d-flex d-column">
+
+        <div class="most-popular-collection-heading-block d-flex d-column">
+
+            <div class="most-popular-collection-initial-viewall-block d-flex a-i-center j-c-sp-between">
+
+                <!-- Section Name Initial Block -->
+                <div class="sc-initials-block d-flex a-i-center">
+
+                    <div class="sc-i-lft-block"></div>
+
+                    <div class="sc-i-ltr-block">
+
+                        <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+
+                    </div>
+
+                    <div class="sc-i-rt-block"></div>
+
+                </div>
+
+                <div class="most-popular-collection-viewall-block">
+
+                    <a class="ff-ibm-plex-mono fw-4 t-uppercase t-quinary no-lh c-black-chocolate jd-cursor-target jd-c-arrow" href="{{ section.settings.show-more-btn-link }}">{{ section.settings.show-more-btn }}</a>
+
+                </div>
+
+            </div>
+
+            <div class="most-popular-collection-heading-inner-block d-flex a-i-center">
+
+                <div class="most-pop-c-hd-i-i-left-block most-pop-c-hd-i-i-block d-flex a-i-center">
+
+                    <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.prdcrs-hdleft }}</h2>
+
+                    <img src="{{ section.settings.prdcrs-imgicon | img_url: "master" }}">
+
+                </div>
+
+                <div class="most-pop-c-hd-i-i-right-block most-pop-c-hd-i-i-block">
+
+                    <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.prdcrs-hdright }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="blog-carousel-innerblock d-flex d-column">
+
+            <div class="blog-carousel-block swiper">
+
+                <div class="blog-carousel-wrapper swiper-wrapper">
+
+                    {% for article in section.settings.blogcarousel.articles %}
+
+                        <div class="blog-carousel-slide swiper-slide swiper-no-swiping">
+
+                            <div class="blog-carousel-slide-content-block d-flex d-column">
+
+                            <div class="blog-carousel-slide-img-block">
+
+                                <a href="{{ article.url }}"> 
+
+                                    <img src="{{ article.image.src | img_url: "master" }}" alt="" class="width-100 jd-c-arrow jd-cursor-target">
+
+                                </a>
+
+                            </div>
+
+                            <div class="blog-carousel-slide-title-block">
+
+                                <a href="{{ article.url }}">
+
+                                    <h3 class="custom-article-carousel-heading c-dblack t-secondary fw-6 t-uppercase ff-din-pro jd-c-arrow jd-cursor-target">{{ article.title }}</h3>
+
+                                </a>
+
+                            </div>
+
+                            <div class="blog-carousel-slide-date-block d-flex a-i-center">
+
+                                <div class="blog-carousel-slide-date-icon-block">
+
+                                    <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/moon-icon.svg?v=1718728923">
+
+                                </div>
+
+
+                                {% if article.published_at %}
+                                
+                                  <p class="ff-ibm-plex-mono t-quinary t-uppercase fw-4">{{ article.published_at | date: "%B %d, %Y" }}</p>
+                                  
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        </div>
+
+                      {% else %}
+                      <p>No articles found.</p>
+                      
+                    {% endfor %}
+                    
+                </div>
+
+              <div class="swiper-button-next article-carousel-next jd-cursor-target jd-c-next"></div>
+
+            </div>
+
+            <div class="shopnow-carousel-btm-block d-flex d-column">
+
+                <div class="shop-carousel-navigation-block p-rel">
+
+                    <div class="shop-carousel-navigation-line p-abs"></div>
+
+                    <div class="shop-carousel-navigation-line p-abs"></div>
+
+                </div>
+
+                <a class="ff-ibm-plex-mono fw-4 t-uppercase t-tertiary no-lh c-black-chocolate" href="{{ section.settings.show-more-btn-link }}">{{ section.settings.show-more-btn }}</a>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+  </div>  
+  
+</div>
+
+
+{% schema %}
+  {
+    "name": "Articles Carousel Section",
+    "settings": [
+        {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+        {
+          "type": "text",
+          "id": "prdcrs-hdleft",
+          "label": "Enter Left Heading Here:"
+        },
+        {
+          "type": "text",
+          "id": "prdcrs-hdright",
+          "label": "Enter Right Heading Here:"
+        },
+        {
+          "type": "image_picker",
+          "id": "prdcrs-imgicon",
+          "label": "Insert Heading Icon Here:"
+        },
+        {
+          "type": "text",
+          "id": "show-more-btn",
+          "label": "Enter Link Text Here"
+        },
+        {
+          "type": "url",
+          "id": "show-more-btn-link",
+          "label": "Insert Link Here:"
+        },
+        {
+          "type": "blog",
+          "id": "blogcarousel",
+          "label": "Insert Articles Here"
+        }
+    ],
+    "presets": [
+      {
+        "name": "Articles Carousel Section"
+      }
+    ]
+  }
+{% endschema %}

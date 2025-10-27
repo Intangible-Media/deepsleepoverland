@@ -1,0 +1,157 @@
+<div class="how-all-started-outerblock">
+
+    <div class="page-width">
+
+          <div class="how-all-started-inner-block d-flex d-column">
+
+              <div class="how-all-started-hd-block d-flex d-column">
+
+                  <!-- Section Name Initial Block -->
+                  <div class="sc-initials-block d-flex a-i-center">
+  
+                      <div class="sc-i-lft-block"></div>
+  
+                      <div class="sc-i-ltr-block">
+  
+                          <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+  
+                      </div>
+  
+                      <div class="sc-i-rt-block"></div>
+  
+                  </div>
+
+                  <div class="how-all-started-hd-cnt-block d-flex a-i-center">
+
+                      <h2 class="c-black-chocolate fw-6 h-tertiary ff-din-pro t-uppercase">{{ section.settings.hwallstarted-hd-left }}</h2>
+
+                      <img src="{{ section.settings.hwallstarted-hd-imgicon | img_url: 'master' }}" alt="rocket-icon">
+
+                      <div class="how-it-all-started-lwr-hd-block">
+
+                          <h2 class="c-black-chocolate fw-6 h-tertiary ff-din-pro t-uppercase">{{ section.settings.hwallstarted-hd-right }}</h2>
+
+                      </div>
+
+                  </div>
+  
+              </div>
+
+              <div class="how-all-started-content-block d-flex">
+
+                  <div class="how-all-started-c-para-block d-flex d-column">
+
+                      {% for block in section.blocks %}
+
+                            <div class="how-all-started-c-para-e-block d-flex">
+
+                              <div class="how-all-started-c-para-e-ic-block">
+    
+                                  <div class="how-all-started-c-para-e-ic-i-block d-flex d-column">
+    
+                                      <img src="{{ block.settings.aboutjourney_icon | img_url: 'master' }}" alt="question-mark-round-icon" class="width-100">
+    
+                                      <div class="how-all-started-c-para-e-ic-i-line-block d-flex j-c-center">
+    
+                                          <div class="how-all-started-c-para-e-ic-i-line"></div>
+    
+                                      </div>
+    
+                                  </div>
+    
+                              </div>
+    
+                              <div class="how-all-started-c-para-e-c-block d-flex d-column">
+    
+                                  <h3 class="ff-din-pro c-dblack fw-6 t-uppercase">{{ block.settings.aboutjourney_heading }}</h3>
+    
+                                  <div class="how-all-started-c-para-e-c-i-block">
+    
+                                      <p>
+                                          {{ block.settings.aboutjourney_content }}    
+                                      </p>
+    
+                                  </div>
+    
+                              </div>
+    
+                          </div>
+                        
+                      {% endfor %}
+                        
+                  </div>
+
+                  <div class="how-all-started-c-img-block">
+
+                      <img src="{{ section.settings.hwallstarted-scrollimg | img_url: 'master' }}" alt="about-story-img" class="width-100">
+
+                  </div>
+
+              </div>
+
+          </div>
+      
+    </div>
+  
+</div>
+
+{% schema %}
+  {
+    "name": "How All Started Section",
+    "settings": [
+      {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+      {
+        "type": "text",
+        "id": "hwallstarted-hd-left",
+        "label": "Enter Left Heading Here:"
+      },
+      {
+        "type": "image_picker",
+        "id": "hwallstarted-hd-imgicon",
+        "label": "Insert Heading Icon Here:"
+      },
+      {
+        "type": "text",
+        "id": "hwallstarted-hd-right",
+        "label": "Enter Right Heading Here:"
+      },
+      {
+        "type": "image_picker",
+        "id": "hwallstarted-scrollimg",
+        "label": "Insert Section Sticky Image Here:"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "aboutjourneyblock",
+        "name": "About Us Journey Block",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "aboutjourney_icon",
+            "label": "Insert Step Icon Here:"
+          },
+          {
+            "type": "text",
+            "id": "aboutjourney_heading",
+            "label": "Enter Step Heading Here:"
+          },
+          {
+            "type": "html",
+            "id": "aboutjourney_content",
+            "label": "Enter Step Content Here:"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "How All Started Section"
+      }
+    ]
+  }
+{% endschema %}

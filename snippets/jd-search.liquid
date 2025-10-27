@@ -1,0 +1,88 @@
+<div class="jd-search-wrapper">
+  <div id="jd-search" style="display: none;">
+    <div class="page-width">
+      <predictive-search>
+        <form action="{{ routes.search_url }}" method="get" role="search">
+          <label for="Search" style="display:none;">Search</label>
+          <input
+            id="Search"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            role="combobox"
+            placeholder="Search"
+            aria-expanded="false"
+            aria-owns="predictive-search-results"
+            aria-controls="predictive-search-results"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+          >
+          <input name="options[prefix]" type="hidden" value="last">
+          <button class="search__button" aria-label="{{ 'general.search.search' | t }}">
+            <span class="search-desktop">search</span> 
+            <svg class="icon icon-search search-desktop" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M16.2873 8.32244L1.65103 8.35287L1.6483 9.66582L16.3152 9.63532L16.2873 8.32244Z" fill="#B5B2AA" stroke="#B5B2AA" stroke-width="0.3"/>
+              <path d="M16.312 10.8752L16.3125 9.02148L8.66728 16.6667L9.59393 17.5934L16.312 10.8752Z" fill="#B5B2AA" stroke="#B5B2AA" stroke-width="0.3"/>
+              <path d="M9.67188 0.460938L8.74136 1.39145L16.3362 8.98627L16.3434 7.1325L9.67188 0.460938Z" fill="#B5B2AA" stroke="#B5B2AA" stroke-width="0.3"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none" class="search-mobi">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.75 18C10.8285 18 12.7378 17.2753 14.2389 16.0647L18.6496 20.4754L19.9754 19.1496L15.5647 14.7389C16.7753 13.2378 17.5 11.3285 17.5 9.25C17.5 4.41751 13.5825 0.5 8.75 0.5C3.91751 0.5 0 4.41751 0 9.25C0 14.0825 3.91751 18 8.75 18ZM8.75 16.125C12.547 16.125 15.625 13.047 15.625 9.25C15.625 5.45304 12.547 2.375 8.75 2.375C4.95304 2.375 1.875 5.45304 1.875 9.25C1.875 13.047 4.95304 16.125 8.75 16.125Z" fill="#B5B2AA"/>
+            </svg>
+          </button>
+          <button
+        class="close-search-btn"
+      >
+        <svg class="icon icon-close" aria-hidden="true" focusable="false">
+          <use xlink:href="#icon-reset">
+        </svg>
+      </button>
+        </form>
+        <div class="store-features-navigation-block p-rel"></div>
+        <div id="predictive-search" tabindex="-1"></div>
+      </predictive-search>
+      <div id="jd-predictive"></div>
+      <!-- Empty Search Data -->
+      <div class="ma-search-def-section">
+        <div class="ma-search-def-inner d-flex">
+            <div class="ma-search-def-col">
+              {%- if left_heading != blank -%}
+                <h3>{{ left_heading }}</h3>
+                <ul>
+              {%- endif -%}
+              
+              {% for block in section.blocks %}
+                  {% if block.settings.ma_product %}
+                    <li><a href="{{ block.settings.ma_product.url }}">{{ block.settings.ma_product.title }}</a></li>
+                  {%- endif -%}
+              {% endfor %}
+              {%- if left_heading != blank -%}
+                </ul>
+              {%- endif -%}
+            </div>
+            <div class="ma-search-def-col">
+              {%- if rt_heading != blank -%}
+                <h3>{{ rt_heading }}</h3>
+                <div class="ma-search-coll-item d-flex">
+              {%- endif -%}
+              
+              {% for block in section.blocks %}
+                  {% if block.settings.ma_collection %}
+                    <a href="{{ block.settings.ma_collection.url }}">
+                      {% if block.settings.ma_collection.featured_image != nil %}
+                          <img src="{{ block.settings.ma_collection.featured_image | image_url }}">
+                      {% endif %}
+                      <span class="ma-search-coll-title">{{ block.settings.ma_collection.title }}</span>
+                    </a>
+                  {%- endif -%}
+              {% endfor %}
+              {%- if rt_heading != blank -%}
+                </div>
+              {%- endif -%}
+            </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <div id="jd-search-overlay" data-jd-close-search></div>
+</div>

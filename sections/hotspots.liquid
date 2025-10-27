@@ -1,0 +1,263 @@
+{% schema %}
+{
+  "name": "Hotspot Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "section_height",
+      "label": "Section Height",
+      "default": "600px"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline Text",
+      "default": "Deepsleep For Jeeps"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Designed for off-road comfort."
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Input Placeholder",
+      "default": "Search or enter your email"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_code",
+      "label": "Custom code",
+      "default": "<div></diV>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Hotspot Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Product Link"
+        },
+        {
+          "type": "range",
+          "id": "x_position",
+          "label": "Horizontal Position (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_position",
+          "label": "Vertical Position (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hotspot Banner - Full",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .ds-banner-wrapper {
+    aspect-ratio: 16/6;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ds-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+  }
+
+  .ds-overlay-content {
+    position: absolute;
+    top: 22%;
+    left: 5%;
+    color: white;
+    max-width: 650px;
+  }
+
+  @media (min-width: 1700px) {
+    .ds-overlay-content {
+
+      left: 10%;
+
+    }
+  }
+
+  .ds-overlay-content h2 {
+    color: #F5F1E6 !important;
+  }
+  .ds-overlay-content p {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+  }
+
+  .ds-overlay-content p.hero-p {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 140%;
+  }
+
+  .ds-overlay-content input {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    width: 100%;
+    max-width: 400px;
+    font-size: 1rem;
+  }
+
+  .ds-hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    z-index: 60;
+    cursor: pointer;
+    animation: ds-pulse 1.5s infinite ease-in-out;
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0.7);
+    transition: background-color 0.3s ease;
+  }
+
+  @keyframes ds-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+  }
+
+  .ds-hotspot:hover {
+    background-color: #cc0000;
+  }
+
+  .ds-preview-card {
+    position: absolute;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: left;
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .ds-hotspot:hover .ds-preview-card {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ds-product-img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  .ds-product-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .ds-product-price {
+    color: #333;
+    margin: 0.25rem 0;
+  }
+
+  .ds-product-desc {
+    font-size: 13px;
+    color: #666;
+  }
+</style>
+
+<div class="ds-banner-wrapper">
+  {% if section.settings.banner_image %}
+    <img
+      src="{{ section.settings.banner_image | img_url: 'master' }}"
+      alt="Hotspot Banner"
+      class="ds-banner-img"
+    >
+  {% endif %}
+
+  <div class="ds-overlay-content">
+    <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.headline }}</h2>
+    <p class="hero-p">
+      From the Rubicon Trail to your weekend getaway, our sleep systems are trusted by overlanders across the country.
+      Easy to pack. Tough as your rig.
+    </p>
+
+    <div>
+      {{ section.settings.custom_code }}
+    </div>
+  </div>
+
+  {% for block in section.blocks %}
+    {% assign product_handle = block.settings.link | split: '/products/' | last | split: '/' | first %}
+    {% assign product = all_products[product_handle] %}
+    {% if block.type == 'hotspot' and product %}
+      <div
+        class="ds-hotspot"
+        style="top: {{ block.settings.y_position }}%; left: {{ block.settings.x_position }}%;"
+        title="{{ block.settings.label }}"
+      >
+        <div class="ds-preview-card">
+          <a href="{{ product.url }}">
+            <img
+              class="ds-product-img"
+              src="{{ product.featured_image | img_url: 'medium' }}"
+              alt="{{ product.title }}"
+            >
+            <p class="ds-product-title">{{ product.title }}</p>
+            <p class="ds-product-price">{{ product.price | money }}</p>
+            <p class="ds-product-desc">{{ product.description | strip_html | truncate: 80 }}</p>
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>

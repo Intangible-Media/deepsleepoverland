@@ -1,0 +1,153 @@
+{% comment %}
+  sections/countdown-timer.liquid
+  A simple countdown timer section. Set your deadline in ISO format.
+{% endcomment %}
+
+<div
+  id="countdown-{{ section.id }}"
+  class="countdown-container"
+  data-deadline="{{ section.settings.deadline }}"
+>
+  <div class="countdown-box">
+    <div class="countdown-label">{{ section.settings.label }}</div>
+    <div class="countdown-timer">
+      <div class="segment">
+        <strong id="days-{{ section.id }}">00</strong>
+        <span>Days</span>
+      </div>
+      <div class="segment">
+        <strong id="hours-{{ section.id }}">00</strong>
+        <span>Hrs</span>
+      </div>
+      <div class="segment">
+        <strong id="minutes-{{ section.id }}">00</strong>
+        <span>Min</span>
+      </div>
+      <div class="segment">
+        <strong id="seconds-{{ section.id }}">00</strong>
+        <span>Sec</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #countdown-{{ section.id }} {
+    text-align: center;
+    margin: 2rem 0;
+    font-family: sans-serif;
+  }
+  .countdown-box {
+    display: inline-flex;
+    gap: 1.5rem;
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+  }
+  .countdown-label {
+    position: absolute;
+    top: -1.2rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .countdown-timer {
+    display: flex;
+    gap: 1rem;
+  }
+  .segment {
+    text-align: center;
+  }
+  .segment strong {
+    display: block;
+    font-size: 1.8rem;
+    color: {{ section.settings.accent_color }};
+  }
+  .segment span {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+</style>
+
+<script>
+  (function() {
+    const container = document.getElementById('countdown-{{ section.id }}');
+    const deadlineStr = container.dataset.deadline;
+    const deadline    = new Date(deadlineStr).getTime();
+
+    const elems = {
+      days:    document.getElementById('days-{{ section.id }}'),
+      hours:   document.getElementById('hours-{{ section.id }}'),
+      minutes: document.getElementById('minutes-{{ section.id }}'),
+      seconds: document.getElementById('seconds-{{ section.id }}'),
+    };
+
+    function update() {
+      const now  = Date.now();
+      let diff   = Math.max(0, deadline - now);
+
+      const days    = Math.floor(diff / 86400000);
+      diff %= 86400000;
+      const hours   = Math.floor(diff / 3600000);
+      diff %= 3600000;
+      const minutes = Math.floor(diff / 60000);
+      diff %= 60000;
+      const seconds = Math.floor(diff / 1000);
+
+      elems.days.textContent    = String(days).padStart(2,'0');
+      elems.hours.textContent   = String(hours).padStart(2,'0');
+      elems.minutes.textContent = String(minutes).padStart(2,'0');
+      elems.seconds.textContent = String(seconds).padStart(2,'0');
+
+      if (deadline - now <= 0) clearInterval(timer);
+    }
+
+    update();
+    const timer = setInterval(update, 1000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label Text",
+      "default": "Offer ends in"
+    },
+    {
+      "type": "text",
+      "id": "deadline",
+      "label": "Deadline (ISO format)",
+      "default": "2025-06-30T23:59:59"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (numbers)",
+      "default": "#ff6600"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer",
+      "category": "Promotions"
+    }
+  ]
+}
+{% endschema %}

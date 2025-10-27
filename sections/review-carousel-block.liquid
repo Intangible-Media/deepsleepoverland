@@ -1,0 +1,210 @@
+<div class="pandc-carouse-outerblock review-carousel-sc">
+
+  <div class="spleft-pagewidth">
+
+      <div class="pandc-carousel-block d-flex d-column">
+
+          <div class="most-popular-collection-heading-block d-flex d-column">
+  
+        <div class="most-popular-collection-initial-viewall-block d-flex a-i-center j-c-sp-between">
+  
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block d-flex a-i-center">
+  
+                <div class="sc-i-lft-block"></div>
+  
+                <div class="sc-i-ltr-block">
+  
+                    <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh jd-cursor-target jd-c-arrow">{{ section.settings.sc-hd-initital }}</p>
+  
+                </div>
+  
+                <div class="sc-i-rt-block"></div>
+  
+            </div>
+  
+            <div class="most-popular-collection-viewall-block">
+  
+                <a class="ff-ibm-plex-mono fw-4 t-uppercase t-quinary no-lh jd-c-arrow jd-cursor-target c-black-chocolate" href="{{ section.settings.show-more-btn-link }}">{{ section.settings.show-more-btn }}</a>
+  
+            </div>
+  
+        </div>
+  
+        <div class="most-popular-collection-heading-inner-block d-flex a-i-center">
+  
+            <div class="most-pop-c-hd-i-i-left-block most-pop-c-hd-i-i-block d-flex a-i-center">
+  
+                <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.prdcrs-hdleft }}</h2>
+  
+                {% if section.settings.prdcrs-imgicon != nil %}
+                    <img src="{{ section.settings.prdcrs-imgicon | img_url: "master" }}">
+                {% endif %}
+  
+            </div>
+  
+            {% if section.settings.prdcrs-hdright != nil %}
+              <div class="most-pop-c-hd-i-i-right-block most-pop-c-hd-i-i-block">
+  
+                <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.prdcrs-hdright }}</h2>
+  
+            </div>
+            {% endif %}
+  
+        </div>
+  
+    </div>
+
+           <div class="reviews-carousel-block swiper  jd-c-drag jd-cursor-target">
+
+              <div class="swiper-wrapper">
+
+                {% for block in section.blocks %}
+                      <div class="swiper-slide reviews-slide-block d-flex d-column">
+  
+                          <div class="review-slide-hdr-block d-flex p-rel j-c-sp-between">
+  
+                              <h3 class="ff-din-pro c-black-chocolate fw-9 t-uppercase">{{ block.settings.review-heading }}</h3>
+  
+                              <img src="{{ 'star-rating.svg' | asset_url }}" alt="star-rating">
+  
+                          </div>
+  
+                          <div class="review-slide-lines-block">
+  
+                          </div>
+  
+                          <div class="review-slide-content-block d-flex">
+  
+                              <div class="review-slide-prodcontent-block d-flex d-column">
+  
+                                  <img src="{{ block.settings.review-product-img | img_url: 'master' }}" alt="product-img">
+
+                                <div class="rw-slide-product-info-block">
+ <h4 class="ff-din-pro t-quaterny t-uppercase fw-9 c-dblack">{{ block.settings.review-product-name }}</h4>
+  
+                                  <h5 class="ff-din-pro t-quaterny t-uppercase fw-4 c-dblack">{{ block.settings.review-product-price }}</h5>
+                                </div>
+  
+                              </div>
+  
+                              <div class="review-slide-paracontent-block d-flex d-column">
+  
+                                  <div class="review-slide-para">
+  
+                                      <p class="ff-din-pro t-tertiary c-dblack fw-4">
+                                            {{ block.settings.review-content }}
+                                      </p>
+  
+                                  </div>
+  
+                                  <div class="reviewer-info-block d-flex">
+  
+                                      <p class="ff-din-pro t-quaterny no-lh c-dblack fw-9">{{ block.settings.reviewer-name }}</p>
+  
+                                      <div class="r-verifies-tag d-flex">
+  
+                                          <img src="{{ 'tick.svg' | asset_url }}" alt="tick">
+  
+                                          <p class="t-quaterny t-uppercase c-black-chocolate fw-4 ff-ibm-plex-mono">verified</p>
+  
+                                      </div>
+  
+                                  </div>
+  
+                              </div>
+  
+                          </div>
+  
+                      </div>
+                {% endfor %}
+                  </div>
+  
+              </div>
+        
+      </div>
+    
+  </div>
+  
+</div>
+
+{% schema %}
+  {
+    "name": "Review Carousel Block",
+    "settings": [
+      {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+      {
+          "type": "text",
+          "id": "prdcrs-hdleft",
+          "label": "Enter Left Heading Here:"
+        },
+        {
+          "type": "text",
+          "id": "prdcrs-hdright",
+          "label": "Enter Right Heading Here:"
+        },
+        {
+          "type": "image_picker",
+          "id": "prdcrs-imgicon",
+          "label": "Insert Heading Icon Here:"
+        },
+        {
+          "type": "text",
+          "id": "show-more-btn",
+          "label": "Enter Link Text Here"
+        },
+        {
+          "type": "url",
+          "id": "show-more-btn-link",
+          "label": "Insert Link Here:"
+        }
+    ],
+    "blocks": [
+      {
+        "type": "review-box",
+        "name": "Review Box",
+        "settings": [
+          {
+            "type": "text",
+            "id": "review-heading",
+            "label": "Enter Review Heading:"
+          },
+          {
+            "type": "image_picker",
+            "id": "review-product-img",
+            "label": "Insert Product Image:"
+          },
+          {
+            "type": "text",
+            "id": "review-product-name",
+            "label": "Enter Product Name:"
+          },
+          {
+            "type": "text",
+            "id": "review-product-price",
+            "label": "Enter Product Price:"
+          },
+          {
+            "type": "textarea",
+            "id": "review-content",
+            "label": "Enter Review:"
+          },
+          {
+            "type": "text",
+            "id": "reviewer-name",
+            "label": "Enter Reviewer Name:"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Review Carousel Block"
+      }
+    ]
+  }
+{% endschema %}

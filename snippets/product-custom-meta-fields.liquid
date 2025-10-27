@@ -1,0 +1,355 @@
+{% comment %}
+  Product Features + Size-specific Specs
+  -------------------------------------
+  • Size metafield (custom.mattress_size) expects: sm | md | lg | xl
+  • Description metafield (descriptor.short_description) is optional.
+{% endcomment %}
+
+<div class="product_features_accordion">
+  {% assign spec_vavlue = product.metafields.custom.mattress_size.value | downcase %}
+
+  {%- comment -%} ---------- DESCRIPTION ---------- {%- endcomment -%}
+  {% if product.metafields.descriptor.short_description or product.description != blank %}
+    <div class="key-features">
+      <h3>Description <img src="{{ 'faq-caret-icon.svg' | asset_url }}"></h3>
+
+      {%- if product.metafields.descriptor.short_description -%}
+        <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+          {{ product.metafields.descriptor.short_description | metafield_tag }}
+        </div>
+      {%- elsif product.description != blank -%}
+        <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+    </div>
+  {% endif %}
+
+  {%- comment -%} ---------- KEY FEATURES ---------- {%- endcomment -%}
+  {% if product.metafields.my_fields.key_features_text %}
+    <div class="key-features" style="display: none;">
+      <h3>Key Features <img src="{{ 'faq-caret-icon.svg' | asset_url }}"></h3>
+      {{ product.metafields.my_fields.key_features_text | metafield_tag }}
+    </div>
+  {% endif %}
+
+  {%- comment -%} ---------- SIZE-SPECIFIC SPECS ---------- {%- endcomment -%}
+  {% if spec_value %}
+    <div class="key-features" style="display: none;">
+      <h3>Product Specs <img src="{{ 'faq-caret-icon.svg' | asset_url }}"></h3>
+
+      <span class="metafield-multi_line_text_field">
+        {% case spec_value %}
+          {% when 'sm' %}
+            <table class="ds-specs-table">
+              <tbody>
+                <tr>
+                  <th>Thickness</th>
+                  <td>4&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Packed Size</th>
+                  <td>24&nbsp;×&nbsp;8&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Weight</th>
+                  <td>6.8&nbsp;lb</td>
+                </tr>
+                <tr>
+                  <th>R-Value</th>
+                  <td>16</td>
+                </tr>
+                <tr>
+                  <th>Fabric</th>
+                  <td>75D&nbsp;PU ripstop</td>
+                </tr>
+              </tbody>
+            </table>
+
+          {% when 'md' %}
+            <table class="ds-specs-table">
+              <tbody>
+                <tr>
+                  <th>Thickness</th>
+                  <td>5&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Packed Size</th>
+                  <td>26&nbsp;×&nbsp;10&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Weight</th>
+                  <td>8.2&nbsp;lb</td>
+                </tr>
+                <tr>
+                  <th>R-Value</th>
+                  <td>18</td>
+                </tr>
+                <tr>
+                  <th>Fabric</th>
+                  <td>75D&nbsp;PU ripstop</td>
+                </tr>
+              </tbody>
+            </table>
+
+          {% when 'lg' %}
+            <table class="ds-specs-table">
+              <tbody>
+                <tr>
+                  <th>Thickness</th>
+                  <td>5.5&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Packed Size</th>
+                  <td>28&nbsp;×&nbsp;12&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Weight</th>
+                  <td>9.6&nbsp;lb</td>
+                </tr>
+                <tr>
+                  <th>R-Value</th>
+                  <td>18</td>
+                </tr>
+                <tr>
+                  <th>Fabric</th>
+                  <td>75D&nbsp;PU ripstop</td>
+                </tr>
+              </tbody>
+            </table>
+
+          {% when 'xl' %}
+            <table class="ds-specs-table">
+              <tbody>
+                <tr>
+                  <th>Thickness</th>
+                  <td>5.5&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Packed Size</th>
+                  <td>30&nbsp;×&nbsp;13&nbsp;in</td>
+                </tr>
+                <tr>
+                  <th>Weight</th>
+                  <td>10.4&nbsp;lb</td>
+                </tr>
+                <tr>
+                  <th>R-Value</th>
+                  <td>19</td>
+                </tr>
+                <tr>
+                  <th>Fabric</th>
+                  <td>75D&nbsp;PU ripstop</td>
+                </tr>
+              </tbody>
+            </table>
+
+          {% else %}
+            {{ product.metafields.custom.mattress_size | metafield_tag }}
+        {% endcase %}
+      </span>
+    </div>
+  {% endif %}
+
+  {%- comment -%} ---------- SHOPPING GUIDE ---------- {%- endcomment -%}
+  {% if product.metafields.my_fields.shopping_guide %}
+    <div class="key-features" style="display: none;">
+      <h3>Shopping Guide <img src="{{ 'faq-caret-icon.svg' | asset_url }}"></h3>
+      {{ product.metafields.my_fields.shopping_guide | metafield_tag }}
+    </div>
+  {% endif %} 
+
+  {%- comment -%} ---------- WHAT’S INCLUDED ---------- {%- endcomment -%}
+  {% if product.metafields.my_fields.what_s_included_text %}
+    <div class="key-features">
+      <h3>What's Included <img src="{{ 'faq-caret-icon.svg' | asset_url }}"></h3>
+      <div class="product__description rte quick-add-hidden">
+        <span class="metafield-multi_line_text_field"> 
+          {% if product.tags contains 'Solo Mat' %}       
+            <p>- deepsleep Solo Mat(s)</p>
+            <p>- Protective storage bag(s)</p>
+            <p>- Velcro roll storage straps</p>
+            <p>- 12volt d/c compact air pump for quick deflation</p>
+            <p>- Specialized repair patch kit</p>
+            <p>- 2 year warranty</p>
+            {% else %}
+              {{ product.metafields.my_fields.what_s_included_text | metafield_tag }}
+            {% endif %}
+
+        </span>
+      </div>
+    </div>
+  {% endif %}
+
+    {%- comment -%} ---------- WHAT’S INCLUDED ---------- {%- endcomment -%}
+  {% if product.metafields.custom.mattress_size %}
+    <div class="key-features">
+      <h3>Mat Dimensions <img src="{{ 'faq-caret-icon.svg' | asset_url }}"></h3>
+      <div class="product__description rte quick-add-hidden">
+        <span class="metafield-multi_line_text_field">
+          {% assign size = product.metafields.custom.mattress_size %}
+
+          {% case size %}
+                      {% when 'xl' %}
+              <table class="ds-specs-table">
+                <tr>
+                  <td class="ds-specs-label">PRODUCT NAME:</td>
+                  <td class="ds-specs-value">EXTRA LARGE SOLO MAT</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">DIMENSIONS:</td>
+                  <td class="ds-specs-value">27x76x5 inches</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">COLOR:</td>
+                  <td class="ds-specs-value">BLACK</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">FABRIC:</td>
+                  <td class="ds-specs-value">30D knitted fabric composite TPU</td>
+                </tr>
+              </table>
+              
+            {% when 'lg' %}
+              <table class="ds-specs-table">
+                <tr>
+                  <td class="ds-specs-label">PRODUCT NAME:</td>
+                  <td class="ds-specs-value">LARGE SOLO MAT</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">DIMENSIONS:</td>
+                  <td class="ds-specs-value">26x72x5 inches</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">COLOR:</td>
+                  <td class="ds-specs-value">BLACK</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">FABRIC:</td>
+                  <td class="ds-specs-value">30D knitted fabric composite TPU</td>
+                </tr>
+              </table>
+
+            {% when 'r27' %}
+              <table class="ds-specs-table">
+                <tr>
+                  <td class="ds-specs-label">PRODUCT NAME:</td>
+                  <td class="ds-specs-value">R27 SOLO MAT</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">DIMENSIONS:</td>
+                  <td class="ds-specs-value">80x27x5 inches</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">COLOR:</td>
+                  <td class="ds-specs-value">BLACK</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">FABRIC:</td>
+                  <td class="ds-specs-value">30D knitted fabric composite TPU</td>
+                </tr>
+              </table>
+
+            {% when 'md' %}
+              <table class="ds-specs-table">
+                <tr>
+                  <td class="ds-specs-label">PRODUCT NAME:</td>
+                  <td class="ds-specs-value">MEDIUM SOLO MAT</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">DIMENSIONS:</td>
+                  <td class="ds-specs-value">26x68x5 inches</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">COLOR:</td>
+                  <td class="ds-specs-value">BLACK</td>
+                </tr>
+                <tr>
+                  <td class="ds-specs-label">FABRIC:</td>
+                  <td class="ds-specs-value">30D knitted fabric composite TPU</td>
+                </tr>
+              </table>
+
+            {% else %}
+              <p>Specifications coming soon for this model.</p>
+          {% endcase %}
+        </span>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  /* ---- DeepSleep Quick Specs card (shared) ---- */
+  .ds-specs-card{
+    border:1px solid #e5e5e5;
+    border-radius:6px;
+    padding:1rem 1.25rem;
+    margin:1.5rem 0;
+    background:#fafafa;
+  }
+  .ds-specs-title{ font-size:1.125rem; font-weight:700; margin:0 0 .75rem }
+  .ds-specs-table{ width:100%; border-collapse:collapse; font-size:.9375rem; line-height:1.45 }
+  .ds-specs-table th,
+  .ds-specs-table td{ padding:.4rem 0; text-align:left }
+  .ds-specs-table th{ font-weight:600; width:42%; white-space:nowrap }
+  .ds-specs-table tr:not(:last-child) th,
+  .ds-specs-table tr:not(:last-child) td{ border-bottom:1px solid #ddd }
+  @media (min-width:750px){
+    .ds-specs-card{ padding:1.25rem 1.5rem }
+    .ds-specs-title{ font-size:2.25rem }
+  }
+
+  .key-features h3 {
+    margin-bottom: 13px;
+  }
+
+  .ds-specs-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  margin: 1rem 0;
+  background-color: transparent; /* light beige to match DeepSleep aesthetic */
+}
+
+.ds-specs-table tr {
+  border-bottom: 1px solid #D9D9D9;
+}
+
+.ds-specs-label {
+  background-color: #6D6E71;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 10px;
+  width: 30%;
+  min-width: 185px;
+  letter-spacing: 0.5px;
+}
+
+.ds-specs-value {
+  color: #222;
+  padding: 8px 10px;
+  border: 1px solid #D9D9D9;
+}
+
+td.ds-specs-label,
+td.ds-specs-value {
+  font-size: 13px;
+  padding: 10px 8px;
+}
+
+@media (max-width: 600px) {
+  .ds-specs-label, .ds-specs-value {
+    display: block;
+    width: 100%;
+  }
+  .ds-specs-label {
+    border-radius: 4px 4px 0 0;
+  }
+  .ds-specs-value {
+    border-radius: 0 0 4px 4px;
+    border-left: none;
+  }
+}
+
+</style>

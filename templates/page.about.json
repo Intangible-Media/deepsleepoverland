@@ -1,0 +1,296 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-about",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "about_hero_section_FJMcn8": {
+      "type": "about-hero-section",
+      "settings": {
+        "sc-hd-initital": "shop by vehicle",
+        "abt-hero-bgimg": "shopify://shop_images/about-min.jpg",
+        "abt-hd-tp-lft": "freedom is",
+        "abt-hd-tp-rt": "just",
+        "abt-hd-tp-ic": "shopify://shop_images/signpost.svg",
+        "abt-hd-btm": "around the corner",
+        "abt-hd-xstp": "freedom is",
+        "abt-hd-xsmdl": "just around",
+        "abt-hd-xsbtm": "the corner",
+        "abt-hero-cnt": "CAR CAMPING MATTRESSES & ACCESSORIES THAT ARE BOUND TO MAKE YOUR NEXT ROAD TRIP.",
+        "abt-hero-btntxt": "shop by vehicle",
+        "abt-hero-btnurl": "shopify://collections/all"
+      }
+    },
+    "how_it_allstarted_sc_zrWcEx": {
+      "type": "how-it-allstarted-sc",
+      "blocks": {
+        "aboutjourneyblock_xaYJXa": {
+          "type": "aboutjourneyblock",
+          "settings": {
+            "aboutjourney_icon": "shopify://shop_images/question.svg",
+            "aboutjourney_heading": "WE SET OUT TO FILL A VOIDIN THE CAMPING INDUSTRY",
+            "aboutjourney_content": "After we got our first offroad vehicle and discovered newfound love for camping and all things outdoors…   we stumbled upon an under-served community. \n<br><br>\nIt started with an infamous night where we burned a hole in our tent (embarrassing story) so we decided to throw the seats down and sleep in the back of our Jeep. It seemed like a good idea, until we woke up the next morning with a lot of back aches and only a little bit     of sleep. \n<br><br>\nThere had to be an option for the ‘inbetweeners’ – those who like to camp but don’t have the rooftop or trailer set up, but still want a better, affordable way to camp. And it had to be comfortable."
+          }
+        },
+        "aboutjourneyblock_9m9fMb": {
+          "type": "aboutjourneyblock",
+          "disabled": true,
+          "settings": {
+            "aboutjourney_heading": "",
+            "aboutjourney_content": ""
+          }
+        },
+        "aboutjourneyblock_4QmBLW": {
+          "type": "aboutjourneyblock",
+          "settings": {
+            "aboutjourney_icon": "shopify://shop_images/trend-up.svg",
+            "aboutjourney_heading": "WE’RE HERE TO CHAMPION THE ENTREPRENEURIAL SPIRIT",
+            "aboutjourney_content": "There’s no hired design or marketing firm behind deepsleep. It ultimately was built out of a lot of research, ingenuity, and commitment by people who sincerely wanted a good night’s sleep on the road. \n<br><br>\nAfter scouring the internet for better car camping solutions, we came up empty handed. There was a surprising lack of options back then… so we took the drawing board to make it happen! After a lot of hard work and many nights spent testing 4 generations of prototypes, we had our ‘goldilocks’ moment. We found the best combinations of comfort, quality and a good night’s rest on wheels. It started out as a project of our own, but if we were looking for this – others probably were too, right?"
+          }
+        },
+        "aboutjourneyblock_REPTJF": {
+          "type": "aboutjourneyblock",
+          "settings": {
+            "aboutjourney_icon": "shopify://shop_images/rocket.svg",
+            "aboutjourney_heading": "WE’RE HERE TO CHAMPION THE ENTREPRENEURIAL SPIRIT",
+            "aboutjourney_content": "As a new and innovative product design, our deepsleep Jeep/SUV air mattress was published by Kickstarter in 2017. After receiving global backing from the camping community, deepsleep became the first-ever company to drop a contoured air mattress for an SUV, and the first company dedicated to the concept of car camping.\n\nWe didn’t stop there. An air mattress may not be everyone’s style, so in 2020 we brought to market the first self-inflating foam sleeping mat specifically contoured and designed for car camping and expanded our product line to fit over 1,400  vehicles. \n<br><br>\nWe’re stoked to be the leading innovators and game-changers of car camping products that sparked a whole new industry. We remain a small team of 5 dedicated to making comfortable and affordable adventures possible with mindful, industry-leading quality. We’ll see you on the trails!"
+          }
+        }
+      },
+      "block_order": [
+        "aboutjourneyblock_xaYJXa",
+        "aboutjourneyblock_9m9fMb",
+        "aboutjourneyblock_4QmBLW",
+        "aboutjourneyblock_REPTJF"
+      ],
+      "settings": {
+        "sc-hd-initital": "story",
+        "hwallstarted-hd-left": "HOW IT ALL",
+        "hwallstarted-hd-imgicon": "shopify://shop_images/rocket.svg",
+        "hwallstarted-hd-right": "STARTED",
+        "hwallstarted-scrollimg": "shopify://shop_images/about1-min.jpg"
+      }
+    },
+    "custom_liquid_JiETK8": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<div class=\"conctact-miscellaneous-block d-flex f-wrap pt-0\">\n              \n                \n\n            \n\n            \n\n            \n\n            \n<!-- Contact Miscellaneous Info Each Block -->\n                    <div class=\"conctact-m-e-block\">\n      \n                        <a href=\" /pages/faqs-staging \" class=\"conctact-m-e-a-block \">\n      \n                            <!-- Contact Miscellaneous Info Each Inner Block -->\n                            <div class=\"conctact-m-e-i-block d-flex j-c-sp-between d-column\">\n      \n                                <!-- Contact Miscellaneous Info Each Icon Block -->\n                                <div class=\"conctact-m-e-i-ic-block width-100 d-flex j-c-right\">\n      \n                                    <div class=\"conctact-m-e-i-ic-i-block d-flex j-c-center a-i-center\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M21.6948 2.58173L1.03906 23.3236L2.89198 25.1842L23.5909 4.39899L21.6948 2.58173Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M25.3475 6.15155L22.7266 3.5293V25.1532H25.3475V6.15155Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M1.22656 0.813965L1.22656 3.44586L22.708 3.44586L20.0966 0.813965L1.22656 0.813965Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      </svg></div>\n      \n                                </div>\n      \n                                <!-- Contact Miscellaneous Info Each Text Block -->\n                                <div class=\"conctact-m-e-i-t-block width-100\">\n      \n                                    <p class=\"t-primary ff-din-pro t-uppercase fw-7 c-black-chocolate\">Faqs</p>\n      \n                                </div>\n      \n                            </div>\n      \n                        </a>\n      \n                    </div>\n                    \n                \n              \n            \n<!-- Contact Miscellaneous Info Each Block -->\n                    <div class=\"conctact-m-e-block\">\n      \n                        <a href=\" /pages/terms-of-service-1 \" class=\"conctact-m-e-a-block \">\n      \n                            <!-- Contact Miscellaneous Info Each Inner Block -->\n                            <div class=\"conctact-m-e-i-block d-flex j-c-sp-between d-column\">\n      \n                                <!-- Contact Miscellaneous Info Each Icon Block -->\n                                <div class=\"conctact-m-e-i-ic-block width-100 d-flex j-c-right\">\n      \n                                    <div class=\"conctact-m-e-i-ic-i-block d-flex j-c-center a-i-center\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M21.6948 2.58173L1.03906 23.3236L2.89198 25.1842L23.5909 4.39899L21.6948 2.58173Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M25.3475 6.15155L22.7266 3.5293V25.1532H25.3475V6.15155Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M1.22656 0.813965L1.22656 3.44586L22.708 3.44586L20.0966 0.813965L1.22656 0.813965Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      </svg></div>\n      \n                                </div>\n      \n                                <!-- Contact Miscellaneous Info Each Text Block -->\n                                <div class=\"conctact-m-e-i-t-block width-100\">\n      \n                                    <p class=\"t-primary ff-din-pro t-uppercase fw-7 c-black-chocolate\">Terms of Service</p>\n      \n                                </div>\n      \n                            </div>\n      \n                        </a>\n      \n                    </div>\n                    \n                \n              \n            \n<!-- Contact Miscellaneous Info Each Block -->\n                    <div class=\"conctact-m-e-block\">\n      \n                        <a href=\"#popup_text_2\" class=\"conctact-m-e-a-block \">\n      \n                            <!-- Contact Miscellaneous Info Each Inner Block -->\n                            <div class=\"conctact-m-e-i-block d-flex j-c-sp-between d-column\">\n      \n                                <!-- Contact Miscellaneous Info Each Icon Block -->\n                                <div class=\"conctact-m-e-i-ic-block width-100 d-flex j-c-right\">\n      \n                                    <div class=\"conctact-m-e-i-ic-i-block d-flex j-c-center a-i-center\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M21.6948 2.58173L1.03906 23.3236L2.89198 25.1842L23.5909 4.39899L21.6948 2.58173Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M25.3475 6.15155L22.7266 3.5293V25.1532H25.3475V6.15155Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M1.22656 0.813965L1.22656 3.44586L22.708 3.44586L20.0966 0.813965L1.22656 0.813965Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      </svg></div>\n      \n                                </div>\n      \n                                <!-- Contact Miscellaneous Info Each Text Block -->\n                                <div class=\"conctact-m-e-i-t-block width-100\">\n      \n                                    <p class=\"t-primary ff-din-pro t-uppercase fw-7 c-black-chocolate\">Warranty</p>\n      \n                                </div>\n      \n                            </div>\n      \n                        </a>\n      \n                    </div>\n                    \n                \n              \n            \n<!-- Contact Miscellaneous Info Each Block -->\n                    <div class=\"conctact-m-e-block\">\n      \n                        <a href=\"#popup_text_3\" class=\"conctact-m-e-a-block \">\n      \n                            <!-- Contact Miscellaneous Info Each Inner Block -->\n                            <div class=\"conctact-m-e-i-block d-flex j-c-sp-between d-column\">\n      \n                                <!-- Contact Miscellaneous Info Each Icon Block -->\n                                <div class=\"conctact-m-e-i-ic-block width-100 d-flex j-c-right\">\n      \n                                    <div class=\"conctact-m-e-i-ic-i-block d-flex j-c-center a-i-center\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path d=\"M21.6948 2.58173L1.03906 23.3236L2.89198 25.1842L23.5909 4.39899L21.6948 2.58173Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M25.3475 6.15155L22.7266 3.5293V25.1532H25.3475V6.15155Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      <path d=\"M1.22656 0.813965L1.22656 3.44586L22.708 3.44586L20.0966 0.813965L1.22656 0.813965Z\" fill=\"#181714\" stroke=\"#181714\" stroke-width=\"0.3\"></path>\n      </svg></div>\n      \n                                </div>\n      \n                                <!-- Contact Miscellaneous Info Each Text Block -->\n                                <div class=\"conctact-m-e-i-t-block width-100\">\n      \n                                    <p class=\"t-primary ff-din-pro t-uppercase fw-7 c-black-chocolate\">Refund policy</p>\n      \n                                </div>\n      \n                            </div>\n      \n                        </a>\n      \n                    </div>\n                    \n                \n              \n            \n            </div>",
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "products_collection_carousel_Ya7Pn7": {
+      "type": "products-collection-carousel",
+      "settings": {
+        "sc-hd-initital": "shop now",
+        "prdcrs-hdleft": "OUR",
+        "prdcrs-hdright": "PRODUCTS",
+        "prdcrs-imgicon": "shopify://shop_images/ourproducts.svg",
+        "show-more-btn": "see all products",
+        "show-more-btn-link": "shopify://collections/all",
+        "collection": "suv-camping-accessories",
+        "products_to_show": 6
+      }
+    },
+    "about_technology_Knzdjc": {
+      "type": "about-technology",
+      "disabled": true,
+      "settings": {
+        "sc-hd-initital": "technology",
+        "lft_heading": "YOU PACKED ALL<br>THE RIGHT<br class=\"xs-line-break\"> RECOVERY <br class=\"xs-line-break\">GEAR",
+        "mid_icon": "shopify://shop_images/gear.svg",
+        "color_title": "#f5f1e6",
+        "rit_heading": "BUT<br class=\"xs-line-break\"> WHAT ABOUT<br>YOUR OWN  RECOVERY?",
+        "lft_content": "<p>Just because the trails were rough doesn't mean the sleep needs to be. We want you to sleep like a rock, literally. There are 4 stages of sleep and the 3rd is known as the slow-wave, or 'deep sleep' stage. This is when our brain and body engage in the processes of recovery leading to better moods, concentration, energy levels and mental performance the next day and over the long-term. </p>",
+        "rit_content": "<p>Our air foam technology gives you the best of both worlds for comfort, contouring your body in all the right spots for a restorative sleep.</p><p>Deepsleep products promote the same quality of sleep that you'd get at home, so you can be your best self tomorrow and for the rest of your trip ahead.</p>",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "our_values_sc_FmnmJe": {
+      "type": "our-values-sc",
+      "blocks": {
+        "valuebox_n6bKPf": {
+          "type": "valuebox",
+          "settings": {
+            "ovaluesbox-icon": "shopify://shop_images/thumbs-up.svg",
+            "ovaluesbox-heading": "QUALITY & COMFORT",
+            "ovaluesbox-text": "Compared to the average inexpensive air mattress, our mattresses are designed using thicker, military grade materials so that our products are overall meant to be an investment that lasts"
+          }
+        },
+        "valuebox_fywYz4": {
+          "type": "valuebox",
+          "settings": {
+            "ovaluesbox-icon": "shopify://shop_images/recycle.svg",
+            "ovaluesbox-heading": "recyclable packaging",
+            "ovaluesbox-text": "We use recyclable packaging and we’re working towards a closed-looped manufacturing goal. As many production scraps as possible are used to produce other products so less ends up wasted."
+          }
+        },
+        "valuebox_EAaw4P": {
+          "type": "valuebox",
+          "settings": {
+            "ovaluesbox-icon": "shopify://shop_images/mountains.svg",
+            "ovaluesbox-heading": "sustainability initiatives",
+            "ovaluesbox-text": "We run our business nearly paperless and, (with a nudge from the recent pandemic) we implemented remote work as much as possible to reduce our carbon footprint wherever we can."
+          }
+        },
+        "valuebox_bbfKht": {
+          "type": "valuebox",
+          "settings": {
+            "ovaluesbox-icon": "shopify://shop_images/heart.svg",
+            "ovaluesbox-heading": "Charity support",
+            "ovaluesbox-text": "Several times per year our team donates their time to do local/regional trail cleanups, and we donate a portion of our proceeds to organizations that support public land preservation and bring clean water to developing countries in need of global support."
+          }
+        },
+        "valuebox_MRnUVT": {
+          "type": "valuebox",
+          "settings": {
+            "ovaluesbox-icon": "shopify://shop_images/wallet.svg",
+            "ovaluesbox-heading": "AFFORDABILITY",
+            "ovaluesbox-text": "We believe the overland life doesn’t need to break the bank. Maybe a rooftop tent or trailer set up isn’t in the budget right now, or you don’t camp enough to justify that. deepsleep gear is a pocket-friendly way to step up your adventure-mobile to get you out there! Time is money as they say."
+          }
+        },
+        "valuebox_MjKfwK": {
+          "type": "valuebox",
+          "settings": {
+            "ovaluesbox-icon": "shopify://shop_images/shield-check.svg",
+            "ovaluesbox-heading": "repair service",
+            "ovaluesbox-text": "Our team offers a free mattress repair service to our customers in an effort to reduce wasted products that may otherwise end up discarded due to accidentally damage. Accidents happen! -Care for your gear carefully, and repair and re-use is our motto!"
+          }
+        }
+      },
+      "block_order": [
+        "valuebox_n6bKPf",
+        "valuebox_fywYz4",
+        "valuebox_EAaw4P",
+        "valuebox_bbfKht",
+        "valuebox_MRnUVT",
+        "valuebox_MjKfwK"
+      ],
+      "settings": {
+        "sc-hd-initital": "values",
+        "ovalues-hd-left": "OUR",
+        "ovalues-hd-imgicon": "shopify://shop_images/heart.svg",
+        "ovalues-hd-right": "VALUES"
+      }
+    },
+    "ourteam_sc_w4EgB9": {
+      "type": "ourteam-sc",
+      "blocks": {
+        "teambox_9Virrr": {
+          "type": "teambox",
+          "settings": {
+            "ovteambox-img": "shopify://shop_images/nate-liz-team-img.webp",
+            "ovteambox-name": "NATE & LIZ",
+            "ovteambox-designation": "OWNERS/FOUNDERS",
+            "ovteambox-detail": "Nate is the primary product designer and patent owner for deepsleep. He works mainly in material sourcing with our domestic and international suppliers, and closely with our manufacturing team for quality control and environmental efficiency. He’s an avid hunter, camper and the office scotch aficionado.                                                   <br><br>                                                   Liz is our marketing and social media team. If you comment or chat with us online, it’s probably her messaging back! Liz also oversees our network of small business retailers worldwide, and our partnerships with charitable organizations and events. She enjoys camping, concerts, prefers bourbon, and loves animals (sometimes more than people)."
+          }
+        },
+        "teambox_de4Ydt": {
+          "type": "teambox",
+          "settings": {
+            "ovteambox-img": "shopify://shop_images/ZACH_CLAIRE.webp",
+            "ovteambox-name": "ZACH & CLAIRE",
+            "ovteambox-designation": "tech/manager",
+            "ovteambox-detail": "Nate is the primary product designer and patent owner for deepsleep. He works mainly in material sourcing with our domestic and international suppliers, and closely with our manufacturing team for quality control and environmental efficiency. He’s an avid hunter, camper and the office scotch aficionado.                                                   <br><br>                                                   Liz is our marketing and social media team. If you comment or chat with us online, it’s probably her messaging back! Liz also oversees our network of small business retailers worldwide, and our partnerships with charitable organizations and events. She enjoys camping, concerts, prefers bourbon, and loves animals (sometimes more than people)."
+          }
+        },
+        "teambox_JtkggU": {
+          "type": "teambox",
+          "settings": {
+            "ovteambox-img": "shopify://shop_images/OLIVIA.webp",
+            "ovteambox-name": "OLIVIA",
+            "ovteambox-designation": "packaging manager",
+            "ovteambox-detail": "Nate is the primary product designer and patent owner for deepsleep. He works mainly in material sourcing with our domestic and international suppliers, and closely with our manufacturing team for quality control and environmental efficiency. He’s an avid hunter, camper and the office scotch aficionado.                                                   <br><br>                                                   Liz is our marketing and social media team. If you comment or chat with us online, it’s probably her messaging back! Liz also oversees our network of small business retailers worldwide, and our partnerships with charitable organizations and events. She enjoys camping, concerts, prefers bourbon, and loves animals (sometimes more than people)."
+          }
+        },
+        "teambox_V8tTRd": {
+          "type": "teambox",
+          "settings": {
+            "ovteambox-img": "shopify://shop_images/MINKA.webp",
+            "ovteambox-name": "MINKA",
+            "ovteambox-designation": "test manager",
+            "ovteambox-detail": "Nate is the primary product designer and patent owner for deepsleep. He works mainly in material sourcing with our domestic and international suppliers, and closely with our manufacturing team for quality control and environmental efficiency. He’s an avid hunter, camper and the office scotch aficionado.                                                   <br><br>                                                   Liz is our marketing and social media team. If you comment or chat with us online, it’s probably her messaging back! Liz also oversees our network of small business retailers worldwide, and our partnerships with charitable organizations and events. She enjoys camping, concerts, prefers bourbon, and loves animals (sometimes more than people)."
+          }
+        }
+      },
+      "block_order": [
+        "teambox_9Virrr",
+        "teambox_de4Ydt",
+        "teambox_JtkggU",
+        "teambox_V8tTRd"
+      ],
+      "settings": {
+        "sc-hd-initital": "the team",
+        "ourteam-hd-left": "Meet",
+        "ourteam-hd-icon": "shopify://shop_images/smiley-face-icon.svg",
+        "ourteam-hd-rt": "the team"
+      }
+    },
+    "coupons_promos_sc_Yh3ArQ": {
+      "type": "coupons-promos-sc",
+      "settings": {
+        "sc-hd-initital": "promos",
+        "cpv-hdtext": "COUPONS & PROMOS",
+        "cpv-cnttext": "We’re an official partner of TreadLightly team. Members of TreadLightly receive a 10% discount after providing their active membership number as a thank you from us for supporting public lands preservation.",
+        "cpv-btntext": "VISIT TreadLightly",
+        "cpv-btnurl": "https://treadlightly.org/"
+      }
+    },
+    "mh_products_slider_sc_VCddAA": {
+      "type": "mh-products-slider-sc",
+      "settings": {
+        "sc-hd-initital": "shop now",
+        "prdcrs-hdleft": "most",
+        "prdrs-hdsize-custom": false,
+        "prdcrs-hdsize": 32,
+        "prdcrs-hdright": "POPULAR",
+        "prdcrs-imgicon": "shopify://shop_images/popular.svg",
+        "icon_position": "right",
+        "show-more-btn": "See All Products",
+        "show-more-btn-link": "shopify://collections/all",
+        "collection": "best-selling-products",
+        "products_to_show": 5
+      }
+    },
+    "articles_carousel_section_Mw3MDE": {
+      "type": "articles-carousel-section",
+      "settings": {
+        "sc-hd-initital": "blog",
+        "prdcrs-hdleft": "CAMPERS",
+        "prdcrs-hdright": "BLOG",
+        "prdcrs-imgicon": "shopify://shop_images/tree-dark-icon.svg",
+        "show-more-btn": "See All Articles",
+        "show-more-btn-link": "shopify://blogs/news",
+        "blogcarousel": "news"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "about_hero_section_FJMcn8",
+    "how_it_allstarted_sc_zrWcEx",
+    "custom_liquid_JiETK8",
+    "products_collection_carousel_Ya7Pn7",
+    "about_technology_Knzdjc",
+    "our_values_sc_FmnmJe",
+    "ourteam_sc_w4EgB9",
+    "coupons_promos_sc_Yh3ArQ",
+    "mh_products_slider_sc_VCddAA",
+    "articles_carousel_section_Mw3MDE"
+  ]
+}

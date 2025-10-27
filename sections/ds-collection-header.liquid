@@ -1,0 +1,128 @@
+{% comment %}
+  DS Simple Collection Hero
+  - Minimal hero banner for collection pages
+  - Auto uses collection.image, title, and description
+  - Only customizable elements: two buttons
+{% endcomment %}
+
+{% liquid
+  assign bg_image = nil
+
+  if collection.image
+    assign bg_image = collection.image | image_url: width: 2000
+  else
+    assign bg_image = 'landscape-1.jpg' | asset_url
+  endif
+%}
+
+<section
+  class="ds-collection-hero"
+  style="--hero-bg: url('{{ bg_image }}');" 
+>
+  <div class="ds-collection-hero__inner page-width">
+    <div class="ds-collection-hero__content">
+
+      <div class="ma_breadcrumbs">
+        {% unless template == 'index' or template == 'cart' or template == 'list-collections' %}
+          <nav style="color: rgb(198, 175, 117)" class="breadcrumb" role="navigation" aria-label="breadcrumbs">
+            <a style="color: rgb(198, 175, 117)" href="{{ shop.url }}" title="Home">Home</a>
+            {% if collection.url %}
+              <span aria-hidden="true"> / </span>
+              <a style="color: rgb(198, 175, 117)" href="{{ collection.url }}" title="{{ collection.title }}">{{ collection.title }}</a>
+            {% endif %}
+          </nav>
+        {% endunless %}
+      </div>
+        
+      <h1 class="ds-collection-hero__title ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}
+        <p class="ds-collection-hero__desc">{{ collection.description | strip_html }}</p>
+      {% endif %}
+      <div class="ds-collection-hero__buttons">
+        {% if section.settings.button_1_label != blank %}
+          <a href="{{ section.settings.button_1_url }}" class="button button--primary">
+            {{ section.settings.button_1_label }}
+          </a>
+        {% endif %}
+        {% if section.settings.button_2_label != blank %}
+          <a href="{{ section.settings.button_2_url }}" class="button button--secondary">
+            {{ section.settings.button_2_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ds-collection-hero {
+    --overlay: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 35%, rgba(0,0,0,0) 70%);
+    color: #fff;
+    background: var(--overlay), center/cover no-repeat var(--hero-bg);
+    display: grid;
+    align-items: end;
+    aspect-ratio: 16/4.5;
+    position: relative;
+  }
+
+  .ds-collection-hero__inner {
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+  }
+
+  .ds-collection-hero__content {
+    max-width: 800px;
+  }
+
+  .ds-collection-hero__title {
+
+    color: #F5F1E6 !important;
+    max-width: 800px;
+  }
+
+  .ds-collection-hero__desc {
+    font-size: 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .ds-collection-hero__buttons {
+    /* display: flex; */
+    display: none;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .ds-collection-hero__buttons .button {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: .05em;
+    padding: 2rem 4rem;
+  }
+
+  @media (max-width: 768px) {
+    .ds-collection-hero {
+      align-items: center;
+      text-align: center;
+      background-position: center;
+    }
+    .ds-collection-hero__content {
+      margin: 0 auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "DS Simple Collection Hero",
+  "settings": [
+    { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Shop Womens" },
+    { "type": "url", "id": "button_1_url", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Shop Mens" },
+    { "type": "url", "id": "button_2_url", "label": "Button 2 link" }
+  ],
+  "presets": [
+    { "name": "DS Simple Collection Hero" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,194 @@
+{% capture styles %}
+<style>
+  .intro-section{
+  position: absolute!important;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  background: url("https://cdn.shopify.com/s/files/1/0602/6684/0154/files/intro-bg.jpg?v=1719352195");
+  background-color: #fbf8eb;
+  background-size: cover;
+  background-position: top left;
+  background-repeat: no-repeat;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  }
+  
+  .intro-progress{
+  position: absolute;
+  color: black;
+  left: 10%;
+  bottom: 10%;
+  font-family: 'IBM Plex Mono';
+  }
+  
+  .intro-image img{
+  position: absolute;
+  width: 50%;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  object-fit: cover;
+  object-position: top left;
+  }
+  
+  .intro-images{
+  height: 100%;
+  display: block;
+  overflow-x:visible;
+  opacity: 0;
+  }
+  
+  .intro-image{
+  height: 100%;
+  width: 100vw;
+  position: relative;
+  display: inline;
+  float: left;
+  }
+
+  .jd-intro-final-mobile{
+    display: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    .intro-section{
+    background-size: cover;
+    background-position: top left;
+    background-repeat: no-repeat;
+    }
+
+    .intro-image img{
+    width: 70%;
+    height: 70%;
+    }
+
+    .jd-intro-final-desktop{
+      display: none;
+    }
+    
+    .jd-intro-final-mobile{
+      display: block;
+    }
+  }
+</style>
+{% endcapture %}
+
+{% capture script %}
+<script>
+window.onunload = function(){ window.scrollTo(0,0); }
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+const el = (sel, par) => (par || document).querySelector(sel);
+
+function loadbar() {
+  const elProgstat = el("#loading-progress");
+  const images = document.images;
+  const tot = images.length;
+  let c = 0;
+    
+  if (tot == 0) return doneLoading();
+
+  function imgLoaded() {
+    c += 1;
+    const perc = Math.floor(100 / tot * c);
+    elProgstat.textContent = perc;
+    if (c === tot) return doneLoading();
+  }
+
+  function doneLoading() {
+
+    initiateJdGSAP();
+  }
+  
+  [...images].forEach(img => {
+    const tmpImg = new Image();
+    tmpImg.onload = imgLoaded;
+    tmpImg.onerror = imgLoaded;
+    tmpImg.src = img.src;
+  });
+}
+  
+addEventListener('DOMContentLoaded', loadbar, false);
+
+function initiateJdGSAP(){
+  
+  let images = gsap.utils.toArray(".intro-image");
+
+  gsap.set(images, {
+    xPercent: 100
+  });
+
+  gsap.set(".intro-images", {
+    width: () => 100 * (images.length) + "vw",
+    opacity: 1
+  });
+
+  gsap.set("body", {
+    overflowY: "hidden"
+  });
+
+  var itl = gsap.timeline({
+    delay: 2
+  })
+
+  itl.to(".intro-section", {
+    opacity: 1,
+    ease: "power1.out",
+    duration: 0.5
+  }).to(images, {
+    xPercent: -100 * (images.length - 1),
+    ease: "power1.out",
+    duration: 5  
+  }).to(images[images.length-1].children, {
+    width: "100vw",
+    height: "100vh",
+    duration: 2,
+    ease: "power3.out",
+  }).to(".intro-section",{
+    opacity: 0,
+    onComplete: () => {
+      gsap.to(".intro-section", { display: "none" });
+      
+      const lenis = new Lenis();
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      gsap.set("body", {
+        clearProps: "overflow-y"
+      });
+
+    }
+  });
+}
+
+</script>
+{% endcapture %}
+{% if settings.enable_preloader and settings.preloader_img_1 != nil and settings.preloader_img_2 != nil and settings.preloader_img_3 != nil %}
+<div class="intro-section">
+  {{ styles }}
+  <div class="intro-progress">[ LOADING <span id="loading-progress">0</span>% ]</div>
+  <div class="intro-images">
+    <div class="intro-image">
+      {{ settings.preloader_img_1 | image_url: width: 1920 | image_tag }}
+    </div>
+    <div class="intro-image">
+      {{ settings.preloader_img_2 | image_url: width: 1920 | image_tag }}
+    </div>
+    <div class="intro-image">
+      {{ settings.preloader_img_3 | image_url: width: 1920 | image_tag: class: 'jd-intro-final-desktop' }}
+      {{ settings.preloader_img_3_res | image_url: width: 1000 | image_tag: class: 'jd-intro-final-mobile' }}
+    </div>
+  </div>
+  {{ script }}
+</div>
+{% endif %}

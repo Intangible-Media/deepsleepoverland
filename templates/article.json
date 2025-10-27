@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "mh-main-article",
+      "settings": {
+        "back_button_text": "Back",
+        "bgdt-collectionprd": "jeep"
+      }
+    },
+    "articles_carousel_section_HXWF4h": {
+      "type": "articles-carousel-section",
+      "settings": {
+        "sc-hd-initital": "b",
+        "prdcrs-hdleft": "Campers",
+        "prdcrs-hdright": "blog",
+        "prdcrs-imgicon": "shopify://shop_images/tree-dark-icon.svg",
+        "show-more-btn": "SEE ALL ARTICLES",
+        "show-more-btn-link": "shopify://blogs/news",
+        "blogcarousel": "news"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "articles_carousel_section_HXWF4h"
+  ]
+}

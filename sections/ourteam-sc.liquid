@@ -1,0 +1,191 @@
+<div class="ourteam-o-blockmain">
+  
+  <div class="page-width">
+
+    <!-- Meet The Team Block -->
+    <div class="meet-the-team-block d-flex d-column">
+
+        <!-- Meet The Team Heading Block -->
+        <div class="meet-the-team-heading-block d-flex d-column">
+
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block d-flex a-i-center">
+
+                <div class="sc-i-lft-block"></div>
+
+                <div class="sc-i-ltr-block">
+
+                    <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+
+                </div>
+
+                <div class="sc-i-rt-block"></div>
+
+            </div>
+
+            <!-- Meet The Team Heading Content Block -->
+            <div class="meet-the-team-heading-content-block d-flex a-i-center">
+
+                <h2 class="ff-din-pro h-tertiary fw-6 c-black-chocolate t-uppercase">{{ section.settings.ourteam-hd-left }}</h2>
+
+                <img src="{{ section.settings.ourteam-hd-icon | img_url: 'master' }}" alt="smiley-face-icon">
+
+                <div class="meet-them-team-i-s-hd-block">
+
+                    <h2 class="ff-din-pro h-tertiary fw-6 c-black-chocolate t-uppercase">{{ section.settings.ourteam-hd-rt }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="meet-the-team-slider-block swiper">
+
+            <div class="meet-the-team-members-block swiper-wrapper d-flex">
+
+               <!-- Iterate over each team member block -->
+    {% for block in section.blocks %}
+    <div class="meet-the-team-member-slide swiper-slide">
+      <div class="meet-the-team-member-card d-flex d-column">
+        <div class="meet-the-team-member-image" data-member-id="member-{{ forloop.index }}">
+          <img src="{{ block.settings.ovteambox-img | img_url: 'master' }}" alt="{{ block.settings.ovteambox-name }}" class="width-100 jd-c-open jd-cursor-target">
+        </div>
+        <h3 class="t-primary c-dblack ff-din-pro fw-6 t-uppercase jd-c-open jd-cursor-target" data-member-id="member-{{ forloop.index }}">{{ block.settings.ovteambox-name }}</h3>
+        <p class="t-quinary ff-ibm-plex-mono fw-4 t-uppercase c-black-chocolate">{{ block.settings.ovteambox-designation }}</p>
+        
+      </div>
+    </div>
+    {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% for block in section.blocks %}
+
+            <!-- Team Member Popup -->
+        <div class="team-member-popup" id="popup-member-{{ forloop.index }}">
+        
+            <div class="team-member-inner-popup d-flex j-c-right">
+
+                <div class="team-member-popup-cnt-block bg-sand-light d-flex d-column j-c-sp-between p-rel">
+
+                    <div class="team-member-popup-close-button p-abs bg-dblack d-flex j-c-center a-i-center">
+
+                        <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/popup-cross-icon.svg?v=1718578370" alt="popup-cross-icon">
+
+                    </div>
+                    
+                    <div class="team-member-popup-heading-block d-flex d-column">
+
+                        <h3 class="ff-din-pro t-uppercase fw-6 c-dblack no-lh">{{ block.settings.ovteambox-name }}</h3>
+
+                        <p class="ff-ibm-plex-mono t-uppercase fw-4 c-rich-black">{{ block.settings.ovteambox-designation }}</p>
+
+                    </div>
+
+                    <div class="team-member-popup-detail-block">
+
+                        <p>
+
+                          {{ block.settings.ovteambox-detail }}
+                            
+                        </p>
+
+                    </div>
+
+                </div>
+            
+            </div>
+
+        </div>
+          
+        {% endfor %}
+      
+        <!-- Slider Navigation Block -->
+        <div class="slider-navigation-block p-rel">
+
+            <!-- Navigation First Line -->
+            <div class="slider-navigation-lines"></div>
+
+            <!-- Navigation Second Line -->
+            <div class="slider-navigation-lines"></div>
+
+            <!-- Navigation Third Line -->
+            <div class="slider-navigation-lines"></div>
+
+            <!-- Navigation Fourth Line -->
+            <div class="slider-navigation-lines"></div>
+
+            <!-- Navigation Fifth Line -->
+            <div class="slider-navigation-lines"></div>
+
+        </div>
+
+    </div>
+    
+  </div>
+  
+</div>
+
+{% schema %}
+  {
+    "name": "Our Team Section",
+    "settings": [
+      {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+      {
+        "type": "text",
+        "id": "ourteam-hd-left",
+        "label": "Enter The Section Left Heading Here:"
+      },
+      {
+        "type": "image_picker",
+        "id": "ourteam-hd-icon",
+        "label": "Insert The Heading Icon Here:"
+      },
+      {
+       "type": "text",
+        "id": "ourteam-hd-rt",
+        "label": "Enter The Section Right Heading Here:" 
+      }
+    ],
+    "blocks": [
+    {
+      "type": "teambox",
+      "name": "Team Member Box",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "ovteambox-img",
+          "label": "Insert Team Member Image Here:"
+        },
+        {
+          "type": "text",
+          "id": "ovteambox-name",
+          "label": "Enter Team Member Name Here:"
+        },
+        {
+          "type": "text",
+          "id": "ovteambox-designation",
+          "label": "Enter Team Member Designation Here:"
+        },
+        {
+          "type": "html",
+          "id": "ovteambox-detail",
+          "label": "Enter Team Member Detail Here:"
+        }
+      ]
+    }
+  ],
+    "presets": [
+      {
+        "name": "Our Team Section"
+      }
+    ]
+  }
+{% endschema %}

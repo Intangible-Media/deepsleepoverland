@@ -1,0 +1,312 @@
+{% schema %}
+{
+  "name": "Our Jeep Gear",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Jeep Gear"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Car Camping Mattresses & Accessories that are bound to make your next road trip even more epic."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Build Your Jeep Sleep Setup"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "number",
+          "id": "rating",
+          "label": "Star rating (1–5)",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "JEEP"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Car Mattress"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Our Jeep Gear",
+      "category": "Home page"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Add icon library -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+    .mcc-our-jeep-gear {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .mcc-out-jeep-gear * {
+      transition: .5s ease-in-out;
+    }
+
+    .mcc-our-jeep-gear-container {
+      display: flex;
+      gap: 50px;
+    }
+
+    .mcc-content {
+      flex: 1 1 100%;
+      max-width: 100%;
+
+    }
+
+    .mcc-card-content {
+      position: absolute;
+      left: 25px;
+      bottom: -40px;
+      transition: .5s ease-in-out;
+      z-index: 1;
+    }
+
+    .mcc-card:hover .mcc-card-content {
+      bottom: 25px;
+    }
+
+    .mcc-card:hover .mcc-card-button {
+      opacity: 1
+    }
+
+    .mcc-heading {
+      margin-bottom: 0.5rem;
+    }
+
+    .mcc-subtext {
+      margin-bottom: 1.5rem;
+      color: #555;
+    }
+
+    .mcc-button {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      margin-top: 20px;
+      padding: 15px 30px;
+      margin-top: 25px;
+      border: none;
+      font-family: DINPro, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .mcc-card-button {
+      opacity: 0;
+      background-color: #c6af75;
+      padding: 15px 30px;
+      margin-top: 25px;
+      border: none;
+      font-family: DINPro, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .mcc-cards {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; /* for smooth scrolling on iOS */
+      scroll-padding: 0 16px;
+    }
+
+    .mcc-cards::-webkit-scrollbar {
+      width: 0px;
+      height: 0px;
+    }
+
+    /* Track */
+    .mcc-cards::-webkit-scrollbar-track {
+      box-shadow: inset 0 0 0px grey;
+      border-radius: 0px;
+    }
+
+    /* Handle */
+    .mcc-cards::-webkit-scrollbar-thumb {
+      background: red;
+      border-radius: 0px;
+    }
+
+    /* Handle on hover */
+    .mcc-cards::-webkit-scrollbar-thumb:hover {
+      background: #b30000;
+    }
+
+    .mcc-card {
+      aspect-ratio: 63 / 86;
+      background: #f9f9f9;
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      scroll-snap-align: start;
+      display: flex;
+      width: 315px;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .mcc-card-image {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      position: relative;
+    }
+
+    .mcc-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.1) 20%,
+        rgba(0, 0, 0, 0) 50%,
+        rgba(0, 0, 0, 0.1) 80%,
+        rgba(0, 0, 0, 0.6) 100%
+      );
+    }
+
+    .mcc-card:hover::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.3) 20%,
+      rgba(0, 0, 0, 0.1) 50%,
+      rgba(0, 0, 0, 0.3) 80%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+  }
+
+    .mcc-card-stars {
+      padding: 0;
+      font-size: 20px;
+      color: gold;
+      z-index: 1;
+      position: absolute;
+      right: 25px;
+      top: 15px;
+    }
+
+    .mcc-star--inactive {
+      color: #ddd;
+    }
+
+    .mcc-card-subtitle {
+      padding: 0;
+      font-size: 1.7rem;
+      text-transform: uppercase;
+      color: #fff;
+
+    }
+
+    .mcc-card-title {
+      padding: 0;
+      font-size: 2.2rem;
+      font-weight: bold;
+
+      color: #fff;
+    }
+
+    @media screen and (min-width: 768px) {
+      .mcc-content {
+        flex: 0 0 25%;
+        max-width: 25%;
+      }
+
+      .mcc-card {
+        aspect-ratio: 63 / 86;
+        flex-shrink: 0;
+      }
+    }
+</style>
+
+<section class="mcc-our-jeep-gear ds-xl-padding">
+  <div class="mcc-our-jeep-gear-container page-width">
+    <div class="mcc-content">
+      <h2 class="mcc-heading medium-heading">{{ section.settings.heading }}</h2>
+      <p class="mcc-subtext">{{ section.settings.subtext }}</p>
+      <a href="{{ section.settings.button_link }}" class="mcc-button">
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+    <div class="mcc-cards">
+      {% for block in section.blocks %}
+        <a href="/" class="mcc-card">
+          {% if block.settings.image %}
+            <img
+              src="{{ block.settings.image | img_url: '600x600' }}"
+              alt="{{ block.settings.title | escape }}"
+              class="mcc-card-image"
+            >
+          {% endif %}
+          <div class="mcc-card-stars">
+            {% for i in (1..5) %}
+              {% if i <= block.settings.rating %}
+                <span>★</span>
+              {% else %}
+                <span class="mcc-star--inactive">★</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="mcc-card-content">
+            <p class="mcc-card-subtitle">{{ block.settings.subtitle }}</p>
+            <h3 class="mcc-card-title">{{ block.settings.title }}</h3>
+            <button class="mcc-card-button">Add to Cart</button>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ds_collection_header_x6AyJ4": {
+      "type": "ds-collection-header",
+      "name": "DS Simple Collection Hero",
+      "settings": {
+        "button_1_label": "Shop Womens",
+        "button_1_url": "",
+        "button_2_label": "Shop Mens",
+        "button_2_url": ""
+      }
+    },
+    "running_iconbar_sc_bPMN3j": {
+      "type": "running-iconbar-sc",
+      "blocks": {
+        "runningbar_item_block_PEwG4E": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/USA-AWD-icon.svg",
+            "runningbar-text": "USA-AWD"
+          }
+        },
+        "runningbar_item_block_63KJH4": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/campicon.svg",
+            "runningbar-text": "CAMPERS"
+          }
+        },
+        "runningbar_item_block_TLEgqw": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/overlandicon.svg",
+            "runningbar-text": "overland"
+          }
+        },
+        "runningbar_item_block_pzhaqi": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/treadicon.svg",
+            "runningbar-text": "Tread"
+          }
+        },
+        "runningbar_item_block_ERLmtL": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/Done_DONEicon.svg",
+            "runningbar-text": "Done&DONE"
+          }
+        },
+        "runningbar_item_block_TDFxFb": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/DS4u.svg",
+            "runningbar-text": "DS4u"
+          }
+        }
+      },
+      "block_order": [
+        "runningbar_item_block_PEwG4E",
+        "runningbar_item_block_63KJH4",
+        "runningbar_item_block_TLEgqw",
+        "runningbar_item_block_pzhaqi",
+        "runningbar_item_block_ERLmtL",
+        "runningbar_item_block_TDFxFb"
+      ],
+      "settings": {}
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "disabled": true,
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "ds_collection_grid_PzgdEj": {
+      "type": "ds-collection-grid",
+      "name": "DS Collection Grid",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ds_collection_header_x6AyJ4",
+    "running_iconbar_sc_bPMN3j",
+    "banner",
+    "product-grid",
+    "ds_collection_grid_PzgdEj"
+  ]
+}

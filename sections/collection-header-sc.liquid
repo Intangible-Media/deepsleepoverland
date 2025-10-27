@@ -1,0 +1,67 @@
+{% comment %}
+  {% if collection.title != 'Truckbed Mattresses' %}
+    <section
+      class="shop-gearcollection-header"
+      style='background-image: url("{{ section.settings.clc-hd-bgimg | image_url }}");'
+    >
+      <div class="page-width">
+        <div class="shopgear-collection-header-block d-flex d-column">
+          <div class="shpgear-collection-hdrtabs d-flex a-i-center">
+            <a href="https://deepsleepoverlanddev.myshopify.com/" class="ff-ibm-plex-mono fw-4 t-uppercase c-sand-light"
+              >home</a
+            >
+
+            <p class="c-sand-light ff-ibm-plex-mono fw-4 t-uppercase">/</p>
+
+            <a href="{{ collection.url }}" class="ff-ibm-plex-mono fw-4 t-uppercase c-sand-light">SHOP</a>
+
+            <p class="c-sand-light ff-ibm-plex-mono fw-4 t-uppercase">/</p>
+
+            <p class="ff-ibm-plex-mono fw-4 t-uppercase c-sand-light">{{ collection.title }}</p>
+          </div>
+
+          <div class="shpgear-collection-hdr d-flex a-i-center">
+            <h1 class="h-primary ff-din-pro t-uppercase fw-6 c-sand-light">{{ section.settings['clc-hd-lft-txt'] }}</h1>
+
+            <img src="{{ section.settings.clc-hd-icon | img_url: 'master' }}" alt="chunkicon">
+
+            <h1 class="h-primary ff-din-pro t-uppercase fw-6 c-sand-light">{{ section.settings['clc-hd-right-txt'] }}</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Collection Header SC",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "clc-hd-bgimg",
+      "label": "Insert Header Background Here:"
+    },
+    {
+      "type": "text",
+      "id": "clc-hd-lft-txt",
+      "label": "Enter Left Heading Here:"
+    },
+    {
+      "type": "image_picker",
+      "id": "clc-hd-icon",
+      "label": "Insert Heading Icon Here:"
+    },
+    {
+      "type": "text",
+      "id": "clc-hd-right-txt",
+      "label": "Enter Right Heading Here:"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Header SC"
+    }
+  ]
+}
+{% endschema %}

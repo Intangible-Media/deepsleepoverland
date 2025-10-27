@@ -1,0 +1,860 @@
+{% comment %}
+  DeepSleep Overlay Mega Menu (polished)
+  - Mount at top of <body> or anywhere global.
+  - Open via:
+      1) Add class "ds-mm-open" to <body>, OR
+      2) Give your “Shop” nav link: data-ds-mm-trigger="shop"
+         (This snippet will attach hover/click handlers to open/close.)
+{% endcomment %}
+
+<style>
+  /* ==========================================================================
+    DeepSleep Mega Menu (DS-MM) — Cleaned & Commented
+    --------------------------------------------------------------------------
+    Notes:
+    - Keeps original visual intent
+    - Uses consistent units & variables
+    - Removes duplicate/invalid rules (e.g., // comments in CSS)
+    - Clarifies layout at key breakpoints
+    ========================================================================== */
+
+  /* ========== THEME TOKENS / GLOBALS ====================================== */
+  :root {
+    --ds-mm-bg: rgba(0, 0, 0, .55);
+    --ds-mm-panel: #252833;
+    --ds-mm-panel-2: #1b1b1c;
+    --ds-mm-text: #e8e9ec;
+    --ds-mm-muted: #b9bcc1;
+    --ds-mm-accent: #d2b56c;
+    --ds-mm-border: #2a2a2f;
+    --ds-mm-card: #101012;
+
+    /* Spacing scale (tweak here to reflow paddings globally) */
+    --ds-space-1: .5rem;
+    --ds-space-2: .75rem;
+    --ds-space-3: 1rem;
+    --ds-space-4: 1.25rem;
+    --ds-space-5: 1.5rem;
+    --ds-space-6: 2rem;
+    --ds-space-7: 3rem;
+    --ds-space-8: 5rem;
+
+    /* Layout heights */
+    --ds-header-desktop: 72px;
+    --ds-header-mobile: 58px;
+  }
+
+  /* Utility: clamp text to two lines */
+  .ds-mm-limited-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ========== OVERLAY SHELL / CONTAINER =================================== */
+  .ds-mm-container {
+    position: fixed;
+    inset: 0;
+    top: var(--ds-mm-top, var(--ds-header-desktop)); /* allows runtime override */
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity .18s ease;
+  }
+
+  @media (max-width: 550px) {
+    .ds-mm-container { top: var(--ds-header-mobile); }
+  }
+
+  /* Dimmed backdrop catches clicks to close */
+  .ds-mm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--ds-mm-bg);
+  }
+
+  /* ========== PANEL ======================================================== */
+  .ds-mm-inner {
+    position: relative;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #18181a, var(--ds-mm-panel));
+    border: 1px solid var(--ds-mm-border);
+    border-top: none;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+    color: var(--ds-mm-text);
+    transform: translateY(-8px);
+    transition: transform 0.22s ease;
+    overflow: hidden;
+  }
+
+  /* Subtle texture/gradient overlay behind content */
+  .ds-mm-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%),
+      url('https://cdn.shopify.com/s/files/1/0601/9226/0262/files/ds-light-pattern.png?v=1760120871');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    z-index: 0;
+    pointer-events: none; /* ensure UI remains interactive */
+  }
+
+  /* Open state */
+  .ds-mm-open .ds-mm-container {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ds-mm-open .ds-mm-inner {
+    transform: translateY(0);
+  }
+
+  /* ========== HEADER / CONTROLS =========================================== */
+  .ds-mm-header {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-3);
+    padding: 30px var(--ds-space-8);
+    border-bottom: 1px solid var(--ds-mm-border);
+    /* background: var(--ds-mm-panel-2);  // optional; uncomment if needed */
+  }
+
+  @media (max-width: 550px) {
+    .ds-mm-header {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      flex-direction: column-reverse;
+      gap: 25px;
+    }
+  }
+
+  .ds-mm-tabs {
+    display: flex;
+    gap: var(--ds-space-2);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ds-mm-tab {
+    appearance: none;
+    border: 1px solid var(--ds-mm-border);
+    background: #121213;
+    color: #dfe2e8;
+    padding: 12px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .ds-mm-tab[aria-selected="true"] {
+    background: var(--ds-mm-accent);
+    color: #111;
+    border-color: transparent;
+    font-weight: 700;
+  }
+
+  .ds-mm-spacer { flex: 1 1 auto; }
+
+  .ds-mm-close {
+    appearance: none;
+    border: 1px solid var(--ds-mm-border);
+    background: #121213;
+    color: #fff;
+    border-radius: 3px;
+    padding: 8px 10px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* ========== BODY / PANES ================================================ */
+  .ds-mm-body {
+    padding: var(--ds-space-7) var(--ds-space-8);
+    padding-top: 3rem;
+  }
+
+  @media (max-width: 550px) {
+    .ds-mm-body {
+      padding-top: .5rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  /* Tab windows */
+  .ds-mm-window { display: none; }
+  .ds-mm-window.is-active { display: block; }
+
+  /* ========== GRID SYSTEM ================================================== */
+  /* Product & fitment grids share responsive column logic */
+  .ds-mm-product-grid,
+  .ds-mm-fitment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+  }
+
+  .ds-mm-fitment-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* Wide -> narrow collapse */
+  @media (max-width: 1600px) {
+    .ds-mm-fitment-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1200px) {
+    .ds-mm-product-grid,
+    .ds-mm-fitment-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1024px) {
+    .ds-mm-product-grid,
+    .ds-mm-fitment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .ds-mm-product-grid,
+    .ds-mm-fitment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .ds-mm-product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .ds-mm-fitment-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+  }
+
+  /* ========== FITMENT SECTION ELEMENTS ==================================== */
+  .ma_mega_view_all {
+    /* only targeted inside fitment/product grids as needed */
+  }
+
+  /* Force "view all" to span full width in fitment grid on desktop */
+  .ds-mm-fitment-grid .ma_mega_view_all {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    align-self: end;
+  }
+
+  /* Fitment section title */
+  .ds-mm-fitment-title {
+    font-weight: 500;
+    font-size: 19px;
+    color: rgb(171 162 139);
+    margin-bottom: 30px;
+  }
+
+  /* Make title span full width in fitment grid */
+  .ds-mm-fitment-grid .ds-mm-fitment-title {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+    align-self: start;
+  }
+
+  @media (max-width: 550px) {
+    .ds-mm-fitment-title { text-align: center; }
+
+    .ds-mm-fitment-grid .ds-mm-fitment-title { grid-column: span 3; }
+
+    /* Optional: last card spans to balance layout on tight screens */
+    .ds-mm-fitment-grid .ds-mm-card:last-child { grid-column: span 2; }
+  }
+
+  /* ========== FITMENT "FIND" TILE (HERO CARD) ============================= */
+  /* Visually-prominent hero tile that can sit inside the grid */
+  .ds-mm-fitment-find {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px;
+
+    aspect-ratio: 1 / 1;
+    min-height: 225px;
+    width: 450px; /* fixed width on wide screens for emphasis */
+
+    color: #fff;
+    background-image: url('https://cdn.shopify.com/s/files/1/0601/9226/0262/files/DSC09334-Enhanced-NR.jpg?v=1759379966');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .28);
+
+    /* scrim variables */
+    --ds-overlay: rgba(12, 13, 16, .55);
+    --ds-overlay-strong: rgba(12, 13, 16, .75);
+  }
+
+  /* Scrim overlay for text legibility */
+  .ds-mm-fitment-find::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--ds-overlay) 40%,
+        var(--ds-overlay-strong) 100%
+      );
+    transition: opacity .25s ease;
+  }
+
+  /* Keep tile content above overlay */
+  .ds-mm-fitment-find > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hover/focus polish */
+  .ds-mm-fitment-find:hover::before,
+  .ds-mm-fitment-find:focus-within::before {
+    opacity: .85;
+  }
+
+  .ds-mm-fitment-find h3 {
+    font-size: 20px;
+    margin-top: auto;
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+
+  .ds-mm-fitment-find button {
+    color: rgb(24, 23, 20);
+    font-family: DINPro, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.75px;
+    line-height: 140%;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-color: rgb(198, 175, 117);
+    display: inline-block;
+    cursor: pointer;
+    box-sizing: border-box;
+    text-decoration: none;
+    padding: 16px 38px; /* removed !important */
+    outline: none;
+  }
+
+  @media (max-width: 550px) {
+    .ds-mm-fitment-find {
+      width: 100%;
+      aspect-ratio: 1 / .65;
+      min-height: unset;
+    }
+  }
+
+  /* ========== FITMENT LIST (TEXT GROUP) =================================== */
+  .ds-mm-fitment-list * { color: white; }
+
+  #ds-mm-pane-bundles .ma_mega_view_all,
+  #ds-mm-pane-accessories .ma_mega_view_all {
+    margin-top: 40px;
+    margin-bottom: 0;
+  }
+
+  .ds-mm-fitment-list h4 {
+    font-family: DINPro, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: rgb(245, 241, 230);
+  }
+
+  .ds-mm-fitment-list li { margin-bottom: 10px; }
+
+  @media (max-width: 550px) {
+    .ds-mm-fitment-list li { margin-bottom: 2px; font-size: 13px; }
+    .ds-mm-fitment-list h4 { margin-bottom: 5px; }
+  }
+
+  /* ========== CARDS ======================================================= */
+  .ds-mm-card {
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    grid-column: span 1;
+    border-radius: 0;
+    overflow: hidden;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .ds-mm-card:hover { transform: translateY(-2px); }
+
+  .ds-mm-img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    background: #0b0b0c;
+    display: block;
+  }
+
+  .ds-mm-meta { padding: 0; }
+
+  .ds-mm-badge {
+    display: inline-block;
+    font-size: .72rem;
+    color: #cbd0d6;
+    border: 1px solid var(--ds-mm-border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+
+  .ds-mm-title {
+    margin: 10px 0 0 0;
+    font-weight: 500;
+    font-size: 20px;
+    font-family: DINPro, sans-serif;
+    color: #ffffff;
+  }
+
+  .ds-mm-desc {
+    margin: 0 0 10px;
+    color: #c7c9ce;
+    font-size: .92rem;
+  }
+
+  .ds-mm-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .ds-mm-link {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--ds-mm-border);
+    background: #121213;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .ds-mm-price { margin-left: auto; font-weight: 400; }
+
+  /* ========== MATS PANE LAYOUT =========================================== */
+  .ds-mmpane-mats-inner {
+    display: flex;
+    gap: 75px;
+  }
+
+  @media (max-width: 550px) {
+    .ds-mmpane-mats-inner {
+      flex-direction: column;
+      gap: 35px;
+    }
+    .ds-mm-container { overflow: auto; }
+    .ds-mm-title { font-size: 13px; }
+  }
+
+  /* ========== ACCESSIBILITY & MOTION ===================================== */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-mm-container,
+    .ds-mm-inner,
+    .ds-mm-card { transition: none !important; }
+  }
+
+</style>
+
+<section class="ds-mm-container" role="dialog" aria-modal="true" aria-label="Shop menu" hidden>
+  <div class="ds-mm-backdrop" data-ds-mm-close></div>
+
+  <div class="ds-mm-inner" tabindex="-1">
+    <header class="ds-mm-header page-width">
+      <nav class="ds-mm-tabs" role="tablist" aria-label="Shop categories">
+        <button class="ds-mm-tab" role="tab" aria-selected="true" aria-controls="ds-mm-pane-mats" id="ds-mm-tab-mats">Mattress</button>
+        <button class="ds-mm-tab" role="tab" aria-selected="false" aria-controls="ds-mm-pane-bundles" id="ds-mm-tab-bundles">Bundles</button>
+        <button class="ds-mm-tab" role="tab" aria-selected="false" aria-controls="ds-mm-pane-accessories" id="ds-mm-tab-accessories">Accessories</button>
+      </nav>
+      {% comment %}
+      {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {% endcomment %}
+
+      <dynamic-search-form style="margin-right: 0;" class="search-modal__form header-search__middle">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+          <div class="search-field">
+            <input
+              class="search__input header-search js-search-input"
+              id="{{ input_id }}"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="Search"
+              data-placeholder-one="4Runner Solo Mats"
+              data-placeholder-two="Bronco Solo Mats"
+              data-placeholder-three="Leveling Mats"
+              data-placeholder-prompts-mob="true"
+              data-typing-speed="100"
+              data-deleting-speed="60"
+              data-delay-after-deleting="500"
+              data-delay-before-first-delete="2000"
+              data-delay-after-word-typed="2400"
+              autocomplete="off"
+            >
+            <input type="hidden" name="options[prefix]" value="last">
+            <button type="reset" class="reset__button field__button js-search-reset" aria-label="{{ 'general.search.reset' | t }}">
+              <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                <use xlink:href="#icon-reset"></use>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <div class="js-search-results search-results hidden" aria-expanded="false" style="color: black !impo"></div>
+        <div class="overlay js-search-overlay"></div>
+      </dynamic-search-form>
+  
+      <button style="display:none;" class="ds-mm-close" type="button" data-ds-mm-close aria-label="Close menu">Close</button>
+    </header>
+    
+    <div class="ds-mm-body page-width">
+      <!-- Mats -->
+      <div class="ds-mm-window is-active" id="ds-mm-pane-mats" role="tabpanel" aria-labelledby="ds-mm-tab-mats">
+        <div class="ds-mmpane-mats-inner">
+          <div class="ds-mm-fitment-grid">
+            <h3 class="ds-mm-fitment-title">
+              Our Most Popular Vehicals
+            </h3>
+  
+            {% comment %} Example cards — replace with dynamic Liquid loops as desired {% endcomment %}
+            {% comment %} 
+              <article class="ds-mm-card">
+                <div class="ds-mm-fitment-list" data-accordion="">
+                  <h4>Jeep</h4>
+                  <ul>
+                    <li><a href="#">Wrangler</a></li>
+                    <li><a href="#">Gladiator</a></li>
+                    <li><a href="#">Cherokee</a></li>
+                  </ul>
+                </div>
+              </article>
+            {% endcomment %}
+            {% comment %}
+              DS Fitment Menu
+              Pulls from navigation menu: "fitment-menu"
+              Each top-level item becomes an <article> card with a linked <h4>.
+              Each child item becomes a list item link.
+            {% endcomment %}
+
+            {% assign fitment_menu = linklists['fitment-menu'] %}
+
+            {% if fitment_menu.links.size > 0 %}
+              {% for brand in fitment_menu.links %}
+                <article class="ds-mm-card">
+                  <div class="ds-mm-fitment-list" data-accordion="">
+                    <h4>
+                      <a href="{{ brand.url }}" class="ds-mm-fitment-heading">
+                        {{ brand.title }}
+                      </a>
+                    </h4>
+
+                    {% if brand.links.size > 0 %}
+                      <ul>
+                        {% for model in brand.links %}
+                          <li>
+                            <a href="{{ model.url }}" class="ds-mm-fitment-link">
+                              {{ model.title }}
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            {% endif %}
+
+  
+            <a href="/collections/mattresses" class="ma_mega_view_all ">See All Products</a>
+            
+          </div>
+          <div class="ds-mm-fitment-find">
+            <h3>Find My Car</h3>
+            <button>Your Fitment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundles -->
+      <div class="ds-mm-window" id="ds-mm-pane-bundles" role="tabpanel" aria-labelledby="ds-mm-tab-bundles">
+        <h3 class="ds-mm-fitment-title">
+          Our Most Popular Bundles
+        </h3>
+        <div class="ds-mm-product-grid">
+          {% comment %}
+            DeepSleep Mega Menu: Dynamic "Mattresses" Grid
+            - Shows top 4 best-selling products from the "mattresses" collection
+            - Matches .ds-mm-card layout
+          {% endcomment %}
+
+          {% assign mattress_collection = collections['bundles'] %}
+
+          {% if mattress_collection and mattress_collection.products.size > 0 %}
+            {% for product in mattress_collection.products | limit: 4 %}
+              <article class="ds-mm-card">
+                {% if product.featured_image %}
+                  <a href="{{ product.url }}" title="{{ product.title | escape }}" class="ds-mm-limited-text">
+                    <img 
+                      class="ds-mm-img" 
+                      src="{{ product.featured_image | image_url: width: 800 }}" 
+                      alt="{{ product.featured_image.alt | escape }}" 
+                      loading="lazy"
+                    >
+                  </a>
+                {% endif %}
+
+                <div class="ds-mm-meta">
+                  <h3 class="ds-mm-title">
+                    <a href="{{ product.url }}" style="color: inherit; text-decoration: none;" class="ds-mm-limited-text">
+                      {{ product.title }}
+                    </a>
+                  </h3>
+
+                  <span class="ds-mm-price">
+                    {% if product.price_varies %}
+                      From {{ product.price_min | money }}
+                    {% else %}
+                      {{ product.price | money }}
+                    {% endif %}
+                  </span>
+
+                  {% if product.description != blank %}
+                    <p class="ds-mm-desc" style="display: none;">
+                      {{ product.description | strip_html | truncate: 100 }}
+                    </p>
+                  {% endif %}
+
+                  <div class="ds-mm-row" style="display: none;">
+                    <form action="/cart/add" method="post" enctype="multipart/form-data">
+                      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                      <button type="submit" class="ds-mm-link">Add to Cart</button>
+                    </form>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+
+          {% else %}
+            <p>No mattresses found.</p>
+          {% endif %}
+
+
+        </div>
+        <a href="/collections/bundles" class="ma_mega_view_all">See All Products</a>
+
+      </div>
+
+      <!-- Accessories -->
+      <div class="ds-mm-window" id="ds-mm-pane-accessories" role="tabpanel" aria-labelledby="ds-mm-tab-accessories">
+         <h3 class="ds-mm-fitment-title">
+          Our Most Popular Accessories
+        </h3>
+        <div class="ds-mm-product-grid">
+          {% comment %}
+            DeepSleep Mega Menu: Dynamic "Mattresses" Grid
+            - Shows top 4 best-selling products from the "mattresses" collection
+            - Matches .ds-mm-card layout
+          {% endcomment %}
+
+          {% assign mattress_collection = collections['camp-accessories'] %}
+
+          {% if mattress_collection and mattress_collection.products.size > 0 %}
+            {% for product in mattress_collection.products | sort: 'best-selling' | limit: 4 %}
+              <article class="ds-mm-card">
+                {% if product.featured_image %}
+                  <a href="{{ product.url }}" title="{{ product.title | escape }}">
+                    <img 
+                      class="ds-mm-img" 
+                      src="{{ product.featured_image | image_url: width: 800 }}" 
+                      alt="{{ product.featured_image.alt | escape }}" 
+                      loading="lazy"
+                    >
+                  </a>
+                {% endif %}
+
+                <div class="ds-mm-meta">
+                  <h3 class="ds-mm-title">
+                    <a href="{{ product.url }}" class="ds-mm-limited-text" style="color: inherit; text-decoration: none;">
+                      {{ product.title }}
+                    </a>
+                  </h3>
+
+                  <span class="ds-mm-price">
+                    {% if product.price_varies %}
+                      From {{ product.price_min | money }}
+                    {% else %}
+                      {{ product.price | money }}
+                    {% endif %}
+                  </span>
+
+                  {% if product.description != blank %}
+                    <p class="ds-mm-desc" style="display: none;">
+                      {{ product.description | strip_html | truncate: 100 }}
+                    </p>
+                  {% endif %}
+
+                  <div class="ds-mm-row" style="display: none;">
+                    <form action="/cart/add" method="post" enctype="multipart/form-data">
+                      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                      <button type="submit" class="ds-mm-link">Add to Cart</button>
+                    </form>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+
+          {% else %}
+            <p>No mattresses found.</p>
+          {% endif %}
+
+        </div>
+        <a href="/collections/camp-accessories" class="ma_mega_view_all">See All Products</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var body = document.body;
+  var DEFAULT_SELECTOR = '.ds-mm-container';
+
+  function getContainer(sel){
+    return document.querySelector(sel || DEFAULT_SELECTOR);
+  }
+
+  // === Public API ===
+  function openMenu(e, sel){
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    var container = getContainer(sel);
+    if(!container) return;
+
+    body.classList.add('ds-mm-open');
+    container.removeAttribute('hidden');
+
+    var panel = container.querySelector('.ds-mm-inner');
+    if(panel && panel.focus) panel.focus({preventScroll:true});
+
+    // prevent background scroll
+    body.style.overflow = 'hidden';
+  }
+
+  function closeMenu(e, sel){
+    // remove this before launch
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    var container = getContainer(sel);
+    if(!container) return;
+
+    body.classList.remove('ds-mm-open');
+    setTimeout(function(){ container.setAttribute('hidden',''); }, 180);
+    body.style.overflow = '';
+  }
+
+  function showPane(id, sel){
+    var container = getContainer(sel);
+    if(!container) return;
+    var tabs  = container.querySelectorAll('.ds-mm-tab');
+    var panes = container.querySelectorAll('.ds-mm-window');
+
+    panes.forEach(function(p){ p.classList.remove('is-active'); });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+
+    var pane = container.querySelector('#'+id);
+    var tab  = Array.from(tabs).find(function(t){ return t.getAttribute('aria-controls') === id; });
+
+    if(pane) pane.classList.add('is-active');
+    if(tab)  tab.setAttribute('aria-selected','true');
+  }
+
+  // Expose globals (simple aliases) + a namespaced API
+  window.openMenu  = openMenu;
+  window.closeMenu = closeMenu;
+  window.dsMM = Object.assign(window.dsMM || {}, {
+    openMenu: openMenu,
+    closeMenu: closeMenu,
+    showPane: showPane,
+    containerSelector: DEFAULT_SELECTOR
+  });
+
+  // === Internal wiring (still works as before) ===
+  var container = getContainer();
+  if(!container) return;
+
+  // Hover/click trigger if present
+  var trigger = document.querySelector('[data-ds-mm-trigger="shop"]');
+  if(trigger){
+    var hoverTimer=null;
+    function openSoon(){ clearTimeout(hoverTimer); hoverTimer=setTimeout(openMenu, 90); }
+    function closeSoon(){ clearTimeout(hoverTimer); hoverTimer=setTimeout(closeMenu, 160); }
+
+    // Desktop hover/focus
+    trigger.addEventListener('mouseenter', openSoon);
+    trigger.addEventListener('mouseleave', closeSoon);
+    trigger.addEventListener('focusin', openSoon);
+    trigger.addEventListener('focusout', closeSoon);
+
+    // Click to toggle
+    trigger.addEventListener('click', function(e){
+      var href = trigger.getAttribute('href')||'';
+      if(href === '#' || href === '' || href === 'javascript:void(0)'){ e.preventDefault(); }
+      if(body.classList.contains('ds-mm-open')) closeMenu(e); else openMenu(e);
+    });
+  }
+
+  // Keep open while mouse over panel (desktop)
+  container.addEventListener('mouseenter', function(){ clearTimeout(window.__dsmmCloseTimer); });
+  container.addEventListener('mouseleave', function(){
+    clearTimeout(window.__dsmmCloseTimer);
+    window.__dsmmCloseTimer = setTimeout(closeMenu, 140);
+  });
+
+  // Backdrop & close buttons
+  container.querySelectorAll('[data-ds-mm-close]').forEach(function(btn){
+    btn.addEventListener('click', closeMenu);
+  });
+
+  // ESC + arrow navigation
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && body.classList.contains('ds-mm-open')) closeMenu(e);
+    if((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && body.classList.contains('ds-mm-open')){
+      var tabs  = Array.from(container.querySelectorAll('.ds-mm-tab'));
+      var active = tabs.findIndex(function(t){ return t.getAttribute('aria-selected') === 'true'; });
+      if(active === -1) return;
+      var next = e.key === 'ArrowRight' ? (active+1)%tabs.length : (active-1+tabs.length)%tabs.length;
+      tabs[next].click();
+      if(tabs[next].focus) tabs[next].focus({preventScroll:true});
+    }
+  });
+
+  // Tabs click wiring
+  var tabs = container.querySelectorAll('.ds-mm-tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      showPane(tab.getAttribute('aria-controls'));
+    });
+  });
+
+  // Optional: expose custom events if you want to listen elsewhere
+  // (uncomment to dispatch on open/close)
+  /*
+  var _open = openMenu, _close = closeMenu;
+  openMenu = function(e, sel){ _open(e, sel); window.dispatchEvent(new CustomEvent('dsmm:open')); }
+  closeMenu = function(e, sel){ _close(e, sel); window.dispatchEvent(new CustomEvent('dsmm:close')); }
+  */
+
+})();
+</script>

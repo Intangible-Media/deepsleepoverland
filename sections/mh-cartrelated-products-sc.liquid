@@ -1,0 +1,70 @@
+{%- if recommendations.performed? -%}
+  {%- if recommendations.products_count > 0 -%}
+    {%- for product in recommendations.products -%}
+      <div class="related-product-slide swiper-slide d-flex">
+        <div class="related-product-img-block">
+          <a href="{{ product.url }}"><img src="{{ product | img_url: '480x' }}" alt="{{ product.title }}"></a>
+        </div>
+        <div class="related-product-info-block">
+          <div class="related-product-infohd-block">
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.price | money }}</p>
+          </div>
+          <product-form>
+            {% assign product_form_id = 'add-recommended-' | append: product.id %}
+            {%- form 'product',
+              product,
+              id: product_form_id,
+              class: 'form',
+              novalidate: 'novalidate',
+              data-type: 'add-to-cart-form'
+            -%}
+              <input
+                type="hidden"
+                name="id"
+                value="{{ product.selected_or_first_available_variant.id }}"
+                class="product-variant-id"
+                {% if product.selected_or_first_available_variant.available == false %}
+                  disabled
+                {% endif %}
+              >
+              <button
+                id="{{ product_form_id }}-submit"
+                type="submit"
+                name="add"
+                class="related-product-addtocart-btn jd-t-open jd-cursor-target"
+                aria-haspopup="dialog"
+                aria-labelledby="{{ product_form_id }}-submit title-{{ product.id }}"
+                aria-live="polite"
+                data-sold-out-message="true"
+                {% if product.selected_or_first_available_variant.available == false %}
+                  disabled
+                {% endif %}
+              >
+                <span>
+                  {%- if product.selected_or_first_available_variant.available -%}
+                    {{ 'products.product.add_to_cart' | t }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>
+                <span class="sold-out-message hidden">
+                  {{ 'products.product.sold_out' | t }}
+                </span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            {%- endform -%}
+          </product-form>
+
+          {% comment %} <a class="related-product-addtocart-btn jd-t-open jd-cursor-target" href="{{ product.url }}">Select</a> {% endcomment %}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Related Products"
+}
+{% endschema %}

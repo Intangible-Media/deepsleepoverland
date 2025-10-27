@@ -1,0 +1,410 @@
+{% schema %}
+{
+  "name": "Vehicle Mattress Table",
+  "tag": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Vehicle Mattress Table"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .fitment-table-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 20px;
+  }
+
+  .fitment-table-search {
+    margin-bottom: 20px;
+  }
+
+
+
+  .fitment-table-search input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  table.fitment-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  table.fitment-table form {
+    text-align: right;
+  }
+
+  table.fitment-table th,
+  table.fitment-table td {
+    padding: 12px;
+    border: none;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  {% comment %} table.fitment-table th:first-child,
+  table.fitment-table td:first-child {
+    text-align: center;
+  } {% endcomment %}
+
+  {% comment %} table.fitment-table td:first-child {
+    background-color: white;
+  } {% endcomment %}
+
+  table.fitment-table th {
+    background-color: #f4f4f4;
+  }
+
+  .fitment-image {
+    width: 75px;
+    height: auto;
+    border-radius: 4px;
+
+    background-color: #ffffff;
+  }
+
+  .add-to-cart-btn {
+    border: 0px solid #000000;
+    color: rgb(24, 23, 20);
+    font-family: DINPro, sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: -0.75px;
+    line-height: 140%;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-color: rgb(198, 175, 117);
+    display: inline-block;
+    list-style: outside none none;
+    cursor: pointer;
+    box-sizing: border-box;
+    text-decoration: none;
+    padding: 13px 25px !important;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .add-to-cart-btn:hover {
+    background-color: #218838;
+  }
+
+  .pagination {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .pagination button {
+    padding: 6px 12px;
+    margin: 0 4px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .pagination button.active {
+    background-color: #000;
+    color: white;
+  }
+</style>
+
+<div class="fitment-table-container">
+  <div class="fitment-table-search">
+    <input type="text" id="fitment-search" placeholder="Search for your vehicle (e.g. RAV4, Jeep, Bronco)">
+  </div>
+
+  <table class="fitment-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Vehicle</th>
+        <th>Product</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="fitment-table-body"></tbody>
+  </table>
+
+  <div class="pagination" id="fitment-pagination"></div>
+</div>
+
+<script>
+const vehicleFitments = [
+  {
+    "make": "Toyota",
+    "model": "RAV4",
+    "title": "DeepSleep Mat for Toyota RAV4",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Ford",
+    "model": "Bronco",
+    "title": "DeepSleep Mat for Ford Bronco",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Jeep",
+    "model": "Wrangler",
+    "title": "DeepSleep Mat for Jeep Wrangler",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Subaru",
+    "model": "Outback",
+    "title": "DeepSleep Mat for Subaru Outback",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Honda",
+    "model": "CR-V",
+    "title": "DeepSleep Mat for Honda CR-V",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Chevrolet",
+    "model": "Tahoe",
+    "title": "DeepSleep Mat for Chevrolet Tahoe",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Nissan",
+    "model": "Rogue",
+    "title": "DeepSleep Mat for Nissan Rogue",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Hyundai",
+    "model": "Tucson",
+    "title": "DeepSleep Mat for Hyundai Tucson",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Mazda",
+    "model": "CX-5",
+    "title": "DeepSleep Mat for Mazda CX-5",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Kia",
+    "model": "Sorento",
+    "title": "DeepSleep Mat for Kia Sorento",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "GMC",
+    "model": "Yukon",
+    "title": "DeepSleep Mat for GMC Yukon",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Volkswagen",
+    "model": "Tiguan",
+    "title": "DeepSleep Mat for Volkswagen Tiguan",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "BMW",
+    "model": "X5",
+    "title": "DeepSleep Mat for BMW X5",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Audi",
+    "model": "Q5",
+    "title": "DeepSleep Mat for Audi Q5",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Mercedes-Benz",
+    "model": "GLC",
+    "title": "DeepSleep Mat for Mercedes-Benz GLC",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Lexus",
+    "model": "RX",
+    "title": "DeepSleep Mat for Lexus RX",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Tailored Fit",
+    "fitDescription": "Made perfectly for this car."
+  },
+  {
+    "make": "Volvo",
+    "model": "XC60",
+    "title": "DeepSleep Mat for Volvo XC60",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Tesla",
+    "model": "Model Y",
+    "title": "DeepSleep Mat for Tesla Model Y",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Porsche",
+    "model": "Macan",
+    "title": "DeepSleep Mat for Porsche Macan",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  },
+  {
+    "make": "Land Rover",
+    "model": "Discovery",
+    "title": "DeepSleep Mat for Land Rover Discovery",
+    "url": "/products/deepsleep-solo-mat-for-toyota-rav4",
+    "variantId": "42759024214182",
+    "image": "https://deepsleepoverland.com/cdn/shop/products/Foam-Mat-1_e17277f3-bd34-41cb-a885-6e4aa3e62ce7.png",
+    "fitType": "Can Fit",
+    "fitDescription": "This fits well but squeezes a little on the side."
+  }
+  // (Add remaining 10 below if needed — I can post the next block)
+];
+
+
+  const itemsPerPage = 5;
+  let currentPage = 1;
+  let filteredFitments = [...vehicleFitments];
+
+  function renderTable() {
+    const tbody = document.getElementById('fitment-table-body');
+    tbody.innerHTML = '';
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const items = filteredFitments.slice(start, end);
+
+    items.forEach(item => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td><img src="${item.image}" alt="${item.title}" class="fitment-image" /></td>
+        <td>
+          <strong>${item.make} ${item.model}</strong><br/>
+          <span style="font-size: 12px; padding: 2px 6px; border-radius: 4px; background-color: ${
+            item.fitType === 'Tailored Fit' ? '#28a745' : '#ffc107'
+          }; color: #fff;">${item.fitType}</span><br/>
+          
+        </td>
+        <td>
+          <a href="${item.url}" target="_blank">${item.title}</a><br/>
+          <small>${item.fitDescription}</small>
+        </td>
+        <td>
+          <form method="post" action="/cart/add">
+            <input type="hidden" name="id" value="${item.variantId}" />
+            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+          </form>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const totalPages = Math.ceil(filteredFitments.length / itemsPerPage);
+    const container = document.getElementById('fitment-pagination');
+    container.innerHTML = '';
+
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement('button');
+      btn.textContent = i;
+      btn.classList.toggle('active', i === currentPage);
+      btn.onclick = () => {
+        currentPage = i;
+        renderTable();
+      };
+      container.appendChild(btn);
+    }
+  }
+
+  document.getElementById('fitment-search').addEventListener('input', function () {
+    const query = this.value.toLowerCase();
+    filteredFitments = vehicleFitments.filter(item =>
+      `${item.make} ${item.model}`.toLowerCase().includes(query)
+    );
+    currentPage = 1;
+    renderTable();
+  });
+
+  renderTable();
+</script>

@@ -1,0 +1,47 @@
+<div class="catalog-category-main-parent">
+    <div class="catalog-product-num" style="display:none;">
+        <h4>6 products for {{ collection.title }}</h4>
+    </div>
+    <div class="shop-by-vehicle">
+        <div class="shop-by-vehicle-main-heading">
+            <h3>{{ collection.title }}</h3>
+        </div>
+        <div class="shop-by-vehicle-inner-main">
+            <div class="shop-by-vehicle-sub-heading">
+                <h5>Shop by Vehicle:</h5>
+            </div>
+            <ul class="shop-by-vehicle-main-list">
+                {% assign filters_menu = linklists.shop-by-vehicle-filters %}
+                {% if filters_menu %}
+                  {% for item in filters_menu.links %}
+                    <li>
+                      <a type="button" href="{{ item.url }}" class="main-parent-vehicle-btn {% if item.url == collection.url %}active-vehicle-btn{% endif %}"><img src="{{ 'faq-caret-icon.svg' | asset_url }}" alt="" class="smain-parent-vehicle-btn-icon"><span>{{ item.title }}</span></a>
+                      {% if item.links %}
+                        <ul class="shop-by-vehicle-main-sub-list" {% if item.url == collection.url %}style="display: block;"{% else %}style="display: none;"{% endif %}>
+                          {%- for childlink in item.links -%}
+                            <li>
+                               <a type="button" href="{{ childlink.url }}" class="main-vehicle-sub-btn">{{ childlink.title }}</a> 
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {% endif %}
+                  </li>
+                  {% endfor %}
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+    <div class="shop-by-category">
+      <h3 class="mob_shop_cat">Shop by Category <img src="{{ 'faq-caret-icon.svg' | asset_url }}" alt=""></h3>
+        <ul class="shop-by-category-main-list">
+          {% assign collection_filters = linklists. main-collection-filters %}
+            {% if collection_filters %}
+              {% for item in collection_filters.links %}
+                 <li>
+                    <a type="button" href="{{ item.url }}" class="shop-by-category-btn">{{ item.title }}</a>
+                </li>
+              {% endfor %}
+            {% endif %}
+        </ul>
+    </div>
+</div>

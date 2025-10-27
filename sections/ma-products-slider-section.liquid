@@ -1,0 +1,95 @@
+<style type="text/css">
+  {%- if section.settings.heading != blank -%}
+    .ma_products_slider h1, .ma_products_slider h2 {
+      color: {{section.settings.color_title}}
+    }
+  {%- endif -%}
+</style>
+<div class="ma-section ma_products_slider" id="{{ section.id }}">
+  <div class="ma-shop-collection page-width">
+      <div class="ma_section_header">
+        <div class="ma_section_header_title">
+          <div class="ma_letter_icon">{%- if section.settings.mid_icon !=blank -%}<img src="{{ section.settings.mid_icon | image_url }}">{%- endif -%}</div>
+          {%- if section.settings.heading != blank -%}
+              {{ section.settings.heading }}
+          {%- endif -%}
+        </div>
+        {% if section.settings.button_link != blank %} 
+          <div class="ma_go_link">
+              <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+          </div>
+        {% endif %}
+      </div>
+    <div class="ma_slider_wrapper">
+      {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        <div class="ma_product_box">
+          <a href="{{ product.url }}">
+            {% if product.featured_image != nil %}
+              <img src="{{ product.featured_image | image_url }}">
+            {% endif %}
+            </a>
+          <a href="{{ product.url }}">
+            <span class="ma_category_title"><img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/hover-title-arrow.svg?v=1717795472">{{ product.title }}</span>
+          </a>
+          <div class="ma_product_price">
+            {{ product.price | money }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Most Popular",
+    "settings": [
+      {
+          "type": "html",
+          "id": "heading",
+          "default": "Heading",
+          "label": "Heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "mid_icon",
+          "label": "Letter Icon"
+        },
+        {
+          "type": "color",
+          "id": "color_title",
+          "label": "Heading color",
+          "default": "#F5F1E6"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "default": "Shop by Vehicle",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "min": 2,
+          "max": 25,
+          "step": 1,
+          "default": 4,
+          "label": "Products to Show"
+        }
+    ],
+    "presets": [
+      {
+        "name": "Most Popular"
+      }
+    ]
+  }
+{% endschema %}

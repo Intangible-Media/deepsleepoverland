@@ -1,0 +1,393 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="contact-section bg-primary page-width">
+
+        <!-- Primary Container -->
+        <div class="primary-container">
+
+            <!-- Contact Form Block -->
+            <div class="contact-form-block d-flex">
+
+                <!-- Contact Form Reachout Block -->
+                <div class="cf-reachout-block d-flex d-column">
+
+                    <!-- Contact Form Reachout Heading Block -->
+                    <div class="cf-reachout-hd-block">
+
+                        <!-- Section Name Initial Block -->
+                        <div class="sc-initials-block d-flex a-i-center">
+
+                            <div class="sc-i-lft-block"></div>
+
+                            <div class="sc-i-ltr-block">
+
+                                <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+
+                            </div>
+
+                            <div class="sc-i-rt-block"></div>
+
+                        </div>
+
+                        <!-- Contact Form Reachout Heading Inner Block -->
+                        <!-- Contact Form Reachout Heading Inner Block -->
+                        <div class="cf-reachout-hd-i-block d-flex a-i-center f-wrap">
+
+                            <h2 class="h-tertiary ff-din-pro t-uppercase fw-6 c-black-chocolate">{{ section.settings.top_heading_text }}</h2>
+
+                            <img src="{{ section.settings.top_heading_icon | img_url: 'master' }}" alt="contact-route-icon" class="contact-route-icon">
+
+                            <h2 class="h-tertiary ff-din-pro t-uppercase fw-6 c-black-chocolate">{{ section.settings.bottom_heading_text }}</h2>
+
+                        </div>
+                        {%- if section.settings.sub_heading != blank -%}
+                          <div class="cf-reachout-hd-cnt-block">
+                                
+                              <p class="t-secondary c-black-chocolate fw-5 ff-din-pro t-uppercase">
+                                  {{ section.settings.sub_heading }}
+                              </p>
+  
+                          </div>
+                        {%- endif -%}
+                    </div>
+
+                     <!-- Contact Form Reachout Information Block -->
+                     <div class="cf-reachout-info-block d-flex d-column">
+
+                        <!-- Contact Info Blocks -->
+                       {% for block in section.blocks %}
+                         {%- if block.settings.icon_title != blank -%}
+                            <div class="cf-info-e-block d-flex">
+    
+                                <!-- Contact Info Icon Block -->
+                                <div class="cf-info-e-ic-block">
+    
+                                    <img src="{{ block.settings.icon | image_url }}" alt="">
+    
+                                </div>
+    
+                                <!-- Contact Info Content Block -->
+                                <div class="cf-info-e-cnt-block d-flex d-column">
+    
+                                    <p class="ff-ibm-plex-mono t-quinary no-lh c-d-olive t-uppercase fw-4">{{ block.settings.icon_title }}</p>
+    
+                                    <a class="ff-din-pro t-tertiary no-lh c-black-chocolate t-uppercase fw-6" href="#.">{{ block.settings.icon_content }}</a>
+    
+                                </div>
+    
+                            </div>
+                          {%- endif -%}
+                        {% endfor %}
+                     </div>
+
+                </div>
+
+                <!-- CF Form Block -->
+                <div class="cf-form-block d-flex d-column j-c-end">
+                    
+                  {% form 'contact', class: 'cf-form-in-block d-flex d-column' %}
+                      {%- if form.posted_successfully? -%}
+                      <div class="contact-submitted-message">
+
+                        {% render 'icon-success' %}
+                        <h2>Thanks for contacting us. We'll get back to you as soon as possible.</h2>
+                        </div>
+                      {%- endif -%}
+                          {{ form.errors | default_errors }}
+
+
+                          <div class="cf-form-input-block width-100 p-rel">
+                            <input type="text" id="cf-inquirer-name" placeholder="Enter Your Name" name="contact[first_name]" class="width-100 c-dblack ff-ibm-plex-mono t-secondary fw-4 t-uppercase" required>
+                        </div>
+                        
+                        <div class="cf-form-input-block cf-form-input-countrycode-block p-rel d-flex a-i-center">
+                            <!-- Country Code Dropdown -->
+                            <select class="c-black-chocolate ff-ibm-plex-mono t-secondary fw-4 t-uppercase" name="contact[countrycode]" required>
+                                <option value="+1">+1</option>
+                                <option value="+0">+0</option>
+                            </select>
+                            
+                            <!-- Remaining Phone Number -->
+                            <input type="tel" id="phone" name="contact[phone]" pattern="[0-9]{10}" placeholder="(000) 000-0000" class="width-100 c-dblack ff-ibm-plex-mono t-secondary fw-4 t-uppercase" required>
+                        </div>
+                        
+                        <div class="cf-form-input-block width-100 p-rel">
+                            <input type="email" id="cf-inquirer-email" placeholder="Enter your email" name="contact[email]" class="width-100 c-dblack ff-ibm-plex-mono t-secondary fw-4 t-uppercase" required>
+                        </div>
+                        
+                        <div class="cf-form-input-block width-100 p-rel">
+                            <input type="text" id="cf-inquirer-message" placeholder="Enter your Message" name="contact[body]" class="width-100 c-dblack ff-ibm-plex-mono t-secondary fw-4 t-uppercase" required>
+                        </div>
+                        
+                        <div class="cf-form-button-block width-100">
+                            <!-- Primary Button -->
+                            <button type="submit" class="btn-primary-default btn-primary-default-fw t-primary ff-din-pro fw-9 c-black-chocolate t-uppercase d-flex j-c-center">
+                                <span class="btn-primary-inner-block p-rel d-flex a-i-center">
+                                    <span class="btn-primary-icon p-abs">
+                                        <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/button-marker-icon.svg?v=1718538513" alt="button-marker-icon">
+                                    </span>
+                                    <span class="btn-primary-text">Send</span>
+                                </span>
+                            </button>
+                        </div>
+
+                  {% endform %}
+                    
+                   <div class="cf-form-privacy-block">
+                        <p class="cf-form-privacy-text t-quinary ff-ibm-plex-mono c-black-chocolate fw-4 no-lh t-uppercase">
+                            This site is protected by reCAPTCHA and the Google <a href="/pages/privacy-policy-staging">Privacy Policy</a> 
+                            and <a href="/pages/terms-of-services-staging">Terms of Service</a> apply
+                        </p>
+                    </div>
+                    </div>
+
+              
+            </div>
+
+            <!-- Contact Miscellaneous Info Block -->
+            <div class="conctact-miscellaneous-block d-flex f-wrap">
+              {% assign pl = 0 %}
+                {% for block in section.blocks %}
+                  {%- case block.type -%}
+                      {%- when 'link_box' -%}
+                  {%- if block.settings.linkbox_title != blank -%}
+                    <!-- Contact Miscellaneous Info Each Block -->
+                    <div class="conctact-m-e-block">
+      
+                        <a href="{% if block.settings.linkbox_link != blank %} {{ block.settings.linkbox_link }} {% else %}#popup_text_{{ pl }}{% endif %}" class="conctact-m-e-a-block ">
+      
+                            <!-- Contact Miscellaneous Info Each Inner Block -->
+                            <div class="conctact-m-e-i-block d-flex j-c-sp-between d-column">
+      
+                                <!-- Contact Miscellaneous Info Each Icon Block -->
+                                <div class="conctact-m-e-i-ic-block width-100 d-flex j-c-right">
+      
+                                    <div class="conctact-m-e-i-ic-i-block d-flex j-c-center a-i-center"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21.6948 2.58173L1.03906 23.3236L2.89198 25.1842L23.5909 4.39899L21.6948 2.58173Z" fill="#181714" stroke="#181714" stroke-width="0.3"></path>
+      <path d="M25.3475 6.15155L22.7266 3.5293V25.1532H25.3475V6.15155Z" fill="#181714" stroke="#181714" stroke-width="0.3"></path>
+      <path d="M1.22656 0.813965L1.22656 3.44586L22.708 3.44586L20.0966 0.813965L1.22656 0.813965Z" fill="#181714" stroke="#181714" stroke-width="0.3"></path>
+      </svg></div>
+      
+                                </div>
+      
+                                <!-- Contact Miscellaneous Info Each Text Block -->
+                                <div class="conctact-m-e-i-t-block width-100">
+      
+                                    <p class="t-primary ff-din-pro t-uppercase fw-7 c-black-chocolate">{{ block.settings.linkbox_title }}</p>
+      
+                                </div>
+      
+                            </div>
+      
+                        </a>
+      
+                    </div>
+                    {% assign pl = pl | plus: 1 %}
+                {% endif %}
+              {% endcase %}
+            {% endfor %}
+            </div>
+
+            <!-- Contact Miscellaneous Popup Block -->
+          {% assign p = 0 %}
+          {% for block in section.blocks %}
+                  {%- case block.type -%}
+                      {%- when 'link_box' -%}
+                  {%- if block.settings.linkbox_title != blank -%}
+            <div class="contact-miscellaneous-popup-block" id="popup_text_{{ p }}" style="display: none;" data-lenis-prevent>
+
+                <!-- Contact Miscellaneous Popup Inner Block -->
+                <div class="contact-m-popup-i-block d-flex j-c-right">
+
+                    <!-- Contact Miscellaneous Popup Content Block -->
+                    <div class="contact-m-popup-cnt-block fw-7 bg-sand-light d-flex d-column p-rel">
+
+                        <div class="contact-m-popup-close-block bg-dblack p-abs d-flex j-c-center a-i-center">
+
+                            <img src="{{ 'close.svg' | asset_url }}" alt="" class="c_close_popup">
+
+                        </div>
+
+                        <h3 class="ff-din-pro c-dblack ">{{ block.settings.linkbox_title }}</h3>
+
+                        <div class="contact-m-popup-cnt-para-block">
+
+                            {{ block.settings.popup_text }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+              {% assign p = p | plus: 1 %}
+             {% endif %}
+            {% endcase %}
+          {% endfor %}
+
+        </div>
+
+    </div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+    {
+      "type": "text",
+      "id": "top_heading_text",
+      "label": "Enter The Top Heading Text:"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_heading_icon",
+      "label": "Insert The Heading Icon:"
+    },
+    {
+      "type": "text",
+      "id": "bottom_heading_text",
+      "label": "Enter The Bottom Heading Text:"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "default": "We would love to hear from you.",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+      {
+      "type": "iconbox",
+      "name": "Icon Box",
+      "limit": 4,
+      "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+          },
+          {
+            "type": "text",
+            "id": "icon_title",
+            "label": "Icon Box Title"
+          },
+          {
+            "type": "text",
+            "id": "icon_content",
+            "label": "Content"
+          }
+        ]
+      },
+      {
+        "type": "link_box",
+        "name": "Link Box",
+        "limit": 4,
+        "settings": [
+            {
+              "type": "text",
+              "id": "linkbox_title",
+              "label": "Box Title"
+            },
+            {
+              "type": "richtext",
+              "id": "popup_text",
+              "label": "Popup Text"
+            },
+            {
+              "type": "url",
+              "id": "linkbox_link",
+              "label": "Link"
+            }
+          ]
+      }
+    ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name",
+      "blocks": [
+        {
+          "type": "iconbox"
+        },
+        {
+          "type": "link_box"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

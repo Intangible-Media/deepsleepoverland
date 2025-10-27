@@ -1,0 +1,414 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ma_hero_banner_k7iMUm": {
+      "type": "ma-hero-banner",
+      "disabled": true,
+      "settings": {
+        "banner_img": "shopify://shop_images/hero_bg.png",
+        "banner_img_mob": "shopify://shop_images/image_499.webp",
+        "heading": "<h1>\n<span>Gear Up <img src=\"https://cdn.shopify.com/s/files/1/0601/9226/0262/files/Union.png?v=1719596638\"> For</span> <span class=\"nxt_line\">Adventures</span>\n</h1>",
+        "sc-hd-initital": "Shop All",
+        "color_title": "#f5f1e6",
+        "text": "Camping mattresses and accessories that are bound to make your road trip even more epic.",
+        "button_text": "Shop By Vehicle",
+        "button_link": "/#shop-by-vehicles"
+      }
+    },
+    "ds_hero_banner_zBtJRU": {
+      "type": "ds-hero-banner",
+      "settings": {
+        "title": "Rest Engineered For The Wild",
+        "subtext": "Camping mattresses and accessories that are bound to make your road trip even more epic.",
+        "button_text": "Shop Now",
+        "button_link": "shopify://collections/mattresses"
+      }
+    },
+    "mh_products_slider_sc_6wJmNW": {
+      "type": "mh-products-slider-sc",
+      "settings": {
+        "sc-hd-initital": "shop now",
+        "prdcrs-hdleft": "MOST",
+        "prdrs-hdsize-custom": false,
+        "prdcrs-hdsize": 32,
+        "prdcrs-hdright": "POPULAR",
+        "prdcrs-imgicon": "shopify://shop_images/popular.svg",
+        "icon_position": "right",
+        "show-more-btn": "See All Products",
+        "show-more-btn-link": "shopify://collections/all",
+        "collection": "custom-most-popular",
+        "products_to_show": 5
+      }
+    },
+    "running_iconbar_sc_bPMN3j": {
+      "type": "running-iconbar-sc",
+      "blocks": {
+        "runningbar_item_block_PEwG4E": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/USA-AWD-icon.svg",
+            "runningbar-text": "USA-AWD"
+          }
+        },
+        "runningbar_item_block_63KJH4": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/campicon.svg",
+            "runningbar-text": "CAMPERS"
+          }
+        },
+        "runningbar_item_block_TLEgqw": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/overlandicon.svg",
+            "runningbar-text": "overland"
+          }
+        },
+        "runningbar_item_block_pzhaqi": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/treadicon.svg",
+            "runningbar-text": "Tread"
+          }
+        },
+        "runningbar_item_block_ERLmtL": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/Done_DONEicon.svg",
+            "runningbar-text": "Done&DONE"
+          }
+        },
+        "runningbar_item_block_TDFxFb": {
+          "type": "runningbar-item-block",
+          "settings": {
+            "runningbar-img": "shopify://shop_images/DS4u.svg",
+            "runningbar-text": "DS4u"
+          }
+        }
+      },
+      "block_order": [
+        "runningbar_item_block_PEwG4E",
+        "runningbar_item_block_63KJH4",
+        "runningbar_item_block_TLEgqw",
+        "runningbar_item_block_pzhaqi",
+        "runningbar_item_block_ERLmtL",
+        "runningbar_item_block_TDFxFb"
+      ],
+      "settings": {}
+    },
+    "products_collection_grid_sc_KYmLDN": {
+      "type": "products-collection-grid-sc",
+      "blocks": {
+        "category_7k6biA": {
+          "type": "category",
+          "settings": {
+            "collection": "car-camping-mattresses"
+          }
+        },
+        "category_7rG8UU": {
+          "type": "category",
+          "settings": {
+            "collection": "rooftop-tent-mattresses"
+          }
+        },
+        "category_H37iBG": {
+          "type": "category",
+          "settings": {
+            "collection": "truckbed-mattresses"
+          }
+        },
+        "category_PTxE4C": {
+          "type": "category",
+          "settings": {
+            "collection": "jeep-collection"
+          }
+        },
+        "category_fHqVEV": {
+          "type": "category",
+          "settings": {
+            "collection": "camp-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "category_7k6biA",
+        "category_7rG8UU",
+        "category_H37iBG",
+        "category_PTxE4C",
+        "category_fHqVEV"
+      ],
+      "disabled": true,
+      "settings": {
+        "sc-hd-initital": "collections",
+        "prdcrs-hdleft": "SHOP",
+        "prdcrs-hdright": "BY CATEGORY",
+        "prdcrs-imgicon": "shopify://shop_images/ourproducts.svg",
+        "show-more-btn": "Go to The Shop",
+        "show-more-btn-link": "shopify://collections/all"
+      }
+    },
+    "car_fitment_Li8rer": {
+      "type": "car-fitment",
+      "disabled": true,
+      "settings": {}
+    },
+    "ma_vehicle_tabs_eXyx8c": {
+      "type": "ma-vehicle-tabs",
+      "blocks": {
+        "main_collection_FQE6UL": {
+          "type": "main-collection",
+          "settings": {
+            "collection": "ford"
+          }
+        },
+        "main_collection_4KM6w9": {
+          "type": "main-collection",
+          "settings": {
+            "collection": "toyota"
+          }
+        },
+        "main_collection_Brmz9z": {
+          "type": "main-collection",
+          "settings": {
+            "collection": "jeep-collection"
+          }
+        },
+        "main_collection_CqYMWR": {
+          "type": "main-collection",
+          "settings": {
+            "collection": "subaru"
+          }
+        },
+        "model_TTRwVy": {
+          "type": "model",
+          "settings": {
+            "collection_links": "ford-filters"
+          }
+        },
+        "model_nKz9Un": {
+          "type": "model",
+          "settings": {
+            "collection_links": "toyota-filters"
+          }
+        },
+        "model_E6zh8Q": {
+          "type": "model",
+          "settings": {
+            "collection_links": "jeep-filters"
+          }
+        },
+        "model_c3mF6C": {
+          "type": "model",
+          "settings": {
+            "collection_links": "subaru-filters"
+          }
+        }
+      },
+      "block_order": [
+        "main_collection_FQE6UL",
+        "main_collection_4KM6w9",
+        "main_collection_Brmz9z",
+        "main_collection_CqYMWR",
+        "model_TTRwVy",
+        "model_nKz9Un",
+        "model_E6zh8Q",
+        "model_c3mF6C"
+      ],
+      "disabled": true,
+      "settings": {
+        "sc-hd-initital": "choose a brand",
+        "bg_section": "#746B5A",
+        "prdcrs-hdleft": "Shop",
+        "prdcrs-hdright": "by Vehicle",
+        "prdcrs-imgicon": "shopify://shop_images/star.svg",
+        "explore_link": "shopify://pages/contact-us"
+      }
+    },
+    "jd_homepage_gsap_animation_4ADPkc": {
+      "type": "jd-homepage-gsap-animation",
+      "blocks": {
+        "why_deepsleep_block_kecW3J": {
+          "type": "why-deepsleep-block",
+          "settings": {
+            "why-deepsleep-block-icon": "shopify://shop_images/thumbs-up.svg",
+            "why-deepsleep-block-heading": "QUALITY & COMFORT",
+            "why-deepsleep-block-text": "\"Built for the trail, designed to fit perfectly—with zero wasted space and unmatched comfort."
+          }
+        },
+        "why_deepsleep_block_jbeJgJ": {
+          "type": "why-deepsleep-block",
+          "settings": {
+            "why-deepsleep-block-icon": "shopify://shop_images/wallet.svg",
+            "why-deepsleep-block-heading": "AFFORDABILITY",
+            "why-deepsleep-block-text": "Trail-tested comfort that won’t break the bank."
+          }
+        },
+        "why_deepsleep_block_TLpVmW": {
+          "type": "why-deepsleep-block",
+          "settings": {
+            "why-deepsleep-block-icon": "shopify://shop_images/ball.svg",
+            "why-deepsleep-block-heading": "Rugged & Bold",
+            "why-deepsleep-block-text": "Designed to go the distance—just like your rig."
+          }
+        }
+      },
+      "block_order": [
+        "why_deepsleep_block_kecW3J",
+        "why_deepsleep_block_jbeJgJ",
+        "why_deepsleep_block_TLpVmW"
+      ],
+      "settings": {
+        "hp-g-blockone-int": "Benefits",
+        "hp-g-blockone-hdlft": "Why",
+        "hp-g-blockone-hdicon": "shopify://shop_images/mountains.svg",
+        "hp-g-blockone-hdrht": "Deepsleep",
+        "hp-g-blockone-cntext": "WE SET OUT TO FILL A VOIDIN THE CAMPING INDUSTRY. WE'RE HERE TO CHAMPION THE ENTREPRENEURIAL SPIRIT.",
+        "hp-g-blocktwo-int": "Pause",
+        "hp-g-blocktwo-dhdtop": "take unrivaled",
+        "hp-g-blocktwo-dhdmdl": "comfort",
+        "hp-g-blocktwo-dhdmdicon": "shopify://shop_images/Icon.svg",
+        "hp-g-blocktwo-dhdmdr": "wherever you roam",
+        "hp-g-blocktwo-dhdbtm": "",
+        "hp-g-blocktwo-cnt": "As a new and innovative product design, our deepsleep Jeep/SUV air mattress was published by Kickstarter in 2017.",
+        "hp-g-blocktwo-xshdleft": "True freedom is just around",
+        "hp-g-blocktwo-xshdright": "the corner"
+      }
+    },
+    "review_carousel_block_YXFAaW": {
+      "type": "review-carousel-block",
+      "blocks": {
+        "review_box_GAKmBB": {
+          "type": "review-box",
+          "settings": {
+            "review-heading": "We’ve used two...",
+            "review-product-img": "shopify://shop_images/productphoto2.jpg",
+            "review-product-name": "DEEPSLEEP SOLO MAT FOR SUBARU FORESTER",
+            "review-product-price": "$179.99",
+            "review-content": "We’ve used two sleep mats in our Subaru Forester on 8 camping trips and counting. They fit perfectly - as we toss and turn during the night, we never have to reposition the mats. It truly feels like sleeping on a bed. They are hands down the most comfortable mats we have ever had. I have never ever slept so well when camping.",
+            "reviewer-name": "D.O."
+          }
+        },
+        "review_box_ReEWxf": {
+          "type": "review-box",
+          "settings": {
+            "review-heading": "Bought this for...",
+            "review-product-img": "shopify://shop_images/Bronco6.jpg",
+            "review-product-name": "DEEPSLEEP SOLO CAMPING MAT FOR 4 DOOR FORD BRONCO",
+            "review-product-price": "$189.99",
+            "review-content": "Bought this for my bronco as I was moving across the country and thought I’d take advantage of the ability to sleep on the go. Two of us took turns sleeping and driving and found this to be just as comfortable as any bed! 10 out of 10 would buy again. If you’re curious about size I fit with loads of headroom on the one half. Couldn’t be happier. (5’9” 230 lbs)",
+            "reviewer-name": "John"
+          }
+        },
+        "review_box_6XacEi": {
+          "type": "review-box",
+          "settings": {
+            "review-heading": "Very comfortable...",
+            "review-product-img": "shopify://shop_images/Foam-Mat-1_15466a46-7e9f-4bc8-86bb-29db0fd35fe4.png",
+            "review-product-name": "DEEPSLEEP SOLO MAT FOR SUBARU FORESTER",
+            "review-product-price": "$179.99",
+            "review-content": "Very comfortable, easy to set up, great fit! Im 5'9\" and slept comfortavle in my 2020 forester touring. You do have to move your seats forward in order for your feet to no scrape the trunk. Very strong and durbale material!",
+            "reviewer-name": "Edwin"
+          }
+        },
+        "review_box_PX9qMq": {
+          "type": "review-box",
+          "settings": {
+            "review-heading": "I recommend the...",
+            "review-product-img": "shopify://shop_images/productphoto2.jpg",
+            "review-product-name": "DEEPSLEEP SOLO MAT FOR SUBARU CROSSTREK",
+            "review-product-price": "$174.99",
+            "review-content": "I recommend the Deepsleep Solo Mat since it perfectly fits the Subaru Crosstrek and provides a peaceful, quiet rest. In just a few minutes, the car camping mattress self inflates. No sheet is required. The mattress provides excellent support and can be adjusted to the level of firmness you require. And the high R value means that the mattress is insulated with foam for comfortable use in cold or hot weather. I carefully reviewed other mattress alternatives before picking the Deepsleep Solo Mat for Subaru Crosstrek. And I am happy to support a small, American, family-owned business run by folks who use their own products and know what car campers need.",
+            "reviewer-name": "Jonathan H"
+          }
+        },
+        "review_box_8giHYb": {
+          "type": "review-box",
+          "settings": {
+            "review-heading": "Bar none the...",
+            "review-product-img": "shopify://shop_images/1719285996__img_4326__original.jpg",
+            "review-product-name": "DEEPSLEEP SOLO CAMPING MAT SYSTEM FOR TOYOTA 4RUNNER",
+            "review-product-price": "$169.99",
+            "review-content": "Bar none the most comfortable camp mattress I’ve ever owned. It’s drastically improved the quality of life on the trail and I actually feel like I’ve gotten a good nights sleep.\n\nI reached out to the Deepsleep team that bent over backward to answer all my questions in a timely and thorough manner.\n\nSpecial thanks to Claire for the outstanding service. Great product, excellent service… 10/10 all the way around!",
+            "reviewer-name": "MK"
+          }
+        },
+        "review_box_D86i9G": {
+          "type": "review-box",
+          "settings": {
+            "review-heading": "Deepsleep mattress...",
+            "review-product-img": "shopify://shop_images/deepsleep5inchfoamcampingpad.jpg",
+            "review-product-name": "DEEPSLEEP SOLO MAT SELF-INFLATING CAMPING BED",
+            "review-product-price": "$170.99",
+            "review-content": "Deepsleep mattress is not just a mattress for camping. I age on each trip. I'm having a lot of trouble sleeping and my back hurts. When I first used the Deepsleep mat, I took the time to test it myself and found exactly what I had been trying to find throughout my travels. Deepsleep helped me wake up refreshed and go to sleep in a blissful environment. It is very suitable for traveling to various places. Be happy while traveling.",
+            "reviewer-name": "Danai Ratanasang"
+          }
+        }
+      },
+      "block_order": [
+        "review_box_GAKmBB",
+        "review_box_ReEWxf",
+        "review_box_6XacEi",
+        "review_box_PX9qMq",
+        "review_box_8giHYb",
+        "review_box_D86i9G"
+      ],
+      "settings": {
+        "sc-hd-initital": "Reviews",
+        "prdcrs-hdleft": "Reviews from real campers",
+        "prdcrs-hdright": "",
+        "show-more-btn": "Reviews",
+        "show-more-btn-link": "shopify://pages/reviews"
+      }
+    },
+    "mh_products_slider_sc_FDLCiL": {
+      "type": "mh-products-slider-sc",
+      "settings": {
+        "sc-hd-initital": "shop now",
+        "prdcrs-hdleft": "CAMP",
+        "prdrs-hdsize-custom": false,
+        "prdcrs-hdsize": 32,
+        "prdcrs-hdright": "ACCESSORIES",
+        "prdcrs-imgicon": "shopify://shop_images/camp.svg",
+        "icon_position": "left",
+        "show-more-btn": "See All Products",
+        "show-more-btn-link": "shopify://collections/suv-camping-accessories",
+        "collection": "suv-camping-accessories",
+        "products_to_show": 6
+      }
+    },
+    "articles_carousel_section_wUVkb7": {
+      "type": "articles-carousel-section",
+      "disabled": true,
+      "settings": {
+        "sc-hd-initital": "blog",
+        "prdcrs-hdleft": "campers",
+        "prdcrs-hdright": "blogs",
+        "prdcrs-imgicon": "shopify://shop_images/tree-dark-icon.svg",
+        "show-more-btn": "See All Articles",
+        "show-more-btn-link": "shopify://blogs/news",
+        "blogcarousel": "news"
+      }
+    }
+  },
+  "order": [
+    "ma_hero_banner_k7iMUm",
+    "ds_hero_banner_zBtJRU",
+    "mh_products_slider_sc_6wJmNW",
+    "running_iconbar_sc_bPMN3j",
+    "products_collection_grid_sc_KYmLDN",
+    "car_fitment_Li8rer",
+    "ma_vehicle_tabs_eXyx8c",
+    "jd_homepage_gsap_animation_4ADPkc",
+    "review_carousel_block_YXFAaW",
+    "mh_products_slider_sc_FDLCiL",
+    "articles_carousel_section_wUVkb7"
+  ]
+}

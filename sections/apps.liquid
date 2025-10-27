@@ -1,0 +1,177 @@
+<section class="ds-section {{ section.settings.background_style }}">
+  <div class="{% if section.settings.include_margins %}page-width{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} {{ section.settings.padding }}">
+    {% for block in section.blocks %}
+      {% if block.type == "app-heading" %}
+        <div class="most-popular-collection-initial-viewall-block d-flex a-i-center j-c-sp-between" style="margin-bottom: 15px;">
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block d-flex a-i-center">
+              <div class="sc-i-lft-block"></div>
+
+              <div class="sc-i-ltr-block">
+                <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">
+                  d
+                </p>
+              </div>
+
+              <div class="sc-i-rt-block"></div>
+            </div>
+          </div>
+        <div
+          class="most-pop-c-hd-i-i-left-block most-pop-c-hd-i-i-block d-flex a-i-center"
+        >      
+          <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary" style="text-align: center;">
+            {{ block.settings['title'] }}
+          </h2>
+          <img src="//deepsleepoverland.com/cdn/shop/files/popular.svg?v=1719597046">
+        </div>
+      {% endif %}
+    {% endfor %}
+  
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.apps.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background style",
+      "options": [
+        {
+          "value": "ds-transparent",
+          "label": "Transparent"
+        },
+        {
+          "value": "ds-light",
+          "label": "Light"
+        },
+        {
+          "value": "ds-dark",
+          "label": "Dark"
+        }
+      ],
+      "default": "ds-transparent"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Section Padding",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "ds-sm-padding",
+          "label": "Small"
+        },
+        {
+          "value": "ds-md-padding",
+          "label": "Medium"
+        },
+        {
+          "value": "ds-lg-padding",
+          "label": "Large"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "default": true,
+      "label": "t:sections.apps.settings.include_margins.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "app-heading",
+      "name": "App Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.apps.presets.name"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .ds-section.ds-transparent {
+    background: transparent;
+
+    --active-height: 375px;
+  }
+
+  .ds-section.ds-dark {
+    background-color: #111;
+    color: #fff;
+  }
+
+  .ds-section.ds-light {
+    background-color: #F3EBD7;
+    color: #111;
+    background-repeat: repeat;
+    background-size: 135%;
+    background-image: url({{ 'bg-lines-tan.png' | asset_url }});
+    background-position: center;
+  }
+
+
+  @media (min-width: 700px) {
+    
+    html body .jdgm-videos-carousel {
+      & .jdgm-videos-wrapper {
+        @container (min-width: 1400px) {
+          width: calc(
+            1500px +
+            2 * max(0, min(7, var(--slides-count)) - 4) * (var(--scd-width) + 24px)
+          );
+          max-width: 1500px;
+          margin: 0 auto;
+        }
+      }
+    }
+  
+    html body .jdgm-testimonials-carousel, html body .jdgm-videos-carousel {
+      max-width: 1500px;
+    }
+  
+    html body .jdgm-testimonials-carousel, html body .jdgm-videos-carousel {
+      margin: 0 !important
+    }
+  
+    html body .jdgm-header-info {
+      justify-content: start !important;
+    }
+
+  }
+
+  html body h2.jdgm-title {
+    display: none !important;
+  }
+
+</style>

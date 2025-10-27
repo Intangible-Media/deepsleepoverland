@@ -1,0 +1,160 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .coupon-and-promos-content-inner-block p{
+    color: #F5F1E6;
+    font-weightt: 600;
+    text-transform: uppercase;
+  }
+{%- endstyle -%}
+
+<!-- Coupons And Promos Section -->
+<div class="coupons-and-promos-section d-flex">
+
+    <!-- Primary Container -->
+    <div class="primary-container">
+
+        <div class="coupon-and-promos-block d-flex d-column">
+
+            <div class="coupon-and-promos-hd-block d-flex d-column">
+
+                <!-- Section Name Initial Block -->
+                <div class="sc-initials-block sc-initials-gray d-flex a-i-center">
+
+                    <div class="sc-i-lft-block"></div>
+
+                    <div class="sc-i-ltr-block">
+
+                        <p class="ff-ibm-plex-mono t-secondary t-uppercase c-gray fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+
+                    </div>
+
+                    <div class="sc-i-rt-block"></div>
+
+                </div>
+
+                <h2 class="h-tertiary c-sand-light fw-6 t-uppercase ff-din-pro">
+                    {{ section.settings.cpv-hdtext }}
+                </h2>
+
+            </div>
+
+            <div class="coupon-and-promos-content-block d-flex j-c-right">
+
+                <div class="coupon-and-promos-content-inner-block d-flex">
+
+                    <div class="cp-and-pr-c-para-block">
+
+                        <p class="t-tertiary fw-5 c-sand-light t-uppercase ff-din-pro">
+
+                            {{ section.settings.cpv-cnttext }}
+                          
+                        </p>
+
+                    </div>
+
+                    <div class="cp-and-pr-btn-block">
+
+                        <!-- Primary Button -->
+                        <a href="{{ section.settings.cpv-btnurl }}" class="btn-primary-default t-primary ff-din-pro fw-9 c-black-chocolate t-uppercase d-flex">
+
+                            <span class="btn-primary-inner-block p-rel d-flex a-i-center">
+
+                                <span class="btn-primary-icon p-abs">
+
+                                    <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/button-marker-icon.svg?v=1718538513" alt="button-marker-icon">
+
+                                </span>
+
+                                <span class="btn-primary-text">{{ section.settings.cpv-btntext }}</span>
+
+                            </span>
+
+                        </a>
+                            
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Discount Coupons & Promos",
+  "tag": "section",
+  "class": "section discount-coupons",
+  "settings": [
+    {
+        "type": "text",
+        "id": "sc-hd-initital",
+        "label": "Enter Section Initial Letter:"
+    },
+    {
+      "type": "text",
+      "id": "cpv-hdtext",
+      "label": "Enter Section Heading Here:"
+    },
+    {
+      "type": "richtext",
+      "id": "cpv-cnttext",
+      "label": "Enter Section Content Here:"
+    },
+    {
+      "type": "text",
+      "id": "cpv-btntext",
+      "label": "Enter Button Text Here:"
+    },
+    {
+      "type": "url",
+      "id": "cpv-btnurl",
+      "label": "Enter Button Url Here:"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+    "presets": [
+      {
+        "name": "Discount Coupons & Promos"
+      }
+    ]
+}
+{% endschema %}

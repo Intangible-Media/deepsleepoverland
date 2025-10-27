@@ -1,0 +1,153 @@
+<div class="pandc-carouse-outerblock">
+
+  <div class="spleft-pagewidth">
+
+      <div class="pandc-carousel-block d-flex d-column">
+
+          <div class="most-popular-collection-heading-block d-flex d-column">
+  
+        <div class="most-popular-collection-initial-viewall-block d-flex a-i-center j-c-sp-between">
+  
+            <!-- Section Name Initial Block -->
+            <div class="sc-initials-block d-flex a-i-center">
+  
+                <div class="sc-i-lft-block"></div>
+  
+                <div class="sc-i-ltr-block">
+  
+                    <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh jd-cursor-target jd-c-arrow">{{ section.settings.sc-hd-initital }}</p>
+  
+                </div>
+  
+                <div class="sc-i-rt-block"></div>
+  
+            </div>
+  
+            <div class="most-popular-collection-viewall-block">
+  
+                <a class="ff-ibm-plex-mono fw-4 t-uppercase t-quinary no-lh jd-c-arrow jd-cursor-target c-black-chocolate" href="{{ section.settings.show-more-btn-link }}">{{ section.settings.show-more-btn }}</a>
+  
+            </div>
+  
+        </div>
+  
+        <div class="most-popular-collection-heading-inner-block d-flex a-i-center">
+  
+            <div class="most-pop-c-hd-i-i-left-block most-pop-c-hd-i-i-block d-flex a-i-center">
+  
+                <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.prdcrs-hdleft }}</h2>
+  
+                <img src="{{ section.settings.prdcrs-imgicon | img_url: "master" }}">
+  
+            </div>
+  
+            <div class="most-pop-c-hd-i-i-right-block most-pop-c-hd-i-i-block">
+  
+                <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lh h-tertiary">{{ section.settings.prdcrs-hdright }}</h2>
+  
+            </div>
+  
+        </div>
+  
+    </div>
+
+          <div class="our-products-catalogue-block-two jd-c-drag jd-cursor-target width-100 swiper">
+
+              <div class="swiper-wrapper">
+
+                {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+
+                
+
+                  <div class="swiper-slide">
+
+                      <div class="our-product-card d-flex d-column">
+
+                          <div class="our-product-card-img-block">
+
+                              <a href="{{ product.url }}">
+
+                                  <img src="{{ product.featured_image| image_url }}" alt="" class="width-100">
+                                
+                              </a>
+
+                          </div>
+
+                          <a href="{{ product.url }}">
+                              <h3 class="t-tertiary c-black-chocolate t-uppercase fw-6 ff-din-pro">{{ product.title }}</h3>
+                          </a>
+
+                      </div>
+
+                  </div>
+
+
+                {% endfor %}
+
+              </div>
+
+          </div>
+        
+      </div>
+    
+  </div>
+  
+</div>
+
+
+{% schema %}
+  {
+    "name": "PANDC Carousel",
+    "settings": [
+      {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+      {
+          "type": "text",
+          "id": "prdcrs-hdleft",
+          "label": "Enter Left Heading Here:"
+        },
+        {
+          "type": "text",
+          "id": "prdcrs-hdright",
+          "label": "Enter Right Heading Here:"
+        },
+        {
+          "type": "image_picker",
+          "id": "prdcrs-imgicon",
+          "label": "Insert Heading Icon Here:"
+        },
+        {
+          "type": "text",
+          "id": "show-more-btn",
+          "label": "Enter Link Text Here"
+        },
+        {
+          "type": "url",
+          "id": "show-more-btn-link",
+          "label": "Insert Link Here:"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "min": 2,
+          "max": 25,
+          "step": 1,
+          "default": 6,
+          "label": "Products to Show"
+        }
+    ],
+    "presets": [
+      {
+        "name": "PANDC Carousel"
+      }
+    ]
+  }
+{% endschema %}

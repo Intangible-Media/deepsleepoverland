@@ -1,0 +1,141 @@
+<div class="our-values-outer-block">
+
+  <div class="page-width">
+
+      <!-- Our Values Block -->
+      <div class="our-values-block d-flex d-column">
+      
+          <!-- Our Values Heading Block -->
+          <div class="our-values-heading-block d-flex d-column">
+      
+              <!-- Section Name Initial Block -->
+              <div class="sc-initials-block d-flex a-i-center">
+      
+                  <div class="sc-i-lft-block"></div>
+      
+                  <div class="sc-i-ltr-block">
+      
+                      <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">{{ section.settings.sc-hd-initital }}</p>
+      
+                  </div>
+      
+                  <div class="sc-i-rt-block"></div>
+      
+              </div>
+      
+              <div class="our-values-heading-content-block d-flex a-i-center">
+      
+                  <h2 class="h-tertiary fw-6 t-uppercase c-black-chocolate ff-din-pro">{{ section.settings.ovalues-hd-left }}</h2>
+      
+                  <img src="{{ section.settings.ovalues-hd-imgicon | img_url: "master" }}">
+      
+                  <h2 class="h-tertiary fw-6 t-uppercase c-black-chocolate ff-din-pro">{{ section.settings.ovalues-hd-right }}</h2>
+      
+              </div>
+      
+          </div>
+      
+          <!-- Our Values Points Slider Block -->
+          <div class="our-points-slider-block swiper">
+      
+              <!-- Our Values Points Block -->
+              <div class="our-values-points-block swiper-wrapper d-flex f-wrap">
+      
+                   {% for block in section.blocks %}
+                      <div class="our-values-p-e-o-block swiper-slide">
+                        <!-- Our Values Point Each Block -->
+                        <div class="our-values-p-e-block d-flex d-column">
+                          <img src="{{ block.settings.ovaluesbox-icon | img_url: 'master' }}" alt="Value Icon" class="our-values-p-e-icon">
+                          <h3 class="t-primary ff-din-pro c-dblack fw-6 t-uppercase">{{ block.settings.ovaluesbox-heading }}</h3>
+                          <p class="ff-ibm-plex-mono fw-4 t-tertiary t-uppercase c-rich-black">
+                            {{ block.settings.ovaluesbox-text }}
+                          </p>
+                        </div>
+                      </div>
+                   {% endfor %}
+      
+              </div>
+      
+          </div>
+      
+          <!-- Slider Navigation Block -->
+          <div class="slider-navigation-block p-rel">
+      
+              <!-- Navigation First Line -->
+              <div class="slider-navigation-lines"></div>
+      
+              <!-- Navigation Second Line -->
+              <div class="slider-navigation-lines"></div>
+      
+              <!-- Navigation Third Line -->
+              <div class="slider-navigation-lines"></div>
+      
+              <!-- Navigation Fourth Line -->
+              <div class="slider-navigation-lines"></div>
+      
+              <!-- Navigation Fifth Line -->
+              <div class="slider-navigation-lines"></div>
+      
+          </div>
+      
+      </div>
+    
+  </div>
+  
+</div>
+
+{% schema %}
+  {
+    "name": "Our Values Section",
+    "settings": [
+      {
+          "type": "text",
+          "id": "sc-hd-initital",
+          "label": "Enter Section Initial Letter:"
+        },
+      {
+        "type": "text",
+        "id": "ovalues-hd-left",
+        "label": "Enter Left Heading Here:"
+      },
+      {
+        "type": "image_picker",
+        "id": "ovalues-hd-imgicon",
+        "label": "Insert Heading Icon Here:"
+      },
+      {
+        "type": "text",
+        "id": "ovalues-hd-right",
+        "label": "Enter Right Heading Here:"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "valuebox",
+        "name": "Value Box",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "ovaluesbox-icon",
+            "label": "Insert Value Box Icon Here:"
+          },
+          {
+            "type": "text",
+            "id": "ovaluesbox-heading",
+            "label": "Enter Value Box Heading Here:"
+          },
+          {
+            "type": "text",
+            "id": "ovaluesbox-text",
+            "label": "Enter Value Box Text Here:"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Our Values Section"
+      }
+    ]
+  }
+{% endschema %}

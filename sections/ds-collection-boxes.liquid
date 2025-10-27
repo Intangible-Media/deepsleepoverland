@@ -1,0 +1,154 @@
+{% comment %}
+  Section: DS Collection Boxes (CSS Grid)
+  Purpose:
+    - Displays 2–6 collection boxes in a grid layout.
+    - Each block allows selecting a collection and an optional background image.
+    - The background image covers the tile (background-size: cover).
+    - Responsive with 2 rows max (auto-fit).
+{% endcomment %}
+
+<section class="ds-collection-boxes page-width">
+    <div class="most-popular-collection-heading-inner-block d-flex a-i-center" style="margin-bottom: 35px;">
+        <div class="most-pop-c-hd-i-i-left-block most-pop-c-hd-i-i-block d-flex a-i-center" style="margin-right: 20px;"><h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lhh-tertiary ">
+            SHOP
+        </h2><img src="//deepsleepoverland.com/cdn/shop/files/popular.svg?v=1719597046"></div>
+        <div class="most-pop-c-hd-i-i-right-block most-pop-c-hd-i-i-block">
+        <h2 class="c-black-chocolate ff-din-pro t-uppercase fw-6 no-lhh-tertiary ">
+            CATEGORY
+        </h2>
+        </div>
+    </div>
+  {% if section.blocks.size >= 2 %}
+    <div class="ds-collection-boxes-grid">
+      {% for block in section.blocks %}
+        {% assign collection = block.settings.collection %}
+        {% if collection %}
+          {% assign bg_image = block.settings.background_image | default: collection.image %}
+          <div
+            class="ds-collection-boxes-tile"
+            style="background-image: url('{{ bg_image | image_url: width: 1600 }}');"
+            {{ block.shopify_attributes }}
+          >
+            <a href="{{ collection.url }}" class="ds-collection-boxes-link">
+              <div class="ds-collection-boxes-overlay">
+                <h3 class="ds-collection-boxes-title t-primary fw-6">{{ collection.title }}</h3>
+              </div>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if request.design_mode %}
+      <div class="ds-collection-boxes-editor-note">
+        Add at least <strong>2</strong> collections (max <strong>6</strong>).
+      </div>
+    {% endif %}
+  {% endif %}
+</section>
+
+<style>
+  /* ===== DS Collection Boxes (Grid Layout) ===== */
+  .ds-collection-boxes {
+    /* width: 100%; */
+    padding-bottom: 100px;
+  }
+
+    .ds-collection-boxes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px;
+        margin: 0 auto;
+    }
+
+
+    @media (max-width: 1000px) {
+        .ds-collection-boxes-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+
+    @media (max-width: 600px) {
+        .ds-collection-boxes-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+  .ds-collection-boxes-tile {
+    position: relative;
+    aspect-ratio: 16/10;
+    background-color: #111;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  .ds-collection-boxes-link {
+    display: block;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ds-collection-boxes-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0));
+    color: #fff;
+    transition: background 0.3s ease;
+  }
+
+  .ds-collection-boxes-title {
+    color: #ffffff;
+    margin: 0;
+    
+  }
+
+  .ds-collection-boxes-tile:hover .ds-collection-boxes-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.1));
+  }
+
+  .ds-collection-boxes-tile:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+  }
+
+  .ds-collection-boxes-editor-note {
+    text-align: center;
+    padding: 14px 16px;
+    border: 1px dashed #bbb;
+    background: #f8f8f8;
+    color: #333;
+    font-size: 0.95rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "DS Collection Boxes",
+  "tag": "section",
+  "class": "ds-collection-boxes-section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Collection Box",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "background_image", "label": "Background Image (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "DS Collection Boxes" }
+  ]
+}
+{% endschema %}

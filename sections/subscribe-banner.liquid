@@ -1,0 +1,71 @@
+<style type="text/css">
+  {%- if section.settings.heading != blank -%}
+    #{{ section.id }} h1, #{{ section.id }} h2, #{{ section.id }} .cta_text {
+      color: {{section.settings.color_title}}
+    }
+  {%- endif -%}
+  @media screen and (min-width: 769px){
+    {% if section.settings.banner_img != blank %}
+        #{{ section.id }}{
+          background-image:URL({{ section.settings.banner_img | image_url }});
+        }
+    {% endif %}
+  }
+  @media screen and (max-width: 768px){
+    {% if section.settings.banner_img_mob != blank %}
+        #{{ section.id }}{
+          background-image:URL({{ section.settings.banner_img_mob | image_url }});
+        }
+    {% endif %}
+  }
+</style>
+<div class="ma-hero-banner subscribe_banner" id="{{ section.id }}">
+  <div class="ma_container">
+    <div class="ma-hero-content">
+      <div class="ma_letter_icon">{%- if section.settings.mid_icon !=blank -%}<img src="{{ section.settings.mid_icon | image_url }}">{%- endif -%}</div>
+      {%- if section.settings.heading != blank -%}
+          {{ section.settings.heading }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Subscribe CTA Banner",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "banner_img",
+        "label": "Banner Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "banner_img_mob",
+        "label": "Banner Image Mobile"
+      },
+      {
+          "type": "html",
+          "id": "heading",
+          "default": "Heading",
+          "label": "Heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "mid_icon",
+          "label": "Letter Icon"
+        },
+        {
+          "type": "color",
+          "id": "color_title",
+          "label": "Heading color",
+          "default": "#F5F1E6"
+        }
+        
+    ],
+    "presets": [
+    {
+      "name": "Subscribe CTA Banner"
+    }
+  ]
+  }
+{% endschema %}

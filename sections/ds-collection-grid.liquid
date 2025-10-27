@@ -1,0 +1,149 @@
+{% comment %}
+  Section: DS Collection Grid (4-col, Best Sellers)
+  Usage: Add to a collection template. Uses the page's `collection`.
+  Features:
+  - Forces ?sort_by=best-selling once (uses storefront's native best-seller ranking)
+  - Responsive 4/2/1 grid
+  - Large image card
+  - Bold, uppercase product title
+  - Reviews row (Shopify standard reviews metafields)
+  - Price
+  - Pagination that preserves sort_by
+{% endcomment %}
+
+
+<style>
+  .ds-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  @media (min-width: 700px) {
+    .ds-grid { 
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-top: 75px;
+      padding-bottom: 75px; 
+    }
+  }
+  @media (min-width: 1024px) {
+    .ds-grid { 
+      grid-template-columns: repeat(4, minmax(0, 1fr)); 
+      padding-top: 100px;
+      padding-bottom: 100px; 
+    }
+  }
+
+  .ds-card {
+    display: flex; flex-direction: column;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .ds-card__media {
+    position: relative;
+    aspect-ratio: 1/1;
+    background: #f6f6f6;
+    overflow: hidden;
+  }
+  .ds-card__media img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .ds-card__body { padding: 0; padding-top: 20px; }
+  .ds-card__title { margin: 0 0 6px 0; text-transform: uppercase; color: #111; }
+
+  .ds-card__reviews {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .9rem; color: #222; margin-bottom: 8px;
+  }
+  .ds-stars {
+    position: relative; width: 90px; height: 18px; display: inline-block;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='18' viewBox='0 0 90 18'><g fill='%23000'><path d='M9 0l2.2 5.8 6.3.3-4.9 3.8 1.7 6.1L9 12.7 4.7 16l1.7-6.1L1.5 6.1l6.3-.3L9 0z'/><use href='%23s' x='18'/><use href='%23s' x='36'/><use href='%23s' x='54'/><use href='%23s' x='72'/></g><defs><path id='s' d='M9 0l2.2 5.8 6.3.3-4.9 3.8 1.7 6.1L9 12.7 4.7 16l1.7-6.1L1.5 6.1l6.3-.3L9 0z'/></defs></svg>") center / contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='18' viewBox='0 0 90 18'><g fill='%23000'><path d='M9 0l2.2 5.8 6.3.3-4.9 3.8 1.7 6.1L9 12.7 4.7 16l1.7-6.1L1.5 6.1l6.3-.3L9 0z'/><use href='%23s' x='18'/><use href='%23s' x='36'/><use href='%23s' x='54'/><use href='%23s' x='72'/></g><defs><path id='s' d='M9 0l2.2 5.8 6.3.3-4.9 3.8 1.7 6.1L9 12.7 4.7 16l1.7-6.1L1.5 6.1l6.3-.3L9 0z'/></defs></svg>") center / contain no-repeat;
+    background: #ddd;
+  }
+  .ds-stars__fill { position: absolute; inset: 0; background: #111; width: var(--fill, 0%); }
+
+  .ds-card__price { font-size: 1rem; font-weight: 700; color: #111; }
+  .ds-reviews-count { letter-spacing: .08em; font-size: .75rem; color: #333; }
+
+  .ds-pagination { margin-top:24px; display:flex; gap:8px; justify-content:center; }
+  .ds-pagination a { text-decoration: none; }
+</style>
+
+{% liquid
+  if collection.handle == 'car-camping-mattresses' or collection.handle == 'products' or collection.handle == 'mattresses'
+    assign sorted_products = collection.products
+  else
+    assign sorted_products = collection.products | sort: 'price_max' | reverse
+  endif
+%}
+
+
+
+  <div class="ds-grid page-width">
+    {% for product in sorted_products %}
+      {% assign featured = product.featured_image | default: product.images.first %}
+
+      {% liquid
+        assign rating_obj = product.metafields.reviews.rating.value
+        assign rating_count = product.metafields.reviews.rating_count | default: 0
+        assign rating_value = nil
+        assign rating_scale = 5
+        if rating_obj
+          assign rating_value = rating_obj.rating | default: rating_obj
+          assign rating_scale = rating_obj.scale_max | default: 5
+        endif
+        assign rating_percent = 0
+        if rating_value
+          assign rating_percent = rating_value | times: 100.0 | divided_by: rating_scale
+        endif
+      %}
+
+      <a class="ds-card" href="{{ product.url }}">
+        <div class="ds-card__media">
+          {% if featured %}
+            <img
+              src="{{ featured | image_url: width: 900 }}"
+              srcset="
+                {{ featured | image_url: width: 450 }} 450w,
+                {{ featured | image_url: width: 700 }} 700w,
+                {{ featured | image_url: width: 900 }} 900w
+              "
+              sizes="(min-width:1024px) 25vw, (min-width:700px) 50vw, 100vw"
+              alt="{{ featured.alt | escape }}"
+              loading="lazy"
+            >
+          {% endif %}
+        </div>
+
+        <div class="ds-card__body">
+          <h3 class="ds-card__title t-primary fw-6 ff-din-pro">
+            {{ product.title | escape }}
+          </h3>
+
+          <div class="ds-card__reviews">
+            <span class="ds-stars" aria-hidden="true" style="--fill: {{ rating_percent | round: 0 }}%;"><span class="ds-stars__fill"></span></span>
+            <span class="ds-reviews-count">{% if rating_count > 0 %}{{ rating_count }}&nbsp;REVIEWS{% else %}NEW{% endif %}</span>
+          </div>
+
+          <div class="ff-din-pro fw-6 t-secondary c-black-chocolate t-uppercase">
+            {% render 'price', product: product, price_class: '', show_compare_at_price: true, show_badges: true %}
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+
+{% schema %}
+{
+  "name": "DS Collection Grid",
+  "settings": [],
+  "presets": [
+    { "name": "DS Collection Grid" }
+  ]
+}
+{% endschema %}

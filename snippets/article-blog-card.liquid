@@ -1,0 +1,71 @@
+{% comment %}
+  Renders an article card for a given blog with settings to either show the image or not.
+
+  Accepts:
+  - blog: {Object} Blog object
+  - article: {Object} Article object
+  - media_aspect_ratio: {String} The setting changes the aspect ratio of the article image, if shown
+  - media_height: {String} The setting changes the height of the article image. Overrides media_aspect_ratio.
+  - show_image: {String} The setting either show the article image or not. If it's not included it will show the image by default
+  - show_date: {String} The setting either show the article date or not. If it's not included it will not show the image by default
+  - show_author: {String} The setting either show the article author or not. If it's not included it will not show the author by default
+  - show_badge: {String} The setting either show the blog badge or not.
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+
+  Usage:
+  {% render 'article-card' blog: blog, article: article, show_image: section.settings.show_image %}
+{% endcomment %}
+
+{%- if article and article != empty -%}
+  {%- liquid
+    assign ratio = 1
+    if media_aspect_ratio != null
+      assign ratio = media_aspect_ratio
+    endif
+  -%}
+
+  <a href="{{ article.url }}" class="blog-box-width">
+        {%- if show_image == true and article.image -%}
+          <div class="blog-box-img">
+              <img src="{{ article.image.src | image_url }}" alt="">
+          </div>
+        {%- endif -%}
+        <div class="blog-main-content-area">
+            <div class="blog-box-category">
+                <!-- Section Name Initial Block -->
+                {% comment %} <div class="square-brackets">
+                        <p>{% for tag in article.tags %}{{ tag.title }}{% unless forloop.last %},{% endunless %}{% endfor %}</p>
+                </div> {% endcomment %}
+                <div class="sc-initials-block d-flex a-i-center">
+    
+                  <div class="sc-i-lft-block"></div>
+      
+                  <div class="sc-i-ltr-block">
+      
+                      <p class="ff-ibm-plex-mono t-quaterny t-uppercase fw-4 no-lh">{% for tag in article.tags %}{{ tag.title }}{% unless forloop.last %},{% endunless %}{% endfor %}</p>
+      
+                  </div>
+      
+                  <div class="sc-i-rt-block"></div>
+    
+                </div>
+            </div>
+            <div class="blog-box-title">
+                <h3>{{ article.title }}</h3>
+            </div>
+            <div class="blog-box-update-time">
+                <div class="blog-upload-date">
+                    <img src="{{ 'moon-date.svg' | asset_url }}" alt="">
+                    <span class="blog-post-date-span">{{ article.published_at | time_tag: format: 'date' }}</span>
+                </div>
+                {%- if show_date -%}
+                  <div class="blog-upload-date">
+                      <img src="{{ 'read-time.svg' | asset_url }}" alt="">
+                      <span class="blog-post-readtime">{% assign reading_time = article.content | strip_html | split: ' ' | size | times: 1.0 | divided_by: 250 | ceil %}
+{{ reading_time }} min</span>
+                  </div>
+                {%- endif -%}
+            </div>
+        </div>
+    </a>
+{%- endif -%}

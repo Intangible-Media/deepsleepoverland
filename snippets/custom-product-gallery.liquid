@@ -1,0 +1,413 @@
+{% comment %}
+  Snippet: custom-product-gallery.liquid (Sales Video lightbox via product.metafields.custom.sales_video)
+  - If custom.sales_video has a value, render a video thumb first
+  - Clicking it opens a lightbox (iframe for YouTube/Vimeo, <video> for MP4)
+  - Auto-opens the lightbox 2s after load (once per session, per product)
+{% endcomment %}
+
+{% liquid
+  assign sales_video_url = ''
+  assign sv = product.metafields.custom.sales_video
+
+  if sv != blank
+    # Try all shapes this metafield might take:
+    # 1) File reference → use file_url (works when sv is a file reference or file-type metafield)
+    assign sv_file_url = sv | file_url
+    if sv_file_url != blank
+      assign sales_video_url = sv_file_url
+    elsif sv.value and sv.value.url
+      assign sales_video_url = sv.value.url
+    elsif sv.url
+      assign sales_video_url = sv.url
+    else
+      # Plain text URL (YouTube/Vimeo/MP4 pasted in metafield)
+      assign sales_video_url = sv
+    endif
+  endif
+%}
+
+<script>
+  // Expose product + sales-video URL to JS
+  window.product = {{ product | json }};
+  window.SALES_VIDEO_URL = {{ sales_video_url | json }};
+</script>
+
+<div class="custom-gallery">
+  <!-- === Main Viewer === -->
+  <div class="custom-gallery__viewer-wrapper">
+
+    <div class="custom-gallery__viewer">
+      {% assign featured_media = product.selected_or_first_available_variant.featured_media %}
+      {% if featured_media and featured_media.media_type == 'image' %}
+        <img
+          src="{{ featured_media.preview_image.src | img_url: '1024x1024' }}"
+          alt="{{ featured_media.alt | escape }}"
+          class="custom-gallery__main-img"
+          data-media-id="{{ featured_media.id }}"
+          loading="lazy"
+        >
+      {% else %}
+        {% assign first_image_media = product.media | where: 'media_type', 'image' | first %}
+        <img
+          src="{{ first_image_media.preview_image.src | img_url: '1024x1024' }}"
+          alt="{{ first_image_media.alt | escape }}"
+          class="custom-gallery__main-img"
+          data-media-id="{{ first_image_media.id }}"
+          loading="lazy"
+        >
+      {% endif %}
+    </div>
+
+    <button class="custom-gallery__nav prev" aria-label="Previous media">&larr;</button>
+
+    <button class="custom-gallery__nav next" aria-label="Next media">&rarr;</button>
+  </div>
+
+  <!-- === Thumbnails === -->
+  <div class="custom-gallery__thumbs-wrapper">
+    <div class="custom-gallery__thumbs">
+
+      {%- comment -%} Sales video thumb goes FIRST if present {%- endcomment -%}
+      {% if sales_video_url != blank %}
+        <button
+          type="button"
+          class="custom-gallery__thumb-btn custom-gallery__thumb-btn--video"
+          data-video-src="{{ sales_video_url | escape }}"
+          aria-label="Watch product video"
+        >
+          <div class="custom-gallery__thumb-video-proxy pulse-border">
+            <span class="custom-gallery__video-overlay-icon" aria-hidden="true">▶︎</span>
+          </div>
+        </button>
+      {% endif %}
+
+      {% for media in product.media %}
+        {% if media.media_type == 'image' %}
+          <button
+            type="button"
+            class="custom-gallery__thumb-btn"
+            data-media-id="{{ media.id }}"
+            aria-label="View image {{ forloop.index }}"
+          >
+            <img
+              src="{{ media.preview_image.src | img_url: '200x200' }}"
+              alt="{{ media.alt | escape }}"
+              class="custom-gallery__thumb-img"
+              loading="lazy"
+            >
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- === Lightbox (hidden by default) === -->
+<div class="custom-gallery__lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="custom-gallery__lightbox-backdrop" data-lightbox-close></div>
+  <div class="custom-gallery__lightbox-panel" role="document">
+    <button class="custom-gallery__lightbox-close" aria-label="Close video" data-lightbox-close>×</button>
+    <div class="custom-gallery__lightbox-body">
+      <div class="custom-gallery__lightbox-media" data-lightbox-media></div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===== Custom Product Gallery ===== */
+
+.custom-gallery { display: flex; gap: 0; align-items: flex-start; flex-direction: row-reverse; }
+
+/* Viewer */
+.custom-gallery__viewer-wrapper { position: relative; flex: 1 1 auto; display: flex; justify-content: center; align-items: center; }
+.custom-gallery__viewer { width: 100%; background-color: #f8f8f8; border-radius: 6px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; }
+.custom-gallery__main-img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s ease-in-out; opacity: 1; display: block; }
+
+/* Arrows */
+.custom-gallery__nav { position: absolute; bottom: 0; background: #c6af75; border: 0; font-size: 1.5rem; padding: 1rem; cursor: pointer; z-index: 2; border-radius: 0; color: #000000; }
+.custom-gallery__nav.prev { left: 0; } .custom-gallery__nav.next { right: 0; }
+.custom-gallery__nav:hover { background: #fff; }
+
+/* Thumbs */
+.custom-gallery__thumbs-wrapper { overflow: auto; }
+.custom-gallery__thumbs { display: flex; flex-direction: column; gap: .5rem; overflow-y: auto; scrollbar-width: none; }
+.custom-gallery__thumbs-wrapper::-webkit-scrollbar, .custom-gallery__thumbs::-webkit-scrollbar { width:0; height:0; }
+.custom-gallery__thumb-btn { position: relative; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.custom-gallery__thumb-img, .custom-gallery__thumb-video { display:block; width:100px; height:100px; object-fit:cover; border-radius:4px; transition: transform .2s ease, border .2s ease; }
+.custom-gallery__thumb-btn:hover .custom-gallery__thumb-img,
+.custom-gallery__thumb-btn:hover .custom-gallery__thumb-video,
+.custom-gallery__thumb-btn:focus .custom-gallery__thumb-img,
+.custom-gallery__thumb-btn:focus .custom-gallery__thumb-video { transform: scale(1.05); }
+.custom-gallery__thumb-btn.active-thumb .custom-gallery__thumb-img,
+.custom-gallery__thumb-btn.active-thumb .custom-gallery__thumb-video { border:2px solid #000; padding:2px; border-radius:4px; }
+
+/* Video proxy tile */
+.custom-gallery__thumb-video-proxy { width:100px; height:100px; border-radius:4px; background:#000; position:relative; }
+.custom-gallery__video-overlay-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:1.8rem; pointer-events:none; }
+
+/* Centered, diagonal barber-pole stripes with smooth, jitter-free motion */
+.custom-gallery__thumb-video-proxy {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border-radius: 8px;     /* match your design */
+  isolation: isolate;     /* keep layers contained */
+  cursor: pointer;
+}
+
+/* Register an animatable custom property for smooth transforms */
+@property --shift {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Oversized, centered stripes sheet */
+.custom-gallery__thumb-video-proxy::before {
+  content: "";
+  position: absolute;
+  width: 320%;
+  height: 320%;
+  top: 50%;
+  left: 50%;
+  /* 45° diagonal stripes */
+  background: repeating-linear-gradient(
+    90deg,
+    #252833 0 8px,
+    #18181a 8px 16px
+  );
+
+  /* Start centered; move by --shift along both axes, then rotate */
+  transform: translate(calc(-50% + var(--shift)), calc(-50% + var(--shift))) rotate(45deg);
+
+  /* Smooth GPU compositing */
+  will-change: transform;
+  backface-visibility: hidden;
+
+  /* Animate the shift exactly one repeat length for seamless looping */
+  animation: barberFlow 1.2s linear infinite;
+  z-index: 0;
+}
+
+/* Keep your play icon above */
+.custom-gallery__video-overlay-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 1.8rem;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Speed up / brighten on hover */
+.custom-gallery__thumb-video-proxy:hover::before {
+  animation-duration: 0.8s;
+  filter: brightness(1.25);
+}
+
+/* One full cycle = one stripe repeat distance (24px here) */
+@keyframes barberFlow {
+  to { --shift: 24px; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .custom-gallery__thumb-video-proxy::before { animation: none !important; }
+}
+
+
+
+/* Desktop */
+@media (min-width: 769px){
+  .custom-gallery { aspect-ratio:4/3; overflow:hidden; align-items:stretch; }
+  .custom-gallery__thumbs-wrapper { flex:0 0 110px; height:100%; }
+  .custom-gallery__viewer-wrapper { height:100%; }
+  .custom-gallery__viewer { height:100%; aspect-ratio:auto; }
+}
+
+/* Tablet & down */
+@media (max-width: 768px){
+  .custom-gallery { margin-bottom:20px; flex-direction:column; overflow:visible; }
+  .custom-gallery__viewer-wrapper { width:100%; flex-shrink:0; }
+  .custom-gallery__thumbs-wrapper { width:100%; margin-top:.75rem; height:auto; flex:0 0 auto; }
+  .custom-gallery__thumbs { flex-direction:row; overflow-x:auto; overflow-y:hidden; gap:.5rem; justify-content:flex-start; }
+  .custom-gallery__thumb-img, .custom-gallery__thumb-video, .custom-gallery__thumb-video-proxy { width:60px; height:60px; }
+  .custom-gallery__video-overlay-icon { font-size:1.4rem; }
+}
+
+/* Mobile */
+@media (max-width: 500px){
+  .custom-gallery__viewer { aspect-ratio:5/3.5; height:auto; }
+  .custom-gallery__main-img { width:100%; height:100%; object-fit:cover; }
+}
+
+/* Lightbox */
+.custom-gallery__lightbox[aria-hidden="false"] { display:block; }
+.custom-gallery__lightbox { position:fixed; inset:0; display:none; z-index:99999; }
+.custom-gallery__lightbox-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.7); }
+.custom-gallery__lightbox-panel { position:absolute; inset:5%; background:#000; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+.custom-gallery__lightbox-close { position:absolute; top:10px; right:12px; z-index:2; background:rgba(255,255,255,.9); border:0; border-radius:4px; font-size:20px; line-height:1; padding:6px 10px; cursor:pointer; }
+.custom-gallery__lightbox-body { position:relative; width:100%; height:100%; display:grid; place-items:center; }
+.custom-gallery__lightbox-media iframe, .custom-gallery__lightbox-media video { width:100%; height:100%; max-height:100%; max-width:100%; }
+@media (min-width: 769px){ .custom-gallery__lightbox-panel { inset:10% 12%; } }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const gallery = document.querySelector('.custom-gallery');
+  if (!gallery) return;
+
+  const mainImg = gallery.querySelector('.custom-gallery__main-img');
+  const thumbButtons = Array.from(gallery.querySelectorAll('.custom-gallery__thumb-btn'));
+  let currentMediaId = mainImg?.dataset.mediaId;
+
+  function getMediaById(id){ return window.product.media.find(m => String(m.id) === String(id)); }
+  function scrollThumbIntoView(btn){ btn.scrollIntoView({ behavior:'smooth', inline:'nearest', block:'nearest' }); }
+
+  function showImage(mediaId){
+    if (!mainImg) return;
+    mainImg.style.opacity = 0;
+    setTimeout(() => {
+      const media = getMediaById(mediaId);
+      if (!media || media.media_type !== 'image') return;
+      const fullSrc = media.preview_image.src.replace(/(\?v=\d+)?$/, '');
+      mainImg.src = fullSrc;
+      mainImg.alt = media.alt || '';
+      mainImg.dataset.mediaId = media.id;
+      mainImg.onload = () => { mainImg.style.opacity = 1; };
+    }, 200);
+
+    currentMediaId = String(mediaId);
+    thumbButtons.forEach(btn => {
+      const isActive = btn.dataset.mediaId === currentMediaId && !btn.dataset.videoSrc;
+      btn.classList.toggle('active-thumb', isActive);
+      if (isActive) scrollThumbIntoView(btn);
+    });
+  }
+
+  // Lightbox
+  const lightbox = document.querySelector('.custom-gallery__lightbox');
+  const mediaMount = lightbox?.querySelector('[data-lightbox-media]');
+  const closeEls = lightbox?.querySelectorAll('[data-lightbox-close]');
+
+  function isYouTube(url){ return /youtube\.com|youtu\.be/i.test(url); }
+  function isVimeo(url){ return /vimeo\.com/i.test(url); }
+
+  function openLightboxWith(url){
+    if (!lightbox || !mediaMount) return;
+    mediaMount.innerHTML = '';
+    let node;
+    if (isYouTube(url)){
+      let embedUrl = url.replace('watch?v=','embed/').replace('youtu.be/','www.youtube.com/embed/');
+      node = document.createElement('iframe');
+      node.setAttribute('allowfullscreen',''); node.setAttribute('frameborder','0');
+      node.src = embedUrl + (embedUrl.includes('?') ? '&' : '?') + 'rel=0';
+    } else if (isVimeo(url)){
+      let embedUrl = url.replace('vimeo.com/','player.vimeo.com/video/');
+      node = document.createElement('iframe');
+      node.setAttribute('allowfullscreen',''); node.setAttribute('frameborder','0');
+      node.src = embedUrl;
+    } else {
+      node = document.createElement('video');
+      node.controls = true; node.preload = 'metadata'; node.playsInline = true;
+      node.src = url;
+    }
+    mediaMount.appendChild(node);
+    lightbox.hidden = false;
+    lightbox.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(){
+    if (!lightbox || !mediaMount) return;
+    mediaMount.innerHTML = '';
+    lightbox.hidden = true;
+    lightbox.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow = '';
+  }
+
+  // Expose opener globally so other scripts/snippets can call it
+  window.openLightboxWith = openLightboxWith;
+
+  closeEls?.forEach(el => el.addEventListener('click', closeLightbox));
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target.matches('.custom-gallery__lightbox-backdrop')) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.getAttribute('aria-hidden') === 'false') closeLightbox();
+  });
+
+  // Thumb clicks
+  thumbButtons.forEach(btn => {
+    btn.addEventListener('click', function(){
+      if (btn.dataset.videoSrc){ openLightboxWith(btn.dataset.videoSrc); }
+      else if (btn.dataset.mediaId){ showImage(btn.dataset.mediaId); }
+    });
+  });
+
+  // Arrows (skip video thumb)
+  const prevBtn = gallery.querySelector('.custom-gallery__nav.prev');
+  const nextBtn = gallery.querySelector('.custom-gallery__nav.next');
+  function indexOfActiveImageThumb(){
+    return thumbButtons.findIndex(btn => !btn.dataset.videoSrc && btn.classList.contains('active-thumb'));
+  }
+  if (prevBtn && nextBtn){
+    prevBtn.addEventListener('click', () => {
+      const activeIndex = indexOfActiveImageThumb(); if (activeIndex === -1) return;
+      for (let i = activeIndex - 1; i >= 0; i--) { const btn = thumbButtons[i]; if (!btn.dataset.videoSrc && btn.dataset.mediaId){ btn.click(); return; } }
+      for (let i = thumbButtons.length - 1; i >= 0; i--) { const btn = thumbButtons[i]; if (!btn.dataset.videoSrc && btn.dataset.mediaId){ btn.click(); return; } }
+    });
+    nextBtn.addEventListener('click', () => {
+      const activeIndex = indexOfActiveImageThumb(); if (activeIndex === -1) return;
+      for (let i = activeIndex + 1; i < thumbButtons.length; i++) { const btn = thumbButtons[i]; if (!btn.dataset.videoSrc && btn.dataset.mediaId){ btn.click(); return; } }
+      for (let i = 0; i < thumbButtons.length; i++) { const btn = thumbButtons[i]; if (!btn.dataset.videoSrc && btn.dataset.mediaId){ btn.click(); return; } }
+    });
+  }
+
+  // Variant → swap featured image
+  (function(){
+    const origPush = history.pushState;
+    history.pushState = function(){ origPush.apply(this, arguments); window.dispatchEvent(new Event('locationchange')); };
+    const origReplace = history.replaceState;
+    history.replaceState = function(){ origReplace.apply(this, arguments); window.dispatchEvent(new Event('locationchange')); };
+    window.addEventListener('popstate', () => { window.dispatchEvent(new Event('locationchange')); });
+  })();
+
+  function onVariantChangeFromURL(){
+    const params = new URLSearchParams(window.location.search);
+    const variantId = params.get('variant'); if (!variantId) return;
+    const variant = window.product.variants.find(v => String(v.id) === String(variantId));
+    if (variant && variant.featured_media) showImage(variant.featured_media.id);
+  }
+  window.addEventListener('locationchange', onVariantChangeFromURL);
+  onVariantChangeFromURL();
+
+  // Initial active state
+  if (currentMediaId){
+    thumbButtons.forEach(btn => {
+      const isActive = btn.dataset.mediaId === currentMediaId && !btn.dataset.videoSrc;
+      btn.classList.toggle('active-thumb', isActive);
+    });
+  }
+
+  /* ===== Auto-open settings ===== */
+  const AUTO_OPEN_DELAY_MS = 2000;          // 2 seconds
+  const AUTO_OPEN_ONCE_PER_SESSION = false;  // set false to open on every page load
+  const AUTO_OPEN_ONLY_WHEN_SOLD_OUT = false; // set true to only open when selected_or_first_available_variant.available === false
+
+  // Compute sold-out status from Shopify's variant availability
+  const isSoldOut = !window.product?.selected_or_first_available_variant?.available;
+
+  // Auto-open once per session, after delay (and only when video URL exists)
+  if (window.SALES_VIDEO_URL && (!AUTO_OPEN_ONLY_WHEN_SOLD_OUT || isSoldOut)) {
+    const KEY = `sales_video_shown_${window.product?.id || 'x'}`; // per-product key
+    if (!AUTO_OPEN_ONCE_PER_SESSION || !sessionStorage.getItem(KEY)) {
+      setTimeout(() => {
+        window.openLightboxWith(window.SALES_VIDEO_URL);
+        if (AUTO_OPEN_ONCE_PER_SESSION) sessionStorage.setItem(KEY, '1');
+      }, AUTO_OPEN_DELAY_MS);
+    }
+  }
+});
+</script>

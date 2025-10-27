@@ -1,0 +1,287 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "judge_me_reviews_preview_badge_7rTGTa": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "inventory_ThYLj6": {
+          "type": "inventory",
+          "disabled": true,
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 10,
+            "show_inventory_quantity": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "complementary_pA4pTY": {
+          "type": "complementary",
+          "settings": {
+            "selected_collection": "camp-accessories",
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": true,
+            "icon": "price_tag",
+            "product_list_limit": 10,
+            "products_per_page": 3,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_preview_badge_7rTGTa",
+        "title",
+        "inventory_ThYLj6",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "complementary_pA4pTY"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "product_features_sc_4Crdpk": {
+      "type": "product-features-sc",
+      "blocks": {
+        "product_faq_info_bMYjrz": {
+          "type": "product-faq-info",
+          "settings": {
+            "prd-faq-title": "design",
+            "prd-faq-icon": "shopify://shop_images/color-pallette-icon.svg",
+            "prd-faq-desccription": "<p>Contoured design provides optimized use of space. The soft & stretchy tricot polyester face fabric ensures maximum next-to-skin comfort and enhances the cradling effect for a truly luxurious sleep experience. <br/><br/>Enhanced Support, No more waking up with a stiff neck or sore muscles!</p>",
+            "prd-faq-prw-img": "shopify://shop_images/more-features-img.jpg"
+          }
+        },
+        "product_faq_info_D6XFyz": {
+          "type": "product-faq-info",
+          "settings": {
+            "prd-faq-title": "USAGE",
+            "prd-faq-icon": "shopify://shop_images/comfort.svg",
+            "prd-faq-desccription": "<p>Rugged adventures call for a durable yet comfortable sleeping solution. Just because the trails were rough doesn’t mean the sleep needs to be. <br/><br/>deepsleep products are tenaciously designed with military-grade materials for off-road use and your best night’s rest on the backroads. <br/><br/>You can also hit the road with confidence knowing we stand behind our products and we’ve got your back with personalized customer service.     </p>",
+            "prd-faq-prw-img": "shopify://shop_images/product2.jpg"
+          }
+        },
+        "product_faq_info_xEfgKx": {
+          "type": "product-faq-info",
+          "settings": {
+            "prd-faq-title": "Pet friendly",
+            "prd-faq-icon": "shopify://shop_images/paw.svg",
+            "prd-faq-desccription": "<p>Contoured design provides optimized use of space. The soft & stretchy tricot polyester face fabric ensures maximum next-to-skin comfort and enhances the cradling effect for a truly luxurious sleep experience. <br/><br/>Enhanced Support, No more waking up with a stiff neck or sore muscles!</p>",
+            "prd-faq-prw-img": "shopify://shop_images/more-features-img.jpg"
+          }
+        },
+        "product_faq_info_NY6Wkj": {
+          "type": "product-faq-info",
+          "settings": {
+            "prd-faq-title": "SELF-INFLATING MAT",
+            "prd-faq-icon": "shopify://shop_images/mat.svg",
+            "prd-faq-desccription": "<p><br/>Contoured design provides optimized use of space. The soft & stretchy tricot polyester face fabric ensures maximum next-to-skin comfort and enhances the cradling effect for a truly luxurious sleep experience. <br/><br/><br/><br/>Enhanced Support, No more waking up with a stiff neck or sore muscles!<br/></p>",
+            "prd-faq-prw-img": "shopify://shop_images/product2.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "product_faq_info_bMYjrz",
+        "product_faq_info_D6XFyz",
+        "product_faq_info_xEfgKx",
+        "product_faq_info_NY6Wkj"
+      ],
+      "disabled": true,
+      "settings": {
+        "sc-hd-initital": "a",
+        "prd-ftr-hd-left": "mORE",
+        "prd-ftr-hd-icon": "shopify://shop_images/popular.svg",
+        "prd-ftr-hd-rightt": "FEATURES"
+      }
+    },
+    "video_eAJKcP": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "enable_video_looping": false,
+        "video_url": "https://vimeo.com/1089858664?share=copy",
+        "cover_image": "shopify://shop_images/Herods.png",
+        "description": "",
+        "full_width": true,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "ds_related_products_Jygt7j": {
+      "type": "ds-related-products",
+      "name": "DS Related Products",
+      "settings": {
+        "collection": "camp-accessories",
+        "heading": "Car Accessories",
+        "heading_size": "h0",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "columns_mobile": "2",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "Car Accessories",
+        "heading_size": "h0",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-9a7dae5c-0468-4d7b-99f6-12df8abed712",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "columns_mobile": "2",
+        "padding_top": 100,
+        "padding_bottom": 0
+      }
+    },
+    "1718305358a4b8985a": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_c39nHT": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_c39nHT"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding": "none",
+        "include_margins": true
+      }
+    },
+    "compare_table_ty6CgL": {
+      "type": "compare-table",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {}
+    },
+    "apps_judge_Fc9NaP": {
+      "type": "apps-judge",
+      "blocks": {
+        "judge_me_reviews_featured_carousel_bEN4Bz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "maxwidth": 1080
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_featured_carousel_bEN4Bz"
+      ],
+      "name": "Judge.me Dark",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "174892964227ede323": {
+      "type": "apps",
+      "settings": {
+        "padding": "none",
+        "include_margins": true
+      }
+    },
+    "174893001785034431": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_ugc_media_grid_TkkjHV": {
+          "type": "shopify://apps/judge-me-reviews/blocks/ugc_media_grid/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_ugc_media_grid_TkkjHV"
+      ],
+      "settings": {
+        "padding": "ds-lg-padding",
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product_features_sc_4Crdpk",
+    "video_eAJKcP",
+    "ds_related_products_Jygt7j",
+    "related-products",
+    "1718305358a4b8985a",
+    "compare_table_ty6CgL",
+    "apps_judge_Fc9NaP",
+    "174892964227ede323",
+    "174893001785034431"
+  ]
+}

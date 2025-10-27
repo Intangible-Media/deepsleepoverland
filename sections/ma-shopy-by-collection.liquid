@@ -1,0 +1,100 @@
+<style type="text/css">
+  {%- if section.settings.heading != blank -%}
+    .ma_section_header h1, .ma_section_header h2 {
+      color: {{section.settings.color_title}}
+    }
+  {%- endif -%}
+</style>
+{% if collection.title != 'Truckbed Mattresses' %}
+<div class="ma-section" id="{{ section.id }}">
+  <div class="ma-shop-collection page-width">
+      <div class="ma_section_header">
+        <div class="ma_section_header_title">
+          <div class="ma_letter_icon">{%- if section.settings.mid_icon !=blank -%}<img src="{{ section.settings.mid_icon | image_url }}">{%- endif -%}</div>
+          {%- if section.settings.heading != blank -%}
+              {{ section.settings.heading }}
+          {%- endif -%}
+        </div>
+        {% if section.settings.button_link != blank %} 
+          <div class="ma_go_link">
+              <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+          </div>
+        {% endif %}
+      </div>
+    <div class="ma_cats_wrapper">
+      {% for block in section.blocks %}
+        <div class="ma_cats_box">
+          <a href="{{ block.settings.collection.url }}">
+            {% if block.settings.collection.featured_image != nil %}
+              <img src="{{ block.settings.collection.featured_image | image_url }}">
+            {% endif %}
+            </a>
+          <a href="{{ block.settings.collection.url }}">
+            <span class="ma_category_title"><img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/hover-title-arrow.svg?v=1717795472">{{ block.settings.collection.title }}</span>
+          </a>
+          <a class="go_hover_link" href="{{ block.settings.collection.url }}">Open <img src="https://cdn.shopify.com/s/files/1/0602/6684/0154/files/hover_arrow.svg?v=1717796082"></a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% schema %}
+  {
+    "name": "Shop by Category",
+    "settings": [
+      {
+          "type": "html",
+          "id": "heading",
+          "default": "Heading",
+          "label": "Heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "mid_icon",
+          "label": "Letter Icon"
+        },
+        {
+          "type": "color",
+          "id": "color_title",
+          "label": "Heading color",
+          "default": "#F5F1E6"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "default": "Shop by Vehicle",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+    ],
+    "blocks": [
+      {
+      "type": "category",
+      "name": "Collection",
+      "limit": 5,
+      "settings": [
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          }
+        ]
+      }
+    ],
+    "presets": [
+    {
+      "name": "Shop by Category",
+      "blocks": [
+        {
+          "type": "category"
+        }
+      ]
+    }
+  ]
+  }
+{% endschema %}

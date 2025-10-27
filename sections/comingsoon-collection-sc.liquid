@@ -1,0 +1,59 @@
+{% if collection.title == 'Truckbed Mattresses' %}
+<!-- Collection Coming Soon Template Start -->
+<div class="collection-comingsoon-block">
+  <div class="primary-container">
+    <div class="collection-comingsoon-innerblock d-flex a-i-center">
+      <div class="collection-comingsoon-content-block d-flex d-column">
+        <!-- Section Name Initial Block -->
+            <div class="sc-initials-block d-flex a-i-center">
+  
+                <div class="sc-i-lft-block"></div>
+  
+                <div class="sc-i-ltr-block">
+  
+                    <p class="ff-ibm-plex-mono t-secondary t-uppercase fw-4 no-lh">Coming Soon</p>
+  
+                </div>
+  
+                <div class="sc-i-rt-block"></div>
+  
+            </div>
+        <h2
+          class="c-black-chocolate fw-7 h-quaternary ff-din-pro t-uppercase"
+        >
+          {{ collection.title }}
+        </h2>
+        <div
+          class="c-black-chocolate fw-4 t-secondary t-uppercase ff-ibm-plex-mono"
+        >
+          {{ collection.description }}
+        </div>
+        <div class="klaviyo-form-Vnbcfs"></div>
+      </div>
+      <div class="collection-comingsoon-image-block">
+        <img
+          src="{{ collection.featured_image | img_url: 'master' }}"
+          alt="{{ collection.title }}"
+          class="width-100"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Collection Coming Soon Template End -->
+{% endif %}
+
+  
+{% schema %}
+  {
+    "name": "Collection Coming Soon SC",
+    "settings": [
+      
+    ],
+    "presets": [
+      {
+        "name": "Collection Coming Soon SC"
+      }
+    ]
+  }
+{% endschema %}

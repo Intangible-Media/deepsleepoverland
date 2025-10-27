@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "faqmain_sc_8AcXre": {
+      "type": "faqmain-sc",
+      "blocks": {
+        "ship_delivery_faq_yYbpMh": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "HOW LONG DOES SHIPPING TAKE?",
+            "shipping-dev-ans": "Standard shipping time is 3-5 business days within the U.S lower 48. Alaska and Hawaii may take up to 7 business days.\n\nInternational shipping may vary from 5 to 1 business days. We ship with FedEx and USPS. Returned/undeliverable packages may incur additional shipping costs.\n\nThank you for understanding that we cannot guarantee ship times quoted by shipping carriers. "
+          }
+        },
+        "ship_delivery_faq_jDDByE": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "Do you ship internationally?",
+            "shipping-dev-ans": "Yes! We ship to all countries. You’ll be able to select your country at checkout. The current shipping rate will be added. \n\nInternational shipping does not include duties or import tax. Your country may charge additional duties or import tax upon delivery of your order.\n\nReturned/undeliverable packages may incur additional shipping costs."
+          }
+        },
+        "ship_delivery_faq_4RLfTN": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "Can I expedite my shipping? I only see 1 shipping option",
+            "shipping-dev-ans": "Expeditied shipping options will only appear when they are available. Please keep in mind that many shipping carriers are not offering a guarantee on expedited shipping times due to continuing covid-19 circumstances. If an expedited option is available and you decide to select that, the shipping carrier may not refund your additional cost even if they do not deliver it on time. \n\nThanks for understanding that in such cases, deepsleep does not refund your expedited shipping unless the shipping carrier does. We cannot responsible for 3rd party missed delivery times. "
+          }
+        },
+        "ship_delivery_faq_hx9CQx": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "How do I track my order?",
+            "shipping-dev-ans": "You’ll receive an order confirmation email, and a second email when it ships with a tracking link. Please follow your tracking carefully to make sure you know when to expect it. Please avoid leaving your delivery unattended on your porch/doorstep. Porch Pirates are a big problem- and deepsleep is not responsible for missing/stolen deliveries.\n\n*You can use your tracking link to contact FedEx and arrange for them to hold your delivery, require a signature, or hold it for pick-up at a local facility if you have delivery concerns and want to ensure it’s safest arrival to you."
+          }
+        },
+        "ship_delivery_faq_6EPGnW": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "Can I change my address after I place my order?",
+            "shipping-dev-ans": "We can assist with changing your address if your order has not yet shipped. If your order has shipped, please use your tracking information to contact the carrier and have them adjust your address as needed.\n\nReturned/undeliverable packages may incur additional shipping costs."
+          }
+        },
+        "ship_delivery_faq_yHGPDC": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "My tracking shows delivered but it’s not here!",
+            "shipping-dev-ans": "Please make sure you checked all of your exterior doors, porches, even in your bushes!                            \n\nImmediately check with your nearby neighbors as they may have got it on accident or grabbed it for safekeeping.              \n\nCheck with all family members in case they already brought it in, or accepted the delivery.\n\nSometimes packages show delivered but arrive later in the day or sometimes the next day.\n\nIf you have not found it after that: You will need to place a claim with the shipping company. Please use your tracking information to call FedEx or the carrier A.S.A.P. Ask to speak with a representative and place a ‘delivery dispute’ (…The sooner the better) They will provide you with a case number and investigate any delivery error.\n\nDisputes are handled directly by the carrier only and they determine results. Deepsleep cannot be held responsible for missing deliveries to the correct address.\n\nDeepsleep can assist with packages that are: delayed in transit, lost in transit, or that arrive damaged. Thank you for understanding that we cannot offer assistance on stolen deliveries."
+          }
+        },
+        "ship_delivery_faq_qUwbcb": {
+          "type": "ship-delivery-faq",
+          "settings": {
+            "shipping-dev-q": "My order arrived damaged",
+            "shipping-dev-ans": "If your package arrives damaged, please document the damage with photos and contact us!\n\nFor the fastest time, email our team at customersupport@deepsleepoverland.comand we can help."
+          }
+        },
+        "returns_faq_PigqVf": {
+          "type": "returns-faq",
+          "settings": {
+            "returns-q": "What's your return policy?",
+            "returns-ans": "We accept the return of unopened items for up to 30 days after purchase for a full refund minus shipping cost. The original packaging must be unopened.  Mattress product returns with opened packaging automatically incur a 25% restocking fee pro-rated from a refund for inspection, sanitization, and re-boxing that is required due to the nature of the product. All original items/accessories must\nbe included in the return.\n\nItems that show any signs of wear and tear or damage will not be accepted for return. deepsleep will provide the reason\nfor the decline of the return and ship the item back to the purchaser.\n\nDeepsleep does not provide free return shipping, but we can provide a return label rate that is usually significantly cheaper than standard shipping rates. Shipping charges are non-refundable.\n\nReturns must be authorized before delivery. Unauthorized returns will not be accepted."
+          }
+        },
+        "prd_care_faq_L9MQJJ": {
+          "type": "prd-care-faq",
+          "settings": {
+            "prd-care-q": "How do I clean my mattress?",
+            "prd-care-ans": "Don’t overthink it, a damp rag works great …and if needed, you can use lightly soapy water. Allow it to air dry. Don’t use any harsh soaps, bleach, or chemicals that could cause surface damage and void the warranty.\n\nThis seems obvious, but please don’t put your mattress product in a washing machine or dryer under any circumstances."
+          }
+        },
+        "prd_care_faq_xJGxmE": {
+          "type": "prd-care-faq",
+          "settings": {
+            "prd-care-q": "How do I repair a leak?",
+            "prd-care-ans": "Small accidental damage or pinholes caused can usually be quickly repaired with the specialized patch included. If you have more significant damage or are unsure of performing a repair, contact us about our free repair service or for helpful tips!"
+          }
+        },
+        "prd_care_faq_CVzXMB": {
+          "type": "prd-care-faq",
+          "settings": {
+            "prd-care-q": "How do I store/protect my deepsleep product?",
+            "prd-care-ans": "Please store your mattress or screens in the free protective storage bag that’s included. Deepsleep is durable, but not indestructible. We recommend deflating it and returning it to its bag after each use. If you’re setting gear on top of it when not in use, or camping with pets it’s best to cover/ protect it with a blanket."
+          }
+        },
+        "common_question_faq_ChTQ7J": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "Is it safe to camp in my car?",
+            "cmnquestion-ans": "Car camping is perfectly safe. You won’t suffocate. Be careful to choose a safe, legal camping spot. If you have concerns about airflow, you can leave a window cracked open, or consider adding on our window screen accessories which allow windows to stay open but keep bugs out.\n\nIf you’re camping in cold temperatures, prepare accordingly and pack warm layers and bedding that is rated for cold temps. "
+          }
+        },
+        "common_question_faq_t6trTz": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "My Cargo area is not totally level/flat. Does your mattress accommodate the angle?",
+            "cmnquestion-ans": "As with any other air mattress you will find, deepsleep is the same thickness throughout and will follow the incline of the car floor. Most sleep unbothered by the slight incline, but here’s some tips if it’s really getting your goat:\n\n-Park as level as possible or with the nose of your vehicle downward if the (terrain allows) to compensate.\n\n-You can use recovery boards (like MAXTRAX) or rocks around the area to park on strategically and help level out the back of the vehicle to your desired angle.\n\n-Place a rolled-up blanket or yoga mat under the end of your mattress to help level.\n\n-If you car camp often you may consider building in a simple, low profile platform to create a perfectly flat surface. (You’ll find an endless supply of DIY inspiration by YouTubers for this, lol). "
+          }
+        },
+        "common_question_faq_NjihyK": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "Hey deepsleep, can I get a promo or coupon code?",
+            "cmnquestion-ans": "We love a deal just as much as the next guy. We run a few sales throughout the year, so we recommend signing up for our emailing list if you’d like to be notified of a scheduled sale! Thank you for understanding that we strive to keep our value higher, and prices more affordable than industry competitors year-round…for everyone, all the time. For that reason, we rarely offer promo codes or additional discounts. Unlike other companies, we don’t sell through larger retailers or distributors which increases prices, so you’re getting the best direct price on the best gear (without the extra markup).\n\nDeepsleep is an official partner of TreadLightly! We currently offer a 10% discount on any purchase to active TreadLightly! members.\n\nContact us with your membership number to validate and receive your deepsleep discount code. "
+          }
+        },
+        "common_question_faq_N7gRyz": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "Where do I put my gear if I car camp??",
+            "cmnquestion-ans": "There are a lot of creative solutions for where and how to store gear when car camping. Here’s a few tips:\n\n-Put small valuables or backpacks in the front seats and dash area or in the rear footwell space beneath you so it can be locked in securely at night with you.\n\n-Use large plastic storage bins with lids for storage that can usually be pushed under the vehicle at night or stacked nearby.\n\n-Consider opting for a rooftop storage bag that is removable to store extra items, or on an existing roof rack or basket you may already have. Usually, if you’re staying in the same campsite, you set your gear up on tables or around your site anyways- right? If you’re camping somewhere where there is potentially major wildlife that might stroll by, then wouldn’t you rather they come across your gear than YOU? A cooler or piece of gear can be replaced. You or your loved ones cannot. Plus, less is more after all. Pack light with the essentials and just what you need to be prepared, and you’ll find there’s plenty of space for everything!"
+          }
+        },
+        "common_question_faq_wane7m": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "Do you sell sheets? What kind of bedding should I use for this?",
+            "cmnquestion-ans": "Since everyone’s preference and needs for bedding materials are different, we don’t currently offer specific sheets. A ‘double-sized fitted sheet works great over the full-size deepsleep air mattress. You can use any standard bedding like you do at home, or roll your sleeping bags right out over it!\n\nKeep in mind that natural fibers like cotton are the most breathable and best for warm temps. Synthetic fibers are best for holding warmth in the cold. Make sure your bedding is seasonally appropriate and rated for the temperatures you’ll be sleeping in!"
+          }
+        },
+        "common_question_faq_CNQmnY": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "Will my rear door/tailgate close?",
+            "cmnquestion-ans": "Yes. All products are designed to fit comfortably with the doors closed for all vehicles that are advertised. "
+          }
+        },
+        "common_question_faq_tQBhWY": {
+          "type": "common-question-faq",
+          "settings": {
+            "cmnquestion-q": "What’s the specific dimensions or weight limit?",
+            "cmnquestion-ans": "Deepsleep products comfortably fit most standard and large SUVs. It’s made to fit all vehicles as advertised on our website. If you’re looking to outfit a vehicle not listed, contact us and we can provide specific measurements or fitment help!\n\nDeepsleep full-sized air mattress is rated at 650 pounds.\n\nDeepsleep SOLO mats are rated for 400 pounds."
+          }
+        }
+      },
+      "block_order": [
+        "ship_delivery_faq_yYbpMh",
+        "ship_delivery_faq_jDDByE",
+        "ship_delivery_faq_4RLfTN",
+        "ship_delivery_faq_hx9CQx",
+        "ship_delivery_faq_6EPGnW",
+        "ship_delivery_faq_yHGPDC",
+        "ship_delivery_faq_qUwbcb",
+        "returns_faq_PigqVf",
+        "prd_care_faq_L9MQJJ",
+        "prd_care_faq_xJGxmE",
+        "prd_care_faq_CVzXMB",
+        "common_question_faq_ChTQ7J",
+        "common_question_faq_t6trTz",
+        "common_question_faq_NjihyK",
+        "common_question_faq_N7gRyz",
+        "common_question_faq_wane7m",
+        "common_question_faq_CNQmnY",
+        "common_question_faq_tQBhWY"
+      ],
+      "settings": {
+        "sc-lft-heading": "frequently asked",
+        "sc-icon-hd": "shopify://shop_images/question.svg",
+        "sc-rt-heading": "questions"
+      }
+    },
+    "ma_products_slider_section_CqN9Hq": {
+      "type": "ma-products-slider-section",
+      "disabled": true,
+      "settings": {
+        "heading": "<h2>BEST <img src=\"https://cdn.shopify.com/s/files/1/0601/9226/0262/files/popular.svg?v=1719597046\"> SELLERS</h2>",
+        "mid_icon": "shopify://shop_images/s-black.svg",
+        "color_title": "#181714",
+        "button_text": "See All Products",
+        "button_link": "shopify://collections/all",
+        "collection": "best-selling-products",
+        "products_to_show": 4
+      }
+    },
+    "mh_products_slider_sc_XQRJTT": {
+      "type": "mh-products-slider-sc",
+      "settings": {
+        "sc-hd-initital": "s",
+        "prdcrs-hdleft": "BEST",
+        "prdcrs-hdright": "sellers",
+        "prdcrs-imgicon": "shopify://shop_images/popular.svg",
+        "show-more-btn": "See All Products",
+        "show-more-btn-link": "shopify://collections/all",
+        "collection": "best-selling-products",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "faqmain_sc_8AcXre",
+    "ma_products_slider_section_CqN9Hq",
+    "mh_products_slider_sc_XQRJTT"
+  ]
+}

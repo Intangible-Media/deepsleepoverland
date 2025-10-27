@@ -1,0 +1,41 @@
+<div class="ma_section_header">
+  <div class="ma_section_header_title r-align">
+    <div class="ma_letter_icon"><img src="{{ 'A.svg' | asset_url }}"></div>
+    <h2>More <img src="{{ 'features.svg' | asset_url }}"> <span class="nxt_line_right">Features</span></h2>
+  </div>
+</div>
+<div class="dflexx sm-dcolumn">
+  <div class="more-flist {% if product.title contains 'mat' or product.title contains 'mattress' or product.title contains 'mattresses' %} matt-product {% else %}non-matt-prod {% endif %}">
+    {% assign product = product %}
+    {% if product.metafields.custom.design %}
+      <div class="more-features-box">
+        <h3><img src="{{ 'design.svg' | asset_url }}"> Design</h3>
+        {{ product.metafields.custom.design | metafield_tag }}
+      </div>
+    {% endif %}
+    {% if product.metafields.custom.comfort %}
+      <div class="more-features-box">
+        <h3><img src="{{ 'comfort.svg' | asset_url }}"> Comfort</h3>
+        {{ product.metafields.custom.comfort | metafield_tag }}
+      </div>
+    {% endif %}
+    {% if product.metafields.custom.pet_friendly %}
+      <div class="more-features-box">
+        <h3><img src="{{ 'paw.svg' | asset_url }}"> Pet Friendly</h3>
+        {{ product.metafields.custom.pet_friendly | metafield_tag }}
+      </div>
+    {% endif %}
+    {% if product.metafields.custom.self_inflating_mat %}
+      <div class="more-features-box">
+        <h3><img src="{{ 'mat.svg' | asset_url }}"> Pet Friendly</h3>
+        {{ product.metafields.custom.self_inflating_mat | metafield_tag }}
+      </div>
+    {% endif %}
+  </div>
+  <div class="more-fimage">
+    {% assign product = product %}
+    {% if product.metafields.custom.more_features_right_image %}
+        {{ product.metafields.custom.more_features_right_image | metafield_tag }}
+    {% endif %}
+  </div>
+</div>

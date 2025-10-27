@@ -1,0 +1,64 @@
+<div class="{{ section.class }}">
+    {%- if section.settings.heading != blank -%}
+      {%- if section.settings.heading_style =='h1' -%}
+        {% assign tag = "h1" %}
+        {%- elsif section.settings.heading_style =='h2' -%}
+        {% assign tag = "h2" %}
+        {%- elsif section.settings.heading_style =='h3' -%}
+        {% assign tag = "h3" %}
+      {%- endif -%}
+      <{{ tag }} class="{{ section.settings.heading_style }}-size">
+        {{ section.settings.heading }}{%- if section.settings.mid_icon !=blank -%}<img src="{{ section.settings.mid_icon | image_url }}">{%- endif -%}{%- if section.settings.heading_part2 !=blank -%}<span class="heading_part2">{{ section.settings.heading_part2 }}</span>{%- endif -%}
+      </{{ tag }}>
+    {%- endif -%}
+</div>
+{% schema %}
+  {
+    "name": "Custom Heading",
+    "class": "ma-custom-heading",
+    "settings": [
+      {
+          "type": "text",
+          "id": "heading",
+          "default": "Heading",
+          "label": "Heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "mid_icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "heading_part2",
+          "default": "Second Heading",
+          "label": "Heading Part 2"
+        },
+       {
+        "type": "select",
+        "id": "heading_style",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          }
+        ],
+        "default": "h1",
+        "label": "Heading Size"
+      }
+    ],
+    "presets": [
+    {
+      "name": "Custom Heading"
+    }
+  ]
+  }
+{% endschema %}
